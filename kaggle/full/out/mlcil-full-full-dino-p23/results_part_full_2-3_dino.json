@@ -1,0 +1,159 @@
+{
+ "backbone": "dino",
+ "model": "vit_base_patch14_reg4_dinov2.lvd142m",
+ "mode": "full",
+ "nparts": 8,
+ "parts": [
+  2,
+  3
+ ],
+ "fp32": false,
+ "dryrun": false,
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.31"
+ },
+ "commit": "533a7065147d1be583403f39d113d4f5c88b87d8",
+ "checks": {
+  "disk": {
+   "need_GB": 9.85,
+   "need_GiB": 9.18,
+   "free_GB": 20.94,
+   "limit_GB": 18
+  },
+  "selfcheck": {
+   "fp16_vs_fp32_cls_cos_min": 0.999997615814209,
+   "gpu_vs_pil_preproc_cls_cos_min": 0.9998396635055542,
+   "prefix_tokens": 5,
+   "dim": 768,
+   "n_patches": 1024,
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "device": "cuda",
+   "pass": true
+  },
+  "pilot": {
+   "pilot:g0": {
+    "img_s": 12.605042016806722,
+    "nonfinite": 0,
+    "abs_over_65000": 0
+   },
+   "pilot:g1": {
+    "img_s": 12.0,
+    "nonfinite": 0,
+    "abs_over_65000": 0
+   }
+  }
+ },
+ "timings": {
+  "disk_estimate": 0.0,
+  "selfcheck": 24.8,
+  "pilot": 21.2,
+  "parts": 905.2,
+  "inventory": 19.7
+ },
+ "workers": {
+  "check:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 0,
+   "seconds": 9.7
+  },
+  "pilot:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 150,
+   "nonfinite_fp16": 0,
+   "abs_over_65000": 0,
+   "counts": {
+    "train": 150
+   },
+   "kept": {
+    "train": 41
+   },
+   "n_patches_per_image": 1024,
+   "pca_dim": 256,
+   "seconds": 11.9
+  },
+  "pilot:g1": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 150,
+   "nonfinite_fp16": 0,
+   "abs_over_65000": 0,
+   "counts": {
+    "train": 150
+   },
+   "kept": {
+    "train": 24
+   },
+   "n_patches_per_image": 1024,
+   "pca_dim": 256,
+   "seconds": 12.5
+  },
+  "part:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 15243,
+   "nonfinite_fp16": 0,
+   "abs_over_65000": 0,
+   "counts": {
+    "train": 8935,
+    "val": 5007,
+    "testc": 1301
+   },
+   "kept": {
+    "train": 1831,
+    "val": 5007,
+    "testc": 1301
+   },
+   "n_patches_per_image": 1024,
+   "pca_dim": 256,
+   "seconds": 896.5
+  },
+  "part:g1": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 15504,
+   "nonfinite_fp16": 0,
+   "abs_over_65000": 0,
+   "counts": {
+    "val": 5103,
+    "train": 9165,
+    "testc": 1236
+   },
+   "kept": {
+    "val": 5103,
+    "train": 1772,
+    "testc": 1236
+   },
+   "n_patches_per_image": 1024,
+   "pca_dim": 256,
+   "seconds": 869.2
+  }
+ },
+ "failed": [],
+ "notes": [],
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "pca": {
+  "file": "/kaggle/input/notebooks/emmdua/mlcil-w1-extract-dino-448/feats_dino/pca.npz",
+  "sha256": "fda5ae76db49a21d06c0459d0644a2670b89295573b7e3f6284d419f6feef92e"
+ },
+ "output_GB": 9.854,
+ "status": "OK"
+}
