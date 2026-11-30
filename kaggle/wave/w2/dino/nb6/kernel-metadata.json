@@ -1,0 +1,17 @@
+{
+ "id": "emmdua/mlcil-w2-nb6-dino",
+ "title": "mlcil-w2-nb6-dino",
+ "code_file": "mlcil-w2-nb6-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "kernel_sources": [
+  "emmdua/mlcil-w1-extract-dino-448",
+  "emmdua/mlcil-w2-nb4-dino"
+ ],
+ "competition_sources": []
+}

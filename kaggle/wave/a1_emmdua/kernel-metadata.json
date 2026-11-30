@@ -1,0 +1,19 @@
+{
+ "id": "emmdua/mlcil-w1-a1-cl-ablate-wac-dino",
+ "title": "mlcil-w1-a1-cl-ablate-wac-dino",
+ "code_file": "mlcil-w1-a1-cl-ablate-wac-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [
+  "emmdua/mlcil-w1-extract-dino-448",
+  "emmdua/mlcil-w2-nb4-dino",
+  "emmdua/mlcil-w2-nb6-dino",
+  "emmdua/mlcil-w2-nb7-dino"
+ ]
+}
