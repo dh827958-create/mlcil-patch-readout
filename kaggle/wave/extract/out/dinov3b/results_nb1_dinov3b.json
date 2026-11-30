@@ -56,7 +56,7 @@
  },
  "checks": {
   "selfcheck": {
-   "fp16_vs_fp32_cls_cos_min": 0.9999979734420776,
+   "fp16_vs_fp32_cls_cos_min": 0.9999998807907104,
    "gpu_vs_pil_preproc_cls_cos_min": 0.9999008178710938,
    "prefix_tokens": 5,
    "dim": 768,
@@ -77,12 +77,12 @@
   "pca": {
    "n_patches": 1568000,
    "fit_images": 2000,
-   "explained_var_ratio": NaN,
+   "explained_var_ratio": 0.8313904867964583,
    "explained_at": {
-    "32": NaN,
-    "64": NaN,
-    "128": NaN,
-    "256": NaN
+    "32": 0.4522527857318928,
+    "64": 0.5654553711051119,
+    "128": 0.6958269754617336,
+    "256": 0.8313904867964583
    }
   },
   "disk": {
@@ -113,7 +113,7 @@
      784,
      256
     ],
-    "nan_rows": 20000,
+    "nan_rows": 0,
     "GB": 8.028
    }
   },
@@ -140,70 +140,67 @@
      784,
      256
     ],
-    "nan_rows": 10000,
+    "nan_rows": 0,
     "GB": 4.014
    }
   }
  },
  "timings": {
-  "meta": 18.7,
-  "selfcheck": 11.7,
-  "pca_fit": 42.5,
+  "meta": 20.1,
+  "selfcheck": 13.6,
+  "pca_fit": 95.7,
   "disk_estimate": 0.0,
-  "extract_train": 439.3,
-  "extract_val": 245.1
+  "extract_train": 952.1,
+  "extract_val": 508.2
  },
  "workers": {
   "check:g0": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 0,
-   "seconds": 4.3
+   "seconds": 5.5
   },
   "pcafit:g0": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 1000,
-   "seconds": 34.2
+   "seconds": 85.1
   },
   "pcafit:g1": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 1000,
-   "seconds": 34.1
+   "seconds": 86.7
   },
   "ext_train:g0": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 10000,
-   "seconds": 396.8
+   "seconds": 864.8
   },
   "ext_train:g1": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 10000,
-   "seconds": 395.1
+   "seconds": 908.2
   },
   "ext_val:g0": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 5000,
-   "seconds": 219.2
+   "seconds": 442.5
   },
   "ext_val:g1": {
    "decode_fallback": 0,
    "oom_halvings": 0,
    "images": 5000,
-   "seconds": 218.0
+   "seconds": 479.8
   }
  },
- "failed": [
-  "extract_train",
-  "extract_val"
- ],
+ "failed": [],
  "notes": [
   "val2014: 46 images listed in the annotation file are missing from the Kaggle dataset; they are excluded (decision 1). Paper numbers need the full val set."
  ],
  "output_GB": 12.176,
- "status": "FAILED: extract_train,extract_val"
+ "status": "OK"
 }

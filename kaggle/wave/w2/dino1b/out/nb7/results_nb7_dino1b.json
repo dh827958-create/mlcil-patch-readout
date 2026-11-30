@@ -1,0 +1,370 @@
+{
+ "backbone": "dino1b",
+ "model": "vit_base_patch16_224.dino",
+ "dryrun": false,
+ "config": {
+  "N_TRAIN": 20000,
+  "N_VAL": 10000,
+  "SUBSET_SEED": 0,
+  "PCA_DIM": 256,
+  "PCA_FIT_IMGS": 2000,
+  "IMG_SIZE": 448,
+  "BATCH": 32
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.31"
+ },
+ "data": {
+  "paths": {
+   "ann": {
+    "train2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_train2014.json",
+    "val2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_val2014.json"
+   },
+   "img": {
+    "train2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/train2014",
+    "val2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/val2014"
+   }
+  },
+  "val": {
+   "json_images": 40504,
+   "missing_on_disk": 46,
+   "present": 40458,
+   "no_label_removed": 321,
+   "eligible": 40137,
+   "selected": 30137,
+   "missing_examples": [
+    "COCO_val2014_000000023017.jpg",
+    "COCO_val2014_000000058636.jpg",
+    "COCO_val2014_000000101623.jpg",
+    "COCO_val2014_000000127135.jpg",
+    "COCO_val2014_000000130712.jpg"
+   ]
+  },
+  "class_order": "alphabetical by name (KRT/L3A coco_loader)",
+  "val_pos_per_class_min": 51
+ },
+ "checks": {
+  "unused_val": {
+   "n_images": 30137,
+   "overlap_with_old_val": 0,
+   "old_val": 10000,
+   "eligible": 40137
+  },
+  "frozen_reproduces_nb6": {
+   "B40-C10|main|0": {
+    "naive": 3.109497362393145e-08,
+    "pl0.7": 4.5735570754672794e-08,
+    "plT": 4.123902702315751e-08,
+    "L": 0.0
+   },
+   "B40-C10|B|0": {
+    "oracle": 4.3069006075309026e-08,
+    "L": 0.0
+   },
+   "B40-C10|main|1": {
+    "naive": 3.109497397182912e-08,
+    "pl0.7": 4.573557167906777e-08,
+    "plT": 3.9818716442844736e-08,
+    "L": 0.0
+   },
+   "B40-C10|B|1": {
+    "oracle": 4.306900200016786e-08,
+    "L": 0.0
+   },
+   "B40-C10|main|2": {
+    "naive": 3.1094975711317454e-08,
+    "pl0.7": 4.573557130930978e-08,
+    "plT": 3.981871703915752e-08,
+    "L": 0.0
+   },
+   "B40-C10|B|2": {
+    "oracle": 4.306900363022432e-08,
+    "L": 0.0
+   },
+   "A|0": {
+    "oracle": 4.40974037052249e-08,
+    "L": 0.0
+   },
+   "A|1": {
+    "oracle": 4.409740403401707e-08,
+    "L": 0.0
+   },
+   "A|2": {
+    "oracle": 4.409740403401707e-08,
+    "L": 0.0
+   }
+  },
+  "selfcheck": {
+   "fp16_vs_fp32_cls_cos_min": 0.9999982118606567,
+   "gpu_vs_pil_preproc_cls_cos_min": 0.9997966289520264,
+   "prefix_tokens": 1,
+   "dim": 768,
+   "n_patches": 784,
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "device": "cuda",
+   "pass": true
+  }
+ },
+ "timings": {
+  "meta": 7.7,
+  "inputs": 1.4,
+  "frozen_reproduces_nb6": 61.6,
+  "selfcheck": 33.9,
+  "extract_score": 1190.7,
+  "score_frozen": 3.8,
+  "evaluate": 98.7,
+  "predictions": 0.3,
+  "prediction_non_cl": 0.0
+ },
+ "workers": {
+  "check:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 0,
+   "seconds": 12.4
+  },
+  "ext_val:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 15069,
+   "seconds": 1181.9
+  },
+  "ext_val:g1": {
+   "decode_fallback": 1,
+   "oom_halvings": 0,
+   "images": 15068,
+   "seconds": 1179.1
+  }
+ },
+ "failed": [],
+ "notes": [
+  "val2014: 46 images listed in the annotation file are missing from the Kaggle dataset; they are excluded (decision 1). Paper numbers need the full val set."
+ ],
+ "P2": {
+  "B40-C10|U4-cl[G-pl-0.7]": {
+   "pass": false,
+   "detail": {
+    "vs G-pl-0.7|area_small": [
+     -0.0012873345117547785,
+     0.0016136162447014384,
+     2.0,
+     false
+    ],
+    "vs G-pl-0.7|area_medium": [
+     -0.009774819054610381,
+     0.009782916432935888,
+     3.0,
+     false
+    ],
+    "vs G-pl-0.7|all": [
+     -0.004887516898269458,
+     0.0037126048687367297,
+     1.4,
+     false
+    ],
+    "vs G-pl-0.7|area_large": [
+     -0.004184509413533988,
+     0.0023026441581569224,
+     -0.5,
+     true
+    ],
+    "vs G-pl-tuned|area_small": [
+     1.0229091070052583,
+     0.031106883693610025,
+     2.0,
+     false
+    ],
+    "vs G-pl-tuned|area_medium": [
+     2.6342968978861614,
+     0.25083335469275503,
+     3.0,
+     false
+    ],
+    "vs G-pl-tuned|all": [
+     2.3073722705535764,
+     0.03955021268101197,
+     1.4,
+     true
+    ],
+    "vs G-pl-tuned|area_large": [
+     5.101300976571693,
+     0.02759630108236018,
+     -0.5,
+     true
+    ]
+   }
+  },
+  "B40-C10|U4-cl[G-pl-tuned]": {
+   "pass": false,
+   "detail": {
+    "vs G-pl-0.7|area_small": [
+     -1.0251754928454904,
+     0.032724784919036,
+     2.0,
+     false
+    ],
+    "vs G-pl-0.7|area_medium": [
+     -2.6508160842938366,
+     0.24496397110591758,
+     3.0,
+     false
+    ],
+    "vs G-pl-0.7|all": [
+     -2.3163347202375015,
+     0.03375172680690609,
+     1.4,
+     false
+    ],
+    "vs G-pl-0.7|area_large": [
+     -5.109479149193255,
+     0.025230040387462693,
+     -0.5,
+     false
+    ],
+    "vs G-pl-tuned|area_small": [
+     -0.0009790513284772355,
+     0.001404488586250029,
+     2.0,
+     false
+    ],
+    "vs G-pl-tuned|area_medium": [
+     -0.0067443673530647175,
+     0.005499645320716753,
+     3.0,
+     false
+    ],
+    "vs G-pl-tuned|all": [
+     -0.00407493278565596,
+     0.002604212559548231,
+     1.4,
+     false
+    ],
+    "vs G-pl-tuned|area_large": [
+     -0.0039936632080284085,
+     0.0019853212473246165,
+     -0.5,
+     true
+    ]
+   }
+  }
+ },
+ "P3": {
+  "B40-C10|vs G-pl-0.7": {
+   "pass": true,
+   "detail": {
+    "area_small": [
+     0.4541527578052775,
+     0.001113427729754985
+    ],
+    "area_medium": [
+     0.5093706751504428,
+     0.005843944638411444
+    ]
+   }
+  },
+  "B40-C10|vs G-pl-tuned": {
+   "pass": true,
+   "detail": {
+    "area_small": [
+     1.4783491993222906,
+     0.031740668756505976
+    ],
+    "area_medium": [
+     3.1534423920912147,
+     0.24914659956414384
+    ]
+   }
+  }
+ },
+ "loss_vs_B_unused": {
+  "B40-C10|G-naive": {
+   "area_small": 1.5893587638670894,
+   "area_medium": 2.1224804092851812,
+   "area_large": -2.1759253843537323,
+   "not_largest": 2.7698951913379943,
+   "all": 0.983589935590615
+  },
+  "B40-C10|G-pl-0.7": {
+   "area_small": 2.044243916346389,
+   "area_medium": 2.638148020095194,
+   "area_large": -1.7206711102670056,
+   "not_largest": 3.026995384295404,
+   "all": 1.5073426822588516
+  },
+  "B40-C10|G-pl-tuned": {
+   "area_small": 3.068440357863402,
+   "area_medium": 5.282219737035966,
+   "area_large": 3.3848143757182214,
+   "not_largest": 5.21044302747931,
+   "all": 3.819602469710697
+  },
+  "B40-C10|L-cl": {
+   "area_small": 0.1830247180191371,
+   "area_medium": 0.03219878711416276,
+   "area_large": -1.2853481914132665,
+   "not_largest": 0.20577444542883563,
+   "all": -0.39632208161761895
+  },
+  "B40-C10|U4-cl[G-pl-0.7]": {
+   "area_small": 2.044301894633628,
+   "area_medium": 2.642346144627858,
+   "area_large": -1.7199078395699203,
+   "not_largest": 3.029046583921738,
+   "all": 1.5086560838760097
+  },
+  "B40-C10|U4-cl[G-pl-tuned]": {
+   "area_small": 3.0681900529673634,
+   "area_medium": 5.2833874098670845,
+   "area_large": 3.385386800209801,
+   "not_largest": 5.211008613952397,
+   "all": 3.820103287215242
+  },
+  "B40-C10|U4-cl[G-naive]": {
+   "area_small": 1.5888618023165957,
+   "area_medium": 2.1232006504228047,
+   "area_large": -2.175608817965712,
+   "not_largest": 2.770075180992791,
+   "all": 0.9839151883197749
+  }
+ },
+ "P_nonCL_U4_vs_2": {
+  "pass": false,
+  "detail": {
+   "area_small": [
+    -0.00011136849173472758,
+    9.703393170071458e-06,
+    ">= +3",
+    false
+   ],
+   "area_medium": [
+    -0.0002951742739796259,
+    6.734573782790268e-05,
+    ">= +2",
+    false
+   ],
+   "all": [
+    -0.00020420823168857774,
+    4.2639333990662685e-05,
+    ">= +2",
+    false
+   ],
+   "area_large": [
+    -9.967866210066252e-05,
+    2.8207619610540186e-05,
+    ">= -0.5",
+    true
+   ]
+  }
+ },
+ "status": "OK"
+}
