@@ -1,0 +1,194 @@
+[{"stream_name":"stderr","time":8.022604098,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.022644035,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.034604919,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.034635182,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.034640845,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.034644898,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.702396894,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.702431967,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.702438068,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.702442337,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.281659843,"data":"torch 2.11.0+cu130 gpus 2\n"}
+,{"stream_name":"stdout","time":18.743715455,"data":"features: /kaggle/input/notebooks/dyhngg/mlcil-w1-extract-dino1b-448/feats_dino1b ['meta.npz', 'pca.npz', 'train_cls.npy', 'train_meanpatch.npy', 'train_patch_pca.npy', 'val_cls.npy', 'val_meanpatch.npy', 'val_patch_pca.npy']\n"}
+,{"stream_name":"stdout","time":19.118884381,"data":"train (20000, 80) val (10000, 80) PCA dim 256 patch dims [256, 128]\n"}
+,{"stream_name":"stdout","time":19.132766346,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":19.150621446,"data":"Writing worker_cl.py\n"}
+,{"stream_name":"stdout","time":20.534046759,"data":"params from NB4: {'0': {'L_k': 10, 'L_eps': 1e-05, 'G_lam': 0.01}, '1': {'L_k': 10, 'L_eps': 1e-05, 'G_lam': 0.01}, '2': {'L_k': 10, 'L_eps': 1e-06, 'G_lam': 0.01}}\n"}
+,{"stream_name":"stdout","time":20.534076051,"data":"\n"}
+,{"stream_name":"stdout","time":20.534081565,"data":"=== workers\n"}
+,{"stream_name":"stdout","time":27.311240811,"data":"/kaggle/working/worker_cl.py:22: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":27.31229568,"data":"  x = torch.from_numpy(np.ascontiguousarray(Pm[a:a + BCH])).to(dev).float()\n"}
+,{"stream_name":"stdout","time":73.825472317,"data":"[B40-C10] per-image Gram + val patches ready (50s), N=20000, patches/img=784, D=256\n"}
+,{"stream_name":"stdout","time":80.76550865,"data":"[B40-C10]  seed 0 task 0: 40 classes, 14785 imgs (hold 2957), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (57s)\n"}
+,{"stream_name":"stdout","time":85.16983735,"data":"[B40-C10]  seed 0 task 1: 10 classes, 12504 imgs (hold 2501), b={'naive': -2.25, 'pl0.7': -2.25, 'plT': -2.25} (61s)\n"}
+,{"stream_name":"stdout","time":87.221966008,"data":"[B40-C10]  seed 0 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (63s)\n"}
+,{"stream_name":"stdout","time":89.186416574,"data":"[B40-C10]  seed 0 task 3: 10 classes, 4170 imgs (hold 834), b={'naive': -2.0, 'pl0.7': -2.0, 'plT': -2.0} (65s)\n"}
+,{"stream_name":"stdout","time":91.48467295,"data":"[B40-C10]  seed 0 task 4: 10 classes, 5353 imgs (hold 1071), b={'naive': -1.5, 'pl0.7': -1.5, 'plT': -1.5} (68s)\n"}
+,{"stream_name":"stdout","time":96.396706792,"data":"[B40-C10] oracle B seed 0 task 0: 40 classes, 14785 imgs (hold 2957), b={'oracle': -5.0} (72s)\n"}
+,{"stream_name":"stdout","time":100.181532383,"data":"[B40-C10] oracle B seed 0 task 1: 10 classes, 12504 imgs (hold 2501), b={'oracle': -5.0} (76s)\n"}
+,{"stream_name":"stdout","time":101.981193623,"data":"[B40-C10] oracle B seed 0 task 2: 10 classes, 4576 imgs (hold 915), b={'oracle': -5.0} (78s)\n"}
+,{"stream_name":"stdout","time":103.634295771,"data":"[B40-C10] oracle B seed 0 task 3: 10 classes, 4170 imgs (hold 834), b={'oracle': -2.75} (80s)\n"}
+,{"stream_name":"stdout","time":105.590948261,"data":"[B40-C10] oracle B seed 0 task 4: 10 classes, 5353 imgs (hold 1071), b={'oracle': -5.0} (82s)\n"}
+,{"stream_name":"stdout","time":112.768486515,"data":"[B40-C10] one-shot A seed 0 task 0: 80 classes, 20000 imgs (hold 4000), b={'oracle': -5.0} (89s)\n"}
+,{"stream_name":"stdout","time":115.163612259,"data":"[B40-C10] reversed seed 0 task 0: 10 classes, 5353 imgs (hold 1071), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (91s)\n"}
+,{"stream_name":"stdout","time":117.188199999,"data":"[B40-C10] reversed seed 0 task 1: 10 classes, 4170 imgs (hold 834), b={'naive': -2.25, 'pl0.7': -2.25, 'plT': -2.25} (93s)\n"}
+,{"stream_name":"stdout","time":119.313351671,"data":"[B40-C10] reversed seed 0 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (95s)\n"}
+,{"stream_name":"stdout","time":123.795617172,"data":"[B40-C10] reversed seed 0 task 3: 10 classes, 12504 imgs (hold 2501), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (100s)\n"}
+,{"stream_name":"stdout","time":130.231623305,"data":"[B40-C10] reversed seed 0 task 4: 40 classes, 14785 imgs (hold 2957), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (106s)\n"}
+,{"stream_name":"stdout","time":130.371707822,"data":"[B40-C10] order invariance of L-cl: max rel. error 5.890857934787164e-08\n"}
+,{"stream_name":"stdout","time":136.65341852,"data":"[B40-C10]  seed 1 task 0: 40 classes, 14785 imgs (hold 2957), b={'naive': -4.25, 'pl0.7': -4.25, 'plT': -4.25} (113s)\n"}
+,{"stream_name":"stdout","time":141.026315944,"data":"[B40-C10]  seed 1 task 1: 10 classes, 12504 imgs (hold 2501), b={'naive': -2.0, 'pl0.7': -2.0, 'plT': -2.0} (117s)\n"}
+,{"stream_name":"stdout","time":143.13904502,"data":"[B40-C10]  seed 1 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (119s)\n"}
+,{"stream_name":"stdout","time":145.111561311,"data":"[B40-C10]  seed 1 task 3: 10 classes, 4170 imgs (hold 834), b={'naive': -1.25, 'pl0.7': -1.25, 'plT': -1.25} (121s)\n"}
+,{"stream_name":"stdout","time":147.392299172,"data":"[B40-C10]  seed 1 task 4: 10 classes, 5353 imgs (hold 1071), b={'naive': -1.5, 'pl0.7': -1.5, 'plT': -1.5} (123s)\n"}
+,{"stream_name":"stdout","time":152.3137257,"data":"[B40-C10] oracle B seed 1 task 0: 40 classes, 14785 imgs (hold 2957), b={'oracle': -4.25} (128s)\n"}
+,{"stream_name":"stdout","time":156.093342463,"data":"[B40-C10] oracle B seed 1 task 1: 10 classes, 12504 imgs (hold 2501), b={'oracle': -5.0} (132s)\n"}
+,{"stream_name":"stdout","time":157.841131839,"data":"[B40-C10] oracle B seed 1 task 2: 10 classes, 4576 imgs (hold 915), b={'oracle': -5.0} (134s)\n"}
+,{"stream_name":"stdout","time":159.50878603,"data":"[B40-C10] oracle B seed 1 task 3: 10 classes, 4170 imgs (hold 834), b={'oracle': -2.5} (136s)\n"}
+,{"stream_name":"stdout","time":161.446423901,"data":"[B40-C10] oracle B seed 1 task 4: 10 classes, 5353 imgs (hold 1071), b={'oracle': -2.0} (137s)\n"}
+,{"stream_name":"stdout","time":168.572343962,"data":"[B40-C10] one-shot A seed 1 task 0: 80 classes, 20000 imgs (hold 4000), b={'oracle': -5.0} (145s)\n"}
+,{"stream_name":"stdout","time":174.864553631,"data":"[B40-C10]  seed 2 task 0: 40 classes, 14785 imgs (hold 2957), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (151s)\n"}
+,{"stream_name":"stdout","time":179.218846468,"data":"[B40-C10]  seed 2 task 1: 10 classes, 12504 imgs (hold 2501), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (155s)\n"}
+,{"stream_name":"stdout","time":181.330043917,"data":"[B40-C10]  seed 2 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -5.0, 'pl0.7': -5.0, 'plT': -5.0} (157s)\n"}
+,{"stream_name":"stdout","time":183.326847769,"data":"[B40-C10]  seed 2 task 3: 10 classes, 4170 imgs (hold 834), b={'naive': -1.75, 'pl0.7': -1.75, 'plT': -1.75} (159s)\n"}
+,{"stream_name":"stdout","time":185.650875277,"data":"[B40-C10]  seed 2 task 4: 10 classes, 5353 imgs (hold 1071), b={'naive': -2.5, 'pl0.7': -2.5, 'plT': -2.5} (162s)\n"}
+,{"stream_name":"stdout","time":190.725276761,"data":"[B40-C10] oracle B seed 2 task 0: 40 classes, 14785 imgs (hold 2957), b={'oracle': -5.0} (167s)\n"}
+,{"stream_name":"stdout","time":194.566129264,"data":"[B40-C10] oracle B seed 2 task 1: 10 classes, 12504 imgs (hold 2501), b={'oracle': -5.0} (171s)\n"}
+,{"stream_name":"stdout","time":196.336956798,"data":"[B40-C10] oracle B seed 2 task 2: 10 classes, 4576 imgs (hold 915), b={'oracle': -5.0} (172s)\n"}
+,{"stream_name":"stdout","time":198.01507868,"data":"[B40-C10] oracle B seed 2 task 3: 10 classes, 4170 imgs (hold 834), b={'oracle': -5.0} (174s)\n"}
+,{"stream_name":"stdout","time":199.976056432,"data":"[B40-C10] oracle B seed 2 task 4: 10 classes, 5353 imgs (hold 1071), b={'oracle': -5.0} (176s)\n"}
+,{"stream_name":"stdout","time":207.150716686,"data":"[B40-C10] one-shot A seed 2 task 0: 80 classes, 20000 imgs (hold 4000), b={'oracle': -5.0} (183s)\n"}
+,{"stream_name":"stdout","time":207.250837221,"data":"[B40-C10] done 183.3 s\n"}
+,{"stream_name":"stdout","time":212.100145543,"data":"\n"}
+,{"stream_name":"stdout","time":212.10017854,"data":"=== evaluate\n"}
+,{"stream_name":"stdout","time":243.740604103,"data":"order invariance of L-cl (reversed task order, SAME multiset of each protocol; NOT vs reference A): {'B40-C10': 5.890857934787164e-08}\n"}
+,{"stream_name":"stdout","time":243.740642608,"data":"\n"}
+,{"stream_name":"stdout","time":243.740662715,"data":"=== report\n"}
+,{"stream_name":"stdout","time":243.856235263,"data":"reference A - NB4 (mAP points, should be ~0): {'A one-shot: G|area_small': 0.003, 'A one-shot: G|area_medium': 0.004, 'A one-shot: G|area_large': -0.003, 'A one-shot: G|not_largest': 0.005, 'A one-shot: G|all': -0.002, 'A one-shot: L|area_small': 0.003, 'A one-shot: L|area_medium': -0.008, 'A one-shot: L|area_large': 0.002, 'A one-shot: L|not_largest': 0.004, 'A one-shot: L|all': -0.007, 'A one-shot: U4|area_small': 0.003, 'A one-shot: U4|area_medium': 0.003, 'A one-shot: U4|area_large': -0.003, 'A one-shot: U4|not_largest': 0.004, 'A one-shot: U4|all': -0.003}\n"}
+,{"stream_name":"stdout","time":243.856282552,"data":"\n"}
+,{"stream_name":"stdout","time":243.856287303,"data":"===== B40-C10: mAP after each task, KRT test set, mean over seeds (final ± SD | avg over tasks)\n"}
+,{"stream_name":"stdout","time":243.856291916,"data":"-- area_small\n"}
+,{"stream_name":"stdout","time":243.856295339,"data":"   A one-shot: G                 21.39  21.62  22.62  24.29  23.92 |  23.92±0.00 |  22.77±0.00\n"}
+,{"stream_name":"stdout","time":243.856298884,"data":"   A one-shot: L                  9.10   8.56   9.04  10.41   9.63 |   9.63±0.00 |   9.35±0.00\n"}
+,{"stream_name":"stdout","time":243.856315024,"data":"   A one-shot: U4                21.39  21.62  22.62  24.29  23.92 |  23.92±0.00 |  22.77±0.00\n"}
+,{"stream_name":"stdout","time":243.856318121,"data":"   B oracle: G                   22.67  21.56  22.57  24.19  23.59 |  23.59±0.00 |  22.92±0.00\n"}
+,{"stream_name":"stdout","time":243.856320874,"data":"   B oracle: L                    9.27   8.48   8.99  10.49   9.59 |   9.59±0.00 |   9.36±0.00\n"}
+,{"stream_name":"stdout","time":243.8563236,"data":"   B oracle: U4                  22.67  21.55  22.57  24.18  23.59 |  23.59±0.00 |  22.91±0.01\n"}
+,{"stream_name":"stdout","time":243.856326512,"data":"   G-naive                       22.67  21.13  21.65  23.20  22.38 |  22.38±0.00 |  22.21±0.00\n"}
+,{"stream_name":"stdout","time":243.856329306,"data":"   G-pl-0.7                      22.67  20.62  21.17  22.84  21.99 |  21.99±0.00 |  21.86±0.00\n"}
+,{"stream_name":"stdout","time":243.856332026,"data":"   G-pl-tuned                    22.67  20.03  20.50  21.77  20.95 |  20.95±0.03 |  21.18±0.01\n"}
+,{"stream_name":"stdout","time":243.856335078,"data":"   L-cl                           9.27   8.58   8.96  10.37   9.37 |   9.37±0.00 |   9.31±0.00\n"}
+,{"stream_name":"stdout","time":244.02818862,"data":"   U4-cl[G-naive]                22.67  21.12  21.65  23.19  22.38 |  22.38±0.00 |  22.20±0.00\n"}
+,{"stream_name":"stdout","time":244.028231199,"data":"   U4-cl[G-pl-0.7]               22.67  20.61  21.17  22.83  21.99 |  21.99±0.00 |  21.85±0.00\n"}
+,{"stream_name":"stdout","time":244.028235974,"data":"   U4-cl[G-pl-0.7|N-frz]         22.67  20.60  21.14  22.81  21.94 |  21.94±0.05 |  21.83±0.02\n"}
+,{"stream_name":"stdout","time":244.028239012,"data":"   U4-cl[G-pl-0.7|b-re]          22.67  20.10  21.17  22.57  21.61 |  21.61±0.27 |  21.62±0.16\n"}
+,{"stream_name":"stdout","time":244.028241809,"data":"   U4-cl[G-pl-tuned]             22.67  20.01  20.50  21.76  20.94 |  20.94±0.03 |  21.18±0.02\n"}
+,{"stream_name":"stdout","time":244.02824473,"data":"   U4-cl[G-pl-tuned|N-frz]       22.67  20.02  20.49  21.75  20.93 |  20.93±0.04 |  21.17±0.02\n"}
+,{"stream_name":"stdout","time":244.028247461,"data":"   U4-cl[G-pl-tuned|b-re]        22.67  19.62  20.50  21.49  20.62 |  20.62±0.25 |  20.98±0.14\n"}
+,{"stream_name":"stdout","time":244.028250198,"data":"-- area_medium\n"}
+,{"stream_name":"stdout","time":244.028252715,"data":"   A one-shot: G                 48.95  47.43  46.91  46.83  47.70 |  47.70±0.00 |  47.57±0.00\n"}
+,{"stream_name":"stdout","time":244.02825542,"data":"   A one-shot: L                 18.65  18.25  18.26  19.18  18.43 |  18.43±0.00 |  18.55±0.00\n"}
+,{"stream_name":"stdout","time":244.028258483,"data":"   A one-shot: U4                48.95  47.43  46.91  46.83  47.70 |  47.70±0.00 |  47.57±0.00\n"}
+,{"stream_name":"stdout","time":244.028261167,"data":"   B oracle: G                   49.71  47.53  46.78  46.58  47.20 |  47.20±0.00 |  47.56±0.00\n"}
+,{"stream_name":"stdout","time":244.028263785,"data":"   B oracle: L                   18.48  17.57  17.58  18.61  17.71 |  17.71±0.00 |  17.99±0.00\n"}
+,{"stream_name":"stdout","time":244.028266483,"data":"   B oracle: U4                  49.71  47.50  46.77  46.55  47.19 |  47.19±0.01 |  47.54±0.01\n"}
+,{"stream_name":"stdout","time":244.028269102,"data":"   G-naive                       49.71  45.70  44.31  44.50  45.17 |  45.17±0.00 |  45.88±0.00\n"}
+,{"stream_name":"stdout","time":244.028271725,"data":"   G-pl-0.7                      49.71  45.11  43.80  44.01  44.68 |  44.68±0.00 |  45.46±0.00\n"}
+,{"stream_name":"stdout","time":244.028274346,"data":"   G-pl-tuned                    49.71  44.76  43.16  42.98  42.50 |  42.50±0.20 |  44.62±0.03\n"}
+,{"stream_name":"stdout","time":244.028289725,"data":"   L-cl                          18.48  17.54  17.44  18.38  17.62 |  17.62±0.00 |  17.89±0.00\n"}
+,{"stream_name":"stdout","time":244.028292458,"data":"   U4-cl[G-naive]                49.71  45.64  44.30  44.47  45.16 |  45.16±0.01 |  45.86±0.02\n"}
+,{"stream_name":"stdout","time":244.02829505,"data":"   U4-cl[G-pl-0.7]               49.71  45.04  43.79  43.96  44.67 |  44.67±0.01 |  45.43±0.02\n"}
+,{"stream_name":"stdout","time":244.028297677,"data":"   U4-cl[G-pl-0.7|N-frz]         49.71  44.98  43.61  43.70  44.26 |  44.26±0.22 |  45.25±0.11\n"}
+,{"stream_name":"stdout","time":244.028301407,"data":"   U4-cl[G-pl-0.7|b-re]          49.71  44.21  43.80  43.00  44.15 |  44.15±0.30 |  44.98±0.24\n"}
+,{"stream_name":"stdout","time":244.028304114,"data":"   U4-cl[G-pl-tuned]             49.71  44.70  43.16  42.95  42.50 |  42.50±0.20 |  44.60±0.01\n"}
+,{"stream_name":"stdout","time":244.028306813,"data":"   U4-cl[G-pl-tuned|N-frz]       49.71  44.68  43.08  42.85  42.37 |  42.37±0.19 |  44.54±0.01\n"}
+,{"stream_name":"stdout","time":244.028309437,"data":"   U4-cl[G-pl-tuned|b-re]        49.71  44.00  43.16  42.10  42.06 |  42.06±0.06 |  44.21±0.19\n"}
+,{"stream_name":"stdout","time":244.028312104,"data":"-- area_large\n"}
+,{"stream_name":"stdout","time":244.028314591,"data":"   A one-shot: G                 67.41  65.36  63.90  62.35  63.92 |  63.92±0.00 |  64.59±0.00\n"}
+,{"stream_name":"stdout","time":244.028317273,"data":"   A one-shot: L                 33.58  32.07  29.23  27.71  28.30 |  28.30±0.00 |  30.18±0.00\n"}
+,{"stream_name":"stdout","time":244.02831989,"data":"   A one-shot: U4                67.41  65.36  63.90  62.35  63.92 |  63.92±0.00 |  64.59±0.00\n"}
+,{"stream_name":"stdout","time":244.028322513,"data":"   B oracle: G                   67.54  65.22  63.50  61.91  63.05 |  63.05±0.00 |  64.25±0.00\n"}
+,{"stream_name":"stdout","time":244.028325124,"data":"   B oracle: L                   33.30  31.22  28.29  26.60  27.03 |  27.03±0.00 |  29.29±0.00\n"}
+,{"stream_name":"stdout","time":244.028327825,"data":"   B oracle: U4                  67.54  65.21  63.50  61.90  63.05 |  63.05±0.00 |  64.24±0.00\n"}
+,{"stream_name":"stdout","time":244.028330443,"data":"   G-naive                       67.54  66.12  65.06  63.48  65.02 |  65.02±0.00 |  65.44±0.00\n"}
+,{"stream_name":"stdout","time":244.028333069,"data":"   G-pl-0.7                      67.54  65.81  64.67  63.25  64.72 |  64.72±0.00 |  65.20±0.00\n"}
+,{"stream_name":"stdout","time":244.028335714,"data":"   G-pl-tuned                    67.54  62.77  60.86  59.21  59.59 |  59.59±0.02 |  61.99±0.09\n"}
+,{"stream_name":"stdout","time":244.028338468,"data":"   L-cl                          33.30  31.54  28.90  27.42  28.25 |  28.25±0.00 |  29.88±0.00\n"}
+,{"stream_name":"stdout","time":244.028341109,"data":"   U4-cl[G-naive]                67.54  66.11  65.06  63.47  65.01 |  65.01±0.00 |  65.44±0.00\n"}
+,{"stream_name":"stdout","time":244.028343732,"data":"   U4-cl[G-pl-0.7]               67.54  65.79  64.67  63.23  64.71 |  64.71±0.00 |  65.19±0.01\n"}
+,{"stream_name":"stdout","time":244.02834635,"data":"   U4-cl[G-pl-0.7|N-frz]         67.54  65.78  64.63  63.17  64.61 |  64.61±0.06 |  65.15±0.03\n"}
+,{"stream_name":"stdout","time":244.02834904,"data":"   U4-cl[G-pl-0.7|b-re]          67.54  65.60  64.67  62.86  64.41 |  64.41±0.16 |  65.02±0.10\n"}
+,{"stream_name":"stdout","time":244.028351763,"data":"   U4-cl[G-pl-tuned]             67.54  62.76  60.86  59.20  59.58 |  59.58±0.02 |  61.99±0.09\n"}
+,{"stream_name":"stdout","time":244.028354382,"data":"   U4-cl[G-pl-tuned|N-frz]       67.54  62.76  60.85  59.18  59.55 |  59.55±0.03 |  61.98±0.10\n"}
+,{"stream_name":"stdout","time":244.028360835,"data":"   U4-cl[G-pl-tuned|b-re]        67.54  62.60  60.86  58.87  59.34 |  59.34±0.11 |  61.84±0.17\n"}
+,{"stream_name":"stdout","time":244.028363588,"data":"-- not_largest\n"}
+,{"stream_name":"stdout","time":244.028366469,"data":"   A one-shot: G                 52.90  52.71  53.19  53.31  53.30 |  53.30±0.00 |  53.08±0.00\n"}
+,{"stream_name":"stdout","time":244.028369163,"data":"   A one-shot: L                 22.64  22.90  22.86  24.05  23.09 |  23.09±0.00 |  23.11±0.00\n"}
+,{"stream_name":"stdout","time":244.028371792,"data":"   A one-shot: U4                52.90  52.71  53.19  53.31  53.30 |  53.30±0.00 |  53.08±0.00\n"}
+,{"stream_name":"stdout","time":244.028374407,"data":"   B oracle: G                   53.67  52.67  53.09  53.15  52.94 |  52.94±0.00 |  53.10±0.00\n"}
+,{"stream_name":"stdout","time":244.028377031,"data":"   B oracle: L                   22.86  22.33  22.46  23.68  22.40 |  22.40±0.00 |  22.75±0.00\n"}
+,{"stream_name":"stdout","time":244.028379649,"data":"   B oracle: U4                  53.67  52.64  53.09  53.13  52.93 |  52.93±0.00 |  53.09±0.01\n"}
+,{"stream_name":"stdout","time":244.028382273,"data":"   G-naive                       53.67  50.49  50.58  50.72  50.06 |  50.06±0.00 |  51.10±0.00\n"}
+,{"stream_name":"stdout","time":244.028384887,"data":"   G-pl-0.7                      53.67  50.38  50.30  50.48  49.84 |  49.84±0.00 |  50.93±0.00\n"}
+,{"stream_name":"stdout","time":244.02838751,"data":"   G-pl-tuned                    53.67  50.17  49.65  49.66  47.99 |  47.99±0.22 |  50.23±0.04\n"}
+,{"stream_name":"stdout","time":244.028390113,"data":"   L-cl                          22.86  21.91  22.06  23.38  22.14 |  22.14±0.00 |  22.47±0.00\n"}
+,{"stream_name":"stdout","time":244.028392733,"data":"   U4-cl[G-naive]                53.67  50.44  50.58  50.70  50.05 |  50.05±0.01 |  51.09±0.01\n"}
+,{"stream_name":"stdout","time":244.028395357,"data":"   U4-cl[G-pl-0.7]               53.67  50.32  50.30  50.44  49.83 |  49.83±0.01 |  50.91±0.02\n"}
+,{"stream_name":"stdout","time":244.028397994,"data":"   U4-cl[G-pl-0.7|N-frz]         53.67  50.30  50.18  50.27  49.56 |  49.56±0.16 |  50.80±0.08\n"}
+,{"stream_name":"stdout","time":244.080313693,"data":"   U4-cl[G-pl-0.7|b-re]          53.67  49.56  50.30  49.72  49.30 |  49.30±0.32 |  50.51±0.23\n"}
+,{"stream_name":"stdout","time":244.080350159,"data":"   U4-cl[G-pl-tuned]             53.67  50.13  49.65  49.64  47.99 |  47.99±0.21 |  50.22±0.03\n"}
+,{"stream_name":"stdout","time":244.080355263,"data":"   U4-cl[G-pl-tuned|N-frz]       53.67  50.13  49.60  49.57  47.92 |  47.92±0.20 |  50.18±0.02\n"}
+,{"stream_name":"stdout","time":244.080359955,"data":"   U4-cl[G-pl-tuned|b-re]        53.67  49.56  49.65  49.00  47.55 |  47.55±0.05 |  49.89±0.17\n"}
+,{"stream_name":"stdout","time":244.080364458,"data":"-- all\n"}
+,{"stream_name":"stdout","time":244.080368289,"data":"   A one-shot: G                 72.06  70.67  70.25  69.32  69.52 |  69.52±0.00 |  70.36±0.00\n"}
+,{"stream_name":"stdout","time":244.080372427,"data":"   A one-shot: L                 41.14  39.60  38.05  37.72  37.59 |  37.59±0.00 |  38.82±0.00\n"}
+,{"stream_name":"stdout","time":244.080376324,"data":"   A one-shot: U4                72.06  70.67  70.25  69.32  69.52 |  69.52±0.00 |  70.36±0.00\n"}
+,{"stream_name":"stdout","time":244.080380911,"data":"   B oracle: G                   72.53  70.55  70.04  69.00  69.03 |  69.03±0.00 |  70.23±0.00\n"}
+,{"stream_name":"stdout","time":244.080385223,"data":"   B oracle: L                   41.47  38.92  37.35  36.91  36.58 |  36.58±0.00 |  38.25±0.00\n"}
+,{"stream_name":"stdout","time":244.08040302,"data":"   B oracle: U4                  72.53  70.54  70.04  68.99  69.03 |  69.03±0.00 |  70.22±0.01\n"}
+,{"stream_name":"stdout","time":244.080407011,"data":"   G-naive                       72.53  69.82  69.20  68.27  68.11 |  68.11±0.00 |  69.59±0.00\n"}
+,{"stream_name":"stdout","time":244.08041237,"data":"   G-pl-0.7                      72.53  69.39  68.75  67.86  67.70 |  67.70±0.00 |  69.25±0.00\n"}
+,{"stream_name":"stdout","time":244.080421134,"data":"   G-pl-tuned                    72.53  68.63  67.58  66.44  65.47 |  65.47±0.07 |  68.13±0.02\n"}
+,{"stream_name":"stdout","time":244.080423987,"data":"   L-cl                          41.47  38.84  37.42  37.06  36.95 |  36.95±0.00 |  38.35±0.00\n"}
+,{"stream_name":"stdout","time":244.240202062,"data":"   U4-cl[G-naive]                72.53  69.80  69.20  68.25  68.11 |  68.11±0.00 |  69.58±0.01\n"}
+,{"stream_name":"stdout","time":244.240237413,"data":"   U4-cl[G-pl-0.7]               72.53  69.37  68.75  67.84  67.69 |  67.69±0.01 |  69.23±0.01\n"}
+,{"stream_name":"stdout","time":244.240243438,"data":"   U4-cl[G-pl-0.7|N-frz]         72.53  69.35  68.70  67.78  67.58 |  67.58±0.06 |  69.19±0.03\n"}
+,{"stream_name":"stdout","time":244.240248487,"data":"   U4-cl[G-pl-0.7|b-re]          72.53  69.08  68.75  67.37  67.33 |  67.33±0.21 |  69.01±0.13\n"}
+,{"stream_name":"stdout","time":244.240253261,"data":"   U4-cl[G-pl-tuned]             72.53  68.61  67.57  66.43  65.47 |  65.47±0.07 |  68.12±0.03\n"}
+,{"stream_name":"stdout","time":244.240257877,"data":"   U4-cl[G-pl-tuned|N-frz]       72.53  68.61  67.55  66.40  65.43 |  65.43±0.06 |  68.10±0.03\n"}
+,{"stream_name":"stdout","time":244.240262463,"data":"   U4-cl[G-pl-tuned|b-re]        72.53  68.37  67.58  66.00  65.15 |  65.15±0.12 |  67.92±0.13\n"}
+,{"stream_name":"stdout","time":244.24026709,"data":"\n"}
+,{"stream_name":"stdout","time":244.240271293,"data":"   decomposition at the last task (old val, KRT): A - B = duplicated images; B - continual = missing labels only\n"}
+,{"stream_name":"stdout","time":244.240275993,"data":"   G: A-B area_small:+0.34 area_medium:+0.51 area_large:+0.86 not_largest:+0.37 all:+0.48\n"}
+,{"stream_name":"stdout","time":244.24028053,"data":"   L: A-B area_small:+0.04 area_medium:+0.72 area_large:+1.28 not_largest:+0.69 all:+1.01\n"}
+,{"stream_name":"stdout","time":244.2402851,"data":"   U4: A-B area_small:+0.34 area_medium:+0.51 area_large:+0.87 not_largest:+0.37 all:+0.49\n"}
+,{"stream_name":"stdout","time":244.240289697,"data":"   loss due to continual = B - continual (last task):\n"}
+,{"stream_name":"stdout","time":244.240294229,"data":"   G-naive                area_small:+1.21±0.00 area_medium:+2.03±0.00 area_large:-1.96±0.00 not_largest:+2.88±0.00 all:+0.92±0.00\n"}
+,{"stream_name":"stdout","time":244.240299232,"data":"   G-pl-0.7               area_small:+1.60±0.00 area_medium:+2.52±0.00 area_large:-1.67±0.00 not_largest:+3.10±0.00 all:+1.34±0.00\n"}
+,{"stream_name":"stdout","time":244.240304046,"data":"   G-pl-tuned             area_small:+2.64±0.03 area_medium:+4.69±0.20 area_large:+3.47±0.02 not_largest:+4.94±0.22 all:+3.56±0.07\n"}
+,{"stream_name":"stdout","time":244.240308907,"data":"   L-cl                   area_small:+0.22±0.00 area_medium:+0.10±0.00 area_large:-1.22±0.00 not_largest:+0.26±0.00 all:-0.37±0.00\n"}
+,{"stream_name":"stdout","time":244.287879887,"data":"   U4-cl[G-naive]         area_small:+1.21±0.00 area_medium:+2.03±0.00 area_large:-1.96±0.00 not_largest:+2.88±0.00 all:+0.92±0.00\n"}
+,{"stream_name":"stdout","time":244.287913869,"data":"   U4-cl[G-pl-0.7]        area_small:+1.60±0.00 area_medium:+2.53±0.01 area_large:-1.67±0.00 not_largest:+3.10±0.00 all:+1.34±0.00\n"}
+,{"stream_name":"stdout","time":244.408454935,"data":"   U4-cl[G-pl-tuned]      area_small:+2.64±0.03 area_medium:+4.70±0.20 area_large:+3.47±0.02 not_largest:+4.94±0.22 all:+3.56±0.07\n"}
+,{"stream_name":"stdout","time":244.408485301,"data":"   P1 [B40-C10] L-cl loses less than G-naive vs reference B (all and small): ĐÚNG {'pass': True, 'L-cl_loss': {'all': -0.3676961263020833, 'area_small': 0.22371133168538412}, 'G-naive_loss': {'all': 0.920196533203125, 'area_small': 1.2081031799316406}}\n"}
+,{"stream_name":"stdout","time":244.408492569,"data":"   (old val, info) U4-cl[G-pl-0.7] - G-pl-0.7: area_small:-0.00 area_medium:-0.01 area_large:-0.01 not_largest:-0.01 all:-0.01 | U4-cl[G-naive] - G-pl-0.7: area_small:+0.39 area_medium:+0.48 area_large:+0.29 not_largest:+0.22 all:+0.41\n"}
+,{"stream_name":"stdout","time":244.408497549,"data":"   (old val, info) U4-cl[G-pl-tuned] - G-pl-tuned: area_small:-0.00 area_medium:-0.01 area_large:-0.00 not_largest:-0.01 all:-0.00 | U4-cl[G-naive] - G-pl-tuned: area_small:+1.43 area_medium:+2.66 area_large:+5.43 not_largest:+2.06 all:+2.63\n"}
+,{"stream_name":"stdout","time":244.408502639,"data":"\n"}
+,{"stream_name":"stdout","time":244.408507175,"data":"two-stage approximation: z statistics of the final models vs those used (holdout of each task):\n"}
+,{"stream_name":"stdout","time":244.408512029,"data":"                mean_shift_in_sd         sd_ratio_minus1        \n"}
+,{"stream_name":"stdout","time":244.408516543,"data":"                           mean     max            mean     max\n"}
+,{"stream_name":"stdout","time":244.408521077,"data":"protocol score                                                 \n"}
+,{"stream_name":"stdout","time":244.408525553,"data":"B40-C10  L               0.0229  0.0377          0.0137  0.0196\n"}
+,{"stream_name":"stdout","time":244.408530278,"data":"         naive           0.0289  0.0444          0.0768  0.1219\n"}
+,{"stream_name":"stdout","time":244.40853458,"data":"         pl0.7           0.0248  0.0347          0.0637  0.0830\n"}
+,{"stream_name":"stdout","time":244.408538507,"data":"         plT             0.0188  0.0269          0.0472  0.0661\n"}
+,{"stream_name":"stdout","time":244.408542456,"data":"status OK\n"}
+,{"stream_name":"stderr","time":248.150006105,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":248.150039058,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":248.317932351,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":248.317967851,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":249.157603473,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":249.251930191,"data":"[NbConvertApp] Writing 65110 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":252.170460412,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":252.933052927,"data":"[NbConvertApp] Writing 552505 bytes to __results__.html\n"}
+]
