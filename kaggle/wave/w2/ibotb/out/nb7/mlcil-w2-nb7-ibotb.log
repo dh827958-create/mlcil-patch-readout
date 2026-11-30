@@ -1,0 +1,161 @@
+[{"stream_name":"stderr","time":5.734018352,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.734063156,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.504649619,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.504675104,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.504680002,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.504684295,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.064087842,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.064109765,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.064113474,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.0641304,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":25.027966758,"data":"torch 2.11.0+cu130 timm 1.0.31 gpus 2\n"}
+,{"stream_name":"stdout","time":40.941168334,"data":"{\n"}
+,{"stream_name":"stdout","time":40.941195952,"data":" \"ann\": {\n"}
+,{"stream_name":"stdout","time":40.94120117,"data":"  \"train2014\": \"/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_train2014.json\",\n"}
+,{"stream_name":"stdout","time":40.941205993,"data":"  \"val2014\": \"/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_val2014.json\"\n"}
+,{"stream_name":"stdout","time":40.94121056,"data":" },\n"}
+,{"stream_name":"stdout","time":40.941215023,"data":" \"img\": {\n"}
+,{"stream_name":"stdout","time":40.941219805,"data":"  \"train2014\": \"/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/train2014\",\n"}
+,{"stream_name":"stdout","time":40.941224974,"data":"  \"val2014\": \"/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/val2014\"\n"}
+,{"stream_name":"stdout","time":40.9412306,"data":" }\n"}
+,{"stream_name":"stdout","time":40.941235456,"data":"}\n"}
+,{"stream_name":"stdout","time":40.962237544,"data":"\n"}
+,{"stream_name":"stdout","time":40.962294399,"data":"=== meta\n"}
+,{"stream_name":"stdout","time":48.436384005,"data":"val2014 {'json_images': 40504, 'missing_on_disk': 46, 'present': 40458, 'no_label_removed': 321, 'eligible': 40137, 'selected': 30137, 'missing_examples': ['COCO_val2014_000000023017.jpg', 'COCO_val2014_000000058636.jpg', 'COCO_val2014_000000101623.jpg', 'COCO_val2014_000000127135.jpg', 'COCO_val2014_000000130712.jpg']}\n"}
+,{"stream_name":"stdout","time":48.485586871,"data":"Writing worker_nb1.py\n"}
+,{"stream_name":"stdout","time":48.498764519,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":50.183100648,"data":"\n"}
+,{"stream_name":"stdout","time":50.183130785,"data":"=== inputs\n"}
+,{"stream_name":"stdout","time":51.930102471,"data":"unused val: {'n_images': 30137, 'overlap_with_old_val': 0, 'old_val': 10000, 'eligible': 40137} | frozen states: ['B40-C10|main|0', 'B40-C10|B|0', 'B40-C10|main|1', 'B40-C10|B|1', 'B40-C10|main|2', 'B40-C10|B|2', 'A|0', 'A|1', 'A|2']\n"}
+,{"stream_name":"stdout","time":51.93086822,"data":"\n"}
+,{"stream_name":"stdout","time":51.930898369,"data":"=== frozen_reproduces_nb6\n"}
+,{"stream_name":"stdout","time":114.564707734,"data":"frozen states vs NB6 scores on 500 old-val images, max rel. error: 4.820781050183131e-08\n"}
+,{"stream_name":"stdout","time":114.56474384,"data":"\n"}
+,{"stream_name":"stdout","time":114.564751536,"data":"=== selfcheck\n"}
+,{"stream_name":"stdout","time":132.602652896,"data":"[check:g0] {'fp16_vs_fp32_cls_cos_min': 0.9999989867210388, 'gpu_vs_pil_preproc_cls_cos_min': 0.9999631643295288, 'prefix_tokens': 1, 'dim': 768, 'n_patches': 784, 'mean': [0.485, 0.456, 0.406], 'std': [0.229, 0.224, 0.225], 'device': 'cuda'}\n"}
+,{"stream_name":"stdout","time":132.603552592,"data":"[check:g0] done {'decode_fallback': 0, 'oom_halvings': 0, 'images': 0, 'seconds': 7.6}\n"}
+,{"stream_name":"stdout","time":137.310009287,"data":"selfcheck {'fp16_vs_fp32_cls_cos_min': 0.9999989867210388, 'gpu_vs_pil_preproc_cls_cos_min': 0.9999631643295288, 'prefix_tokens': 1, 'dim': 768, 'n_patches': 784, 'mean': [0.485, 0.456, 0.406], 'std': [0.229, 0.224, 0.225], 'device': 'cuda', 'pass': True}\n"}
+,{"stream_name":"stdout","time":137.310057117,"data":"\n"}
+,{"stream_name":"stdout","time":137.310091289,"data":"=== extract_score\n"}
+,{"stream_name":"stdout","time":145.865923934,"data":"[ext_val:g0] 32/15069 imgs, 18.3 img/s\n"}
+,{"stream_name":"stdout","time":146.740674726,"data":"[ext_val:g1] 32/15068 imgs, 12.4 img/s\n"}
+,{"stream_name":"stdout","time":186.543636566,"data":"[ext_val:g1] 672/15068 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":186.677089924,"data":"[ext_val:g0] 672/15069 imgs, 15.8 img/s\n"}
+,{"stream_name":"stdout","time":226.417843196,"data":"[ext_val:g1] 1312/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":227.679827088,"data":"[ext_val:g0] 1312/15069 imgs, 15.7 img/s\n"}
+,{"stream_name":"stdout","time":266.730061495,"data":"[ext_val:g1] 1952/15068 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":267.829040375,"data":"[ext_val:g0] 1952/15069 imgs, 15.8 img/s\n"}
+,{"stream_name":"stdout","time":305.901285224,"data":"[ext_val:g1] 2592/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":307.96894114,"data":"[ext_val:g0] 2592/15069 imgs, 15.8 img/s\n"}
+,{"stream_name":"stdout","time":345.94302799,"data":"[ext_val:g1] 3232/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":347.657302183,"data":"[ext_val:g0] 3232/15069 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":384.659334031,"data":"[ext_val:g1] 3872/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":387.279974724,"data":"[ext_val:g0] 3872/15069 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":424.276019824,"data":"[ext_val:g1] 4512/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":427.889166695,"data":"[ext_val:g0] 4512/15069 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":464.116130497,"data":"[ext_val:g1] 5152/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":467.675291127,"data":"[ext_val:g0] 5152/15069 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":504.140398014,"data":"[ext_val:g1] 5792/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":507.66292797,"data":"[ext_val:g0] 5792/15069 imgs, 15.9 img/s\n"}
+,{"stream_name":"stdout","time":543.676589863,"data":"[ext_val:g1] 6432/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":547.00792886,"data":"[ext_val:g0] 6432/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":583.845680736,"data":"[ext_val:g1] 7072/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":586.806708978,"data":"[ext_val:g0] 7072/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":623.531419945,"data":"[ext_val:g1] 7712/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":626.464529545,"data":"[ext_val:g0] 7712/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":662.711831399,"data":"[ext_val:g1] 8352/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":666.592829638,"data":"[ext_val:g0] 8352/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":702.86009335,"data":"[ext_val:g1] 8992/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":706.693076388,"data":"[ext_val:g0] 8992/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":743.537494984,"data":"[ext_val:g1] 9632/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":747.072638734,"data":"[ext_val:g0] 9632/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":783.695933335,"data":"[ext_val:g1] 10272/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":786.925930187,"data":"[ext_val:g0] 10272/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":823.14627856,"data":"[ext_val:g1] 10912/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":826.391166826,"data":"[ext_val:g0] 10912/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":863.778465644,"data":"[ext_val:g1] 11552/15068 imgs, 16.1 img/s\n"}
+,{"stream_name":"stdout","time":865.928142419,"data":"[ext_val:g0] 11552/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":905.123663596,"data":"[ext_val:g1] 12192/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":906.049694546,"data":"[ext_val:g0] 12192/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":945.594023686,"data":"[ext_val:g1] 12832/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":946.485389035,"data":"[ext_val:g0] 12832/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":986.026547907,"data":"[ext_val:g0] 13472/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":986.315393246,"data":"[ext_val:g1] 13472/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":1026.48934963,"data":"[ext_val:g0] 14112/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":1026.818539275,"data":"[ext_val:g1] 14112/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":1065.72531293,"data":"[ext_val:g1] 14752/15068 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":1065.901159126,"data":"[ext_val:g0] 14752/15069 imgs, 16.0 img/s\n"}
+,{"stream_name":"stdout","time":1085.251949586,"data":"[ext_val:g1] done {'decode_fallback': 1, 'oom_halvings': 0, 'images': 15068, 'seconds': 941.1}\n"}
+,{"stream_name":"stdout","time":1085.257570154,"data":"[ext_val:g0] done {'decode_fallback': 0, 'oom_halvings': 0, 'images': 15069, 'seconds': 941.1}\n"}
+,{"stream_name":"stdout","time":1087.93106115,"data":"\n"}
+,{"stream_name":"stdout","time":1087.931099747,"data":"=== score_frozen\n"}
+,{"stream_name":"stdout","time":1092.218494645,"data":"\n"}
+,{"stream_name":"stdout","time":1092.218527537,"data":"=== evaluate\n"}
+,{"stream_name":"stdout","time":1187.388166872,"data":"\n"}
+,{"stream_name":"stdout","time":1187.388199451,"data":"=== predictions\n"}
+,{"stream_name":"stdout","time":1187.671315523,"data":"\n"}
+,{"stream_name":"stdout","time":1187.671342493,"data":"===== B40-C10: unused val (30137 images), final state, mean ± SD over seeds\n"}
+,{"stream_name":"stdout","time":1187.671349119,"data":"   A one-shot: G                area_small: 22.39±0.00 area_medium: 49.15±0.00 area_large: 65.60±0.00 not_largest: 53.79±0.00 all: 70.36±0.00\n"}
+,{"stream_name":"stdout","time":1187.67135483,"data":"   A one-shot: L                area_small: 13.01±0.00 area_medium: 25.21±0.02 area_large: 36.13±0.05 not_largest: 32.65±0.01 all: 46.69±0.03\n"}
+,{"stream_name":"stdout","time":1187.671370185,"data":"   A one-shot: U4               area_small: 22.38±0.00 area_medium: 49.15±0.00 area_large: 65.60±0.00 not_largest: 53.79±0.00 all: 70.36±0.00\n"}
+,{"stream_name":"stdout","time":1187.671374378,"data":"   B oracle: G                  area_small: 22.35±0.00 area_medium: 48.72±0.00 area_large: 64.74±0.00 not_largest: 53.51±0.00 all: 69.97±0.00\n"}
+,{"stream_name":"stdout","time":1187.671378243,"data":"   B oracle: L                  area_small: 12.88±0.00 area_medium: 24.44±0.03 area_large: 34.87±0.05 not_largest: 32.03±0.00 all: 45.65±0.02\n"}
+,{"stream_name":"stdout","time":1187.671382021,"data":"   B oracle: U4                 area_small: 22.34±0.01 area_medium: 48.71±0.01 area_large: 64.73±0.01 not_largest: 53.50±0.01 all: 69.96±0.01\n"}
+,{"stream_name":"stdout","time":1187.671385446,"data":"   G-naive                      area_small: 20.88±0.00 area_medium: 46.50±0.00 area_large: 67.51±0.00 not_largest: 50.70±0.00 all: 69.02±0.00\n"}
+,{"stream_name":"stdout","time":1187.671389565,"data":"   G-pl-0.7                     area_small: 20.41±0.00 area_medium: 46.07±0.00 area_large: 66.88±0.00 not_largest: 50.49±0.00 all: 68.46±0.00\n"}
+,{"stream_name":"stdout","time":1187.671393638,"data":"   G-pl-tuned                   area_small: 19.34±0.07 area_medium: 43.39±0.11 area_large: 61.03±0.08 not_largest: 48.35±0.28 all: 65.94±0.05\n"}
+,{"stream_name":"stdout","time":1187.671397934,"data":"   L-cl                         area_small: 12.21±0.01 area_medium: 23.92±0.03 area_large: 36.22±0.05 not_largest: 31.17±0.01 all: 45.52±0.02\n"}
+,{"stream_name":"stdout","time":1187.671401791,"data":"   NB4 (1) CLS ridge            area_small: 21.88±0.01 area_medium: 48.00±0.05 area_large: 64.06±0.05 not_largest: 52.51±0.02 all: 69.25±0.01\n"}
+,{"stream_name":"stdout","time":1187.671405725,"data":"   NB4 (2) G                    area_small: 22.39±0.00 area_medium: 49.15±0.00 area_large: 65.60±0.00 not_largest: 53.79±0.00 all: 70.36±0.00\n"}
+,{"stream_name":"stdout","time":1187.671409488,"data":"   NB4 (4) L                    area_small: 13.01±0.00 area_medium: 25.21±0.02 area_large: 36.13±0.05 not_largest: 32.65±0.01 all: 46.69±0.03\n"}
+,{"stream_name":"stdout","time":1187.671414616,"data":"   NB4 S                        area_small: 22.50±0.00 area_medium: 49.01±0.01 area_large: 65.26±0.00 not_largest: 53.85±0.00 all: 70.41±0.00\n"}
+,{"stream_name":"stdout","time":1187.671418589,"data":"   NB4 U4                       area_small: 22.38±0.00 area_medium: 49.15±0.00 area_large: 65.60±0.00 not_largest: 53.79±0.00 all: 70.36±0.00\n"}
+,{"stream_name":"stdout","time":1187.671422005,"data":"   U4-cl[G-naive]               area_small: 20.87±0.01 area_medium: 46.49±0.01 area_large: 67.50±0.01 not_largest: 50.69±0.01 all: 69.01±0.01\n"}
+,{"stream_name":"stdout","time":1187.67142533,"data":"   U4-cl[G-pl-0.7]              area_small: 20.40±0.01 area_medium: 46.06±0.01 area_large: 66.88±0.01 not_largest: 50.47±0.01 all: 68.45±0.01\n"}
+,{"stream_name":"stdout","time":1187.671429065,"data":"   U4-cl[G-pl-0.7|N-frz]        area_small: 20.22±0.20 area_medium: 45.68±0.47 area_large: 66.78±0.15 not_largest: 50.10±0.47 all: 68.35±0.16\n"}
+,{"stream_name":"stdout","time":1187.671432773,"data":"   U4-cl[G-pl-0.7|b-re]         area_small: 19.25±0.05 area_medium: 44.55±0.21 area_large: 66.12±0.15 not_largest: 48.67±0.18 all: 67.55±0.16\n"}
+,{"stream_name":"stdout","time":1187.671436093,"data":"   U4-cl[G-pl-tuned]            area_small: 19.33±0.06 area_medium: 43.38±0.12 area_large: 61.02±0.09 not_largest: 48.34±0.29 all: 65.93±0.05\n"}
+,{"stream_name":"stdout","time":1187.671439513,"data":"   U4-cl[G-pl-tuned|N-frz]      area_small: 19.29±0.02 area_medium: 43.23±0.28 area_large: 61.00±0.12 not_largest: 48.22±0.42 all: 65.90±0.07\n"}
+,{"stream_name":"stdout","time":1187.671446808,"data":"   U4-cl[G-pl-tuned|b-re]       area_small: 18.29±0.16 area_medium: 42.07±0.19 area_large: 60.47±0.07 not_largest: 46.79±0.23 all: 65.18±0.17\n"}
+,{"stream_name":"stdout","time":1187.671450625,"data":"   P2 [B40-C10] U4-cl[G-pl-0.7] vs both G-pl (kiểu L3A): KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671454224,"data":"        vs G-pl-0.7|area_small       -0.01±0.01  need \u003e= +2.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.67145783,"data":"        vs G-pl-0.7|area_medium      -0.01±0.01  need \u003e= +3.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671461246,"data":"        vs G-pl-0.7|all              -0.01±0.01  need \u003e= +1.4  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.67146471,"data":"        vs G-pl-0.7|area_large       -0.01±0.01  need \u003e= -0.5  ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671468087,"data":"        vs G-pl-tuned|area_small     +1.05±0.08  need \u003e= +2.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671471538,"data":"        vs G-pl-tuned|area_medium    +2.67±0.11  need \u003e= +3.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671474968,"data":"        vs G-pl-tuned|all            +2.51±0.05  need \u003e= +1.4  ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671478525,"data":"        vs G-pl-tuned|area_large     +5.85±0.08  need \u003e= -0.5  ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671481772,"data":"   P2 [B40-C10] U4-cl[G-pl-tuned] vs both G-pl (kiểu L3A): KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671485497,"data":"        vs G-pl-0.7|area_small       -1.07±0.06  need \u003e= +2.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671488961,"data":"        vs G-pl-0.7|area_medium      -2.69±0.12  need \u003e= +3.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671492104,"data":"        vs G-pl-0.7|all              -2.53±0.05  need \u003e= +1.4  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671495668,"data":"        vs G-pl-0.7|area_large       -5.86±0.09  need \u003e= -0.5  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671499275,"data":"        vs G-pl-tuned|area_small     -0.01±0.01  need \u003e= +2.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671503126,"data":"        vs G-pl-tuned|area_medium    -0.01±0.01  need \u003e= +3.0  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671506597,"data":"        vs G-pl-tuned|all            -0.01±0.01  need \u003e= +1.4  KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.671510263,"data":"        vs G-pl-tuned|area_large     -0.01±0.00  need \u003e= -0.5  ĐẠT\n"}
+,{"stream_name":"stdout","time":1187.67151388,"data":"   P3 [B40-C10] U4-cl[G-naive] - G-pl-0.7: area_small:+0.46±0.01 area_medium:+0.42±0.01 -\u003e ĐÚNG\n"}
+,{"stream_name":"stdout","time":1187.671517561,"data":"   P3 [B40-C10] U4-cl[G-naive] - G-pl-tuned: area_small:+1.53±0.08 area_medium:+3.11±0.11 -\u003e ĐÚNG\n"}
+,{"stream_name":"stdout","time":1187.671520738,"data":"   loss due to continual on unused val (reference B - continual):\n"}
+,{"stream_name":"stdout","time":1187.671524169,"data":"     G-naive              area_small:+1.47 area_medium:+2.22 area_large:-2.77 not_largest:+2.81 all:+0.95\n"}
+,{"stream_name":"stdout","time":1187.671527452,"data":"     G-pl-0.7             area_small:+1.94 area_medium:+2.65 area_large:-2.15 not_largest:+3.02 all:+1.51\n"}
+,{"stream_name":"stdout","time":1187.671530959,"data":"     G-pl-tuned           area_small:+3.01 area_medium:+5.33 area_large:+3.71 not_largest:+5.16 all:+4.03\n"}
+,{"stream_name":"stdout","time":1187.671537841,"data":"     L-cl                 area_small:+0.68 area_medium:+0.52 area_large:-1.35 not_largest:+0.86 all:+0.14\n"}
+,{"stream_name":"stdout","time":1187.671541256,"data":"     U4-cl[G-pl-0.7]      area_small:+1.94 area_medium:+2.65 area_large:-2.15 not_largest:+3.02 all:+1.51\n"}
+,{"stream_name":"stdout","time":1187.671544708,"data":"     U4-cl[G-pl-tuned]    area_small:+3.01 area_medium:+5.33 area_large:+3.71 not_largest:+5.16 all:+4.03\n"}
+,{"stream_name":"stdout","time":1187.671548257,"data":"     U4-cl[G-naive]       area_small:+1.47 area_medium:+2.22 area_large:-2.77 not_largest:+2.81 all:+0.95\n"}
+,{"stream_name":"stdout","time":1187.671551937,"data":"   A - B (duplicated images) on unused val: G|all:+0.39 G|area_small:+0.04 L|all:+1.04 L|area_small:+0.13 U4|all:+0.40 U4|area_small:+0.05\n"}
+,{"stream_name":"stdout","time":1187.672169486,"data":"\n"}
+,{"stream_name":"stdout","time":1187.672189006,"data":"=== prediction_non_cl\n"}
+,{"stream_name":"stdout","time":1187.720661251,"data":"PREDICTION (non-continual) U4 - (2) on unused val: KHÔNG ĐẠT {'area_small': [-0.0004464727028370419, 0.0006009119717049226, '\u003e= +3', False], 'area_medium': [-0.0009780526462866608, 0.0015108342662650482, '\u003e= +2', False], 'all': [-0.0004825217571398828, 0.0007643733440593448, '\u003e= +2', False], 'area_large': [9.539908120359541e-06, 0.00011865152660293227, '\u003e= -0.5', True]}\n"}
+,{"stream_name":"stdout","time":1187.720690693,"data":"status OK\n"}
+,{"stream_name":"stderr","time":1192.286273733,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1192.286301293,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1192.448329023,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1192.448356475,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1193.165111618,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1193.249123248,"data":"[NbConvertApp] Writing 57663 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1195.800322224,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1196.461120668,"data":"[NbConvertApp] Writing 524164 bytes to __results__.html\n"}
+]

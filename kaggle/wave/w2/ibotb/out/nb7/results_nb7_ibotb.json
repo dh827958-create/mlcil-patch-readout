@@ -1,0 +1,370 @@
+{
+ "backbone": "ibotb",
+ "model": "ibot:vit_base_patch16_224",
+ "dryrun": false,
+ "config": {
+  "N_TRAIN": 20000,
+  "N_VAL": 10000,
+  "SUBSET_SEED": 0,
+  "PCA_DIM": 256,
+  "PCA_FIT_IMGS": 2000,
+  "IMG_SIZE": 448,
+  "BATCH": 32
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.31"
+ },
+ "data": {
+  "paths": {
+   "ann": {
+    "train2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_train2014.json",
+    "val2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_val2014.json"
+   },
+   "img": {
+    "train2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/train2014",
+    "val2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/val2014"
+   }
+  },
+  "val": {
+   "json_images": 40504,
+   "missing_on_disk": 46,
+   "present": 40458,
+   "no_label_removed": 321,
+   "eligible": 40137,
+   "selected": 30137,
+   "missing_examples": [
+    "COCO_val2014_000000023017.jpg",
+    "COCO_val2014_000000058636.jpg",
+    "COCO_val2014_000000101623.jpg",
+    "COCO_val2014_000000127135.jpg",
+    "COCO_val2014_000000130712.jpg"
+   ]
+  },
+  "class_order": "alphabetical by name (KRT/L3A coco_loader)",
+  "val_pos_per_class_min": 51
+ },
+ "checks": {
+  "unused_val": {
+   "n_images": 30137,
+   "overlap_with_old_val": 0,
+   "old_val": 10000,
+   "eligible": 40137
+  },
+  "frozen_reproduces_nb6": {
+   "B40-C10|main|0": {
+    "naive": 3.036237856395152e-08,
+    "pl0.7": 4.820781050183131e-08,
+    "plT": 4.04845903198894e-08,
+    "L": 0.0
+   },
+   "B40-C10|B|0": {
+    "oracle": 4.3448767671379876e-08,
+    "L": 0.0
+   },
+   "B40-C10|main|1": {
+    "naive": 3.036237868089432e-08,
+    "pl0.7": 4.82078097540412e-08,
+    "plT": 4.1429421695309684e-08,
+    "L": 0.0
+   },
+   "B40-C10|B|1": {
+    "oracle": 4.3448767995434856e-08,
+    "L": 0.0
+   },
+   "B40-C10|main|2": {
+    "naive": 3.036237891477994e-08,
+    "pl0.7": 4.82078097540412e-08,
+    "plT": 4.142942200485035e-08,
+    "L": 0.0
+   },
+   "B40-C10|B|2": {
+    "oracle": 4.3448767671379876e-08,
+    "L": 0.0
+   },
+   "A|0": {
+    "oracle": 4.378955838976139e-08,
+    "L": 0.0
+   },
+   "A|1": {
+    "oracle": 4.3789559205704835e-08,
+    "L": 0.0
+   },
+   "A|2": {
+    "oracle": 4.3789558226572706e-08,
+    "L": 0.0
+   }
+  },
+  "selfcheck": {
+   "fp16_vs_fp32_cls_cos_min": 0.9999989867210388,
+   "gpu_vs_pil_preproc_cls_cos_min": 0.9999631643295288,
+   "prefix_tokens": 1,
+   "dim": 768,
+   "n_patches": 784,
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "device": "cuda",
+   "pass": true
+  }
+ },
+ "timings": {
+  "meta": 7.5,
+  "inputs": 1.5,
+  "frozen_reproduces_nb6": 62.6,
+  "selfcheck": 22.7,
+  "extract_score": 950.3,
+  "score_frozen": 4.3,
+  "evaluate": 95.1,
+  "predictions": 0.3,
+  "prediction_non_cl": 0.0
+ },
+ "workers": {
+  "check:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 0,
+   "seconds": 7.6
+  },
+  "ext_val:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 15069,
+   "seconds": 941.1
+  },
+  "ext_val:g1": {
+   "decode_fallback": 1,
+   "oom_halvings": 0,
+   "images": 15068,
+   "seconds": 941.1
+  }
+ },
+ "failed": [],
+ "notes": [
+  "val2014: 46 images listed in the annotation file are missing from the Kaggle dataset; they are excluded (decision 1). Paper numbers need the full val set."
+ ],
+ "P2": {
+  "B40-C10|U4-cl[G-pl-0.7]": {
+   "pass": false,
+   "detail": {
+    "vs G-pl-0.7|area_small": [
+     -0.010743336363407963,
+     0.012307405752365537,
+     2.0,
+     false
+    ],
+    "vs G-pl-0.7|area_medium": [
+     -0.010537285263239937,
+     0.011185525049046349,
+     3.0,
+     false
+    ],
+    "vs G-pl-0.7|all": [
+     -0.01023295349169473,
+     0.008599533326280042,
+     1.4,
+     false
+    ],
+    "vs G-pl-0.7|area_large": [
+     -0.008617855860341214,
+     0.0062533975648563925,
+     -0.5,
+     true
+    ],
+    "vs G-pl-tuned|area_small": [
+     1.0548837801155944,
+     0.08036572373126442,
+     2.0,
+     false
+    ],
+    "vs G-pl-tuned|area_medium": [
+     2.673155204494319,
+     0.10560871417547998,
+     3.0,
+     false
+    ],
+    "vs G-pl-tuned|all": [
+     2.510820371640127,
+     0.048221090137434294,
+     1.4,
+     true
+    ],
+    "vs G-pl-tuned|area_large": [
+     5.847884666991573,
+     0.07817099929111555,
+     -0.5,
+     true
+    ]
+   }
+  },
+  "B40-C10|U4-cl[G-pl-tuned]": {
+   "pass": false,
+   "detail": {
+    "vs G-pl-0.7|area_small": [
+     -1.0740985919084345,
+     0.06264049535474922,
+     2.0,
+     false
+    ],
+    "vs G-pl-0.7|area_medium": [
+     -2.691451590709415,
+     0.12026081688595112,
+     3.0,
+     false
+    ],
+    "vs G-pl-0.7|all": [
+     -2.5299226979756164,
+     0.04849191477948825,
+     1.4,
+     false
+    ],
+    "vs G-pl-0.7|area_large": [
+     -5.863101852074948,
+     0.08817461097915016,
+     -0.5,
+     false
+    ],
+    "vs G-pl-tuned|area_small": [
+     -0.008471475429432237,
+     0.009128239130765688,
+     2.0,
+     false
+    ],
+    "vs G-pl-tuned|area_medium": [
+     -0.007759100951856131,
+     0.007499316076120666,
+     3.0,
+     false
+    ],
+    "vs G-pl-tuned|all": [
+     -0.00886937284379504,
+     0.007705338028873699,
+     1.4,
+     false
+    ],
+    "vs G-pl-tuned|area_large": [
+     -0.006599329223033597,
+     0.004892540654480104,
+     -0.5,
+     true
+    ]
+   }
+  }
+ },
+ "P3": {
+  "B40-C10|vs G-pl-0.7": {
+   "pass": true,
+   "detail": {
+    "area_small": [
+     0.4619702348845962,
+     0.009410234694115926
+    ],
+    "area_medium": [
+     0.4214606777866952,
+     0.008668780226775889
+    ]
+   }
+  },
+  "B40-C10|vs G-pl-tuned": {
+   "pass": true,
+   "detail": {
+    "area_small": [
+     1.5275973513635985,
+     0.07769627933439083
+    ],
+    "area_medium": [
+     3.105153167544254,
+     0.10754313265857406
+    ]
+   }
+  }
+ },
+ "loss_vs_B_unused": {
+  "B40-C10|G-naive": {
+   "area_small": 1.470969142484119,
+   "area_medium": 2.215683710659029,
+   "area_large": -2.7731547420855804,
+   "not_largest": 2.805533174074583,
+   "all": 0.95321758419405
+  },
+  "B40-C10|G-pl-0.7": {
+   "area_small": 1.9418951750256106,
+   "area_medium": 2.6472038991033884,
+   "area_large": -2.1486734986050777,
+   "not_largest": 3.020259847441231,
+   "all": 1.5074944849867222
+  },
+  "B40-C10|G-pl-tuned": {
+   "area_small": 3.0075222915046127,
+   "area_medium": 5.330896388860947,
+   "area_large": 3.7078290242468364,
+   "not_largest": 5.161525857772854,
+   "all": 4.0285478101185435
+  },
+  "B40-C10|L-cl": {
+   "area_small": 0.6782244958993804,
+   "area_medium": 0.521692284512195,
+   "area_large": -1.3526074184732195,
+   "not_largest": 0.8561476810697263,
+   "all": 0.135911066655531
+  },
+  "B40-C10|U4-cl[G-pl-0.7]": {
+   "area_small": 1.9444425865079573,
+   "area_medium": 2.6486701427863224,
+   "area_large": -2.1472514978724604,
+   "not_largest": 3.0227245551465436,
+   "all": 1.5076699999446295
+  },
+  "B40-C10|U4-cl[G-pl-tuned]": {
+   "area_small": 3.007797842052984,
+   "area_medium": 5.329584448232498,
+   "area_large": 3.707232498342146,
+   "not_largest": 5.160273566109808,
+   "all": 4.027359744428551
+  },
+  "B40-C10|U4-cl[G-naive]": {
+   "area_small": 1.4717290152599531,
+   "area_medium": 2.216672179736387,
+   "area_large": -2.7715199330078093,
+   "not_largest": 2.806310012571911,
+   "all": 0.9540956716892689
+  }
+ },
+ "P_nonCL_U4_vs_2": {
+  "pass": false,
+  "detail": {
+   "area_small": [
+    -0.0004464727028370419,
+    0.0006009119717049226,
+    ">= +3",
+    false
+   ],
+   "area_medium": [
+    -0.0009780526462866608,
+    0.0015108342662650482,
+    ">= +2",
+    false
+   ],
+   "all": [
+    -0.0004825217571398828,
+    0.0007643733440593448,
+    ">= +2",
+    false
+   ],
+   "area_large": [
+    9.539908120359541e-06,
+    0.00011865152660293227,
+    ">= -0.5",
+    true
+   ]
+  }
+ },
+ "status": "OK"
+}
