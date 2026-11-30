@@ -7,6 +7,7 @@ import torch
 print("torch", torch.__version__, "gpus", torch.cuda.device_count())
 if not DRYRUN: assert torch.cuda.device_count() >= 2, "need 2 GPUs"
 c = sorted(glob.glob(f"{INPUT}/**/feats_{BACKBONE}/meta.npz", recursive=True))
+c = [x for x in c if globals().get("FEATS_HINT", "") in x] or c   # several feature sets mounted: pick the hinted one
 assert len(c) >= 1, f"feats_{BACKBONE}/meta.npz not found under {INPUT}"
 FEATS = os.path.dirname(c[0]); print("features:", FEATS, os.listdir(FEATS))
 RES = {"backbone": BACKBONE, "feats": FEATS, "dryrun": DRYRUN, "config": dict(SEEDS=SEEDS, HOLDOUT_FRAC=HOLDOUT_FRAC,

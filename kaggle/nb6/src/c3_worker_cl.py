@@ -35,6 +35,31 @@ def pooled(P, W, ks):
 def train_patches(idx):
     return torch.from_numpy(np.ascontiguousarray(Pm[np.sort(idx)])).to(dev), np.sort(idx)
 
+WAC = cfg.get("WAC", False); WBUF = 8192
+class Wac:
+    """W = (X^T Omega X + gamma I)^-1 X^T Omega Y, accumulated over tasks; omega_i = mean_k v_k over the image's positive
+    training labels (incl. pseudo labels for -pl), v_k = 1/sqrt(f_k), f_k = cumulative positive count of class k (this variant's
+    training targets, counted per image occurrence up to and including the current task). Optional random buffer: ReLU(x R), R ~ N(0,1)."""
+    def __init__(s, buf, seed):
+        s.buf = buf; d = WBUF if buf else DF
+        if buf:
+            g = torch.Generator(device=dev).manual_seed(777 + seed); s.R = torch.randn(DF, WBUF, generator=g, device=dev, dtype=torch.float64)
+        s.xx = torch.zeros(d, d, dtype=torch.float64, device=dev); s.xy = torch.zeros(d, C, dtype=torch.float64, device=dev); s.f = np.zeros(C)
+    def feat(s, F_): return torch.relu(F_ @ s.R) if s.buf else F_
+    def add(s, idx, yv, omega):
+        x = s.feat(Ftr[torch.as_tensor(idx, device=dev)]); w = torch.tensor(omega, dtype=torch.float64, device=dev)[:, None]
+        s.xx += x.T @ (w * x); s.xy += x.T @ (w * torch.tensor(yv, dtype=torch.float64, device=dev))
+    def copy(s):
+        o = Wac.__new__(Wac); o.buf = s.buf; o.f = s.f.copy(); o.xx = s.xx.clone(); o.xy = s.xy.clone()
+        if s.buf: o.R = s.R
+        return o
+    def model(s, gamma_mode, r):
+        d = s.xx.shape[0]; gam = 1000.0 if gamma_mode == "g1000" else r * float(torch.trace(s.xx)) / d
+        W = torch.linalg.solve(s.xx + gam * torch.eye(d, dtype=s.xx.dtype, device=dev), s.xy)
+        return lambda F_: (s.feat(F_) @ W).cpu().numpy(), W
+def omega_of(yv, f):
+    v = 1 / np.sqrt(np.maximum(f, 1)); pos = yv > 0
+    return (pos * v[None]).sum(1) / np.maximum(pos.sum(1), 1)
 class Stats:
     def __init__(s, gvars):
         s.n = 0; s.sf = torch.zeros(DF, dtype=torch.float64, device=dev); s.sff = torch.zeros(DF, DF, dtype=torch.float64, device=dev)
@@ -50,6 +75,7 @@ class Stats:
         ii = torch.as_tensor(idx, device=dev); f = Ftr[ii]
         s.n += len(idx); s.sf += f.sum(0); s.sff += f.T @ f
         for v, yv in ylab.items():
+            if v not in s.sy: continue
             yt = torch.tensor(yv, dtype=torch.float64, device=dev); s.sy[v] += yt.sum(0); s.sfy[v] += f.T @ yt
         s.nP += len(idx) * NP_; s.sp += PS[idx].sum(0)
         for a in range(0, len(idx), 1000): s.spp += GI[idx[a:a + 1000]].sum(0).double()
@@ -81,6 +107,8 @@ def run(tasks, seed, prm, oracle=False, order_tag="", nb4_split=False):
     """one seed, one task order. oracle=True: every task image carries ALL 80 labels (reference B; with tasks=[all classes]
     and nb4_split=True it is the one-shot reference A, using NB4's exact 80/20 split)."""
     GV = ["naive", "pl0.7", "plT"] if not oracle else ["oracle"]
+    WV = [f"wac{'_pl' if pl else ''}{'_buf' if bf else ''}|{gm}" for pl in [False, True] for bf in [False, True] for gm in ["g1000", "grel"]] if (WAC and not oracle and order_tag == "") else []
+    wst = {v: Wac("_buf" in v, seed) for v in WV}
     st = Stats(GV); learned = []; out = {"tasks": []}; prevG = {}; thrT = np.full(C, np.nan)
     rs = np.random.RandomState(5000 + seed)
     for t, cls in enumerate(tasks):
@@ -101,40 +129,60 @@ def run(tasks, seed, prm, oracle=False, order_tag="", nb4_split=False):
                     thr = thrT[old] if v == "plT" else float(v[2:]); pr = prevG[v](Ftr[torch.as_tensor(idx, device=dev)])
                     yv[:, old] = np.maximum(yv[:, old], (pr[:, old] > thr).astype(np.float64))
                 ylab[v] = yv
+            for v in WV:                                                         # WAC targets (+ pseudo labels 0.7 for -pl)
+                yv = base.copy()
+                if "_pl" in v and old:
+                    pr = prevG[v](Ftr[torch.as_tensor(idx, device=dev)]); yv[:, old] = np.maximum(yv[:, old], (pr[:, old] > 0.7).astype(np.float64))
+                ylab[v] = yv
             return ylab
         pos_cls = list(range(C)) if oracle else list(cls)
         # ---- pass 1: previous tasks + 80% of this task -> holdout statistics ----
-        dfit = Stats(GV); dfit.add(fit, targets(fit), pos_cls); dhold = Stats(GV); dhold.add(hold, targets(hold), pos_cls)
+        yfit, yhold = targets(fit), targets(hold)
+        dfit = Stats(GV); dfit.add(fit, yfit, pos_cls); dhold = Stats(GV); dhold.add(hold, yhold, pos_cls)
         s1 = st.copy().merge(dfit)
+        w1 = {}
+        for v in WV:                                                             # cumulative class frequencies incl. this task
+            wst[v].f = wst[v].f + yfit[v].sum(0) + yhold[v].sum(0)
+            w1[v] = wst[v].copy(); w1[v].add(fit, yfit[v], omega_of(yfit[v], wst[v].f))
         Ph, hs = train_patches(hold)
         hz = {}
         for v in GV: hz[v] = s1.G(v, prm["G_lam"])(Ftr[torch.as_tensor(hs, device=dev)])
+        for v in WV: hz[v] = w1[v].model(v.split("|")[1], prm["G_lam"])[0](Ftr[torch.as_tensor(hs, device=dev)])
         hzL = pooled(Ph, s1.L(prm["L_eps"], learned), [prm["L_k"]])[prm["L_k"]]
         if "plT" in GV:                                                          # per-class F1 threshold, once, at the intro task
             for c in cls: thrT[c] = f1_threshold(hz["plT"][:, c], Y[hs][:, c].astype(bool))
         zst = {v: (hz[v].mean(0), hz[v].std(0) + 1e-8) for v in GV}; zst["L"] = (hzL.mean(0), hzL.std(0) + 1e-8)   # label-free
         # b chosen on the holdout with the labels of THIS task's classes only
         yh = Y[hs][:, cls]; bsel = {}
-        for v in GV:
+        for v in GV + WV: zst[v] = (hz[v].mean(0), hz[v].std(0) + 1e-8)
+        for v in GV + WV:
             zg = (hz[v] - zst[v][0]) / zst[v][1]; zl = (hzL - zst["L"][0]) / zst["L"][1]
             g = {b: mAP(np.maximum(zg[:, cls], zl[:, cls] + b), yh) for b in cfg["B_GRID"]}; bsel[v] = max(g, key=g.get)
         # ---- pass 2: add the holdout -> final models of task t ----
         st.merge(dfit).merge(dhold); del dfit, dhold
         for v in GV: prevG[v] = st.G(v, prm["G_lam"])
+        WW = {}
+        for v in WV:
+            wst[v].add(fit, yfit[v], omega_of(yfit[v], wst[v].f)); wst[v].add(hold, yhold[v], omega_of(yhold[v], wst[v].f))
+            prevG[v], WW[v] = wst[v].model(v.split("|")[1], prm["G_lam"])
+        del w1
         WL = st.L(prm["L_eps"], learned)
         # size of the two-stage approximation: z statistics of the FINAL models on the same holdout vs those used (pass 1)
-        fz = {v: prevG[v](Ftr[torch.as_tensor(hs, device=dev)]) for v in GV}; fz["L"] = pooled(Ph, WL, [prm["L_k"]])[prm["L_k"]]; del Ph
+        fz = {v: prevG[v](Ftr[torch.as_tensor(hs, device=dev)]) for v in GV + WV}; fz["L"] = pooled(Ph, WL, [prm["L_k"]])[prm["L_k"]]; del Ph
         zd = {}
         for k_, a_ in fz.items():
             m0, s0 = zst[k_]; m1, s1_ = a_.mean(0), a_.std(0) + 1e-8; cl = learned
             zd[k_] = {"mean_shift_in_sd": float(np.mean(np.abs(m1[cl] - m0[cl]) / s0[cl])), "sd_ratio_minus1": float(np.mean(np.abs(s1_[cl] / s0[cl] - 1)))}
         rec = {"zdrift": zd, "t": t, "classes": cls, "n_task": int(len(tidx)), "n_hold": int(nh), "zstats": {k: [a.tolist(), b.tolist()] for k, (a, b) in zst.items()},
-               "b": bsel, "val": {v: prevG[v](Fv).astype(np.float16) for v in GV}}
+               "b": bsel, "val": {v: prevG[v](Fv).astype(np.float16) for v in GV + WV}}
         rec["val"]["L"] = pooled(Pv, WL, [prm["L_k"]])[prm["L_k"]].astype(np.float16)
         out["tasks"].append(rec)
         log(f"{order_tag} seed {seed} task {t}: {len(cls)} classes, {len(tidx)} imgs (hold {nh}), b={bsel} ({time.time() - t0:.0f}s)")
     out["final_WL"] = WL.cpu().numpy(); out["final_G"] = {}; out["thr_tuned"] = thrT.tolist()
-    out["check500"] = {v: prevG[v](Fv[:500]).astype(np.float32) for v in GV}; out["check500"]["L"] = pooled(Pv[:500], WL, [prm["L_k"]])[prm["L_k"]].astype(np.float32)
+    out["check500"] = {v: prevG[v](Fv[:500]).astype(np.float32) for v in GV + WV}
+    out["final_WAC"] = {v: {"W": WW[v].cpu().numpy().astype(np.float32)} for v in WV}   # buffer R: same for all variants of a seed
+    if WV: out["wac_R"] = Wac(True, seed).R.float().cpu().numpy()
+    out["check500"]["L"] = pooled(Pv[:500], WL, [prm["L_k"]])[prm["L_k"]].astype(np.float32)
     for v in GV:   # final G weights for the unused-val scoring
         mu = st.sf / st.n; Gc = st.sff - st.n * torch.outer(mu, mu); yb = st.sy[v] / st.n; XtY = st.sfy[v] - st.n * torch.outer(mu, yb)
         W = torch.linalg.solve(Gc + prm["G_lam"] * torch.trace(Gc) / DF * torch.eye(DF, dtype=Gc.dtype, device=dev), XtY)
@@ -148,7 +196,7 @@ for seed in cfg["SEEDS"]:
     res = {"main": run(tasks, seed, prm)}
     res["oracle"] = run(tasks, seed, prm, oracle=True, order_tag="oracle B")                       # reference B
     if job.get("oneshot"): res["oneshot"] = run([list(range(C))], seed, prm, oracle=True, order_tag="one-shot A", nb4_split=True)   # reference A
-    if seed == cfg["SEEDS"][0]:      # order-invariance check of L-cl: reversed task order -> final L weights must match
+    if seed == cfg["SEEDS"][0] and not job.get("no_reverse"):      # order-invariance check of L-cl: reversed task order -> final L weights must match
         rv = run(tasks[::-1], seed, prm, order_tag="reversed")
         a, b = res["main"]["final_WL"], rv["final_WL"]; res["order_check_rel_err"] = float(np.abs(a - b).max() / (np.abs(a).max() + 1e-12))
         log("order invariance of L-cl: max rel. error", res["order_check_rel_err"])
