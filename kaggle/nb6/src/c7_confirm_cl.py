@@ -9,7 +9,7 @@ def run_workers(mode, files, tag, extra=None, ngpu=N_GPU):
     for g, idx in enumerate(parts):
         if len(idx) == 0: continue
         fl = f"{WORK}/_files_{tag}_{g}.json"; json.dump([str(files[i]) for i in idx], open(fl, "w"))
-        job = dict(mode=mode, model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, files=fl, tag=f"{tag}:g{g}", out=f"{WORK}/_out_{tag}_{g}.json", row0=int(idx[0]), ibot_url=globals().get("IBOT_URL"), **(extra or {}))
+        job = dict(mode=mode, model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, files=fl, tag=f"{tag}:g{g}", out=f"{WORK}/_out_{tag}_{g}.json", row0=int(idx[0]), ibot_url=globals().get("IBOT_URL"), fp32=BACKBONE in globals().get("FP32_BACKBONES", set()), **(extra or {}))
         jf = f"{WORK}/_job_{tag}_{g}.json"; json.dump(job, open(jf, "w")); jobs.append(job)
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
         p = subprocess.Popen([sys.executable, WORKER, jf], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

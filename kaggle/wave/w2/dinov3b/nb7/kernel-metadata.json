@@ -1,0 +1,20 @@
+{
+ "id": "pmaiiiii/mlcil-w2-nb7-dinov3b",
+ "title": "mlcil-w2-nb7-dinov3b",
+ "code_file": "mlcil-w2-nb7-dinov3b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-w1-extract-dinov3b-448",
+  "pmaiiiii/mlcil-w2-nb4-dinov3b",
+  "pmaiiiii/mlcil-w2-nb6-dinov3b"
+ ],
+ "competition_sources": []
+}

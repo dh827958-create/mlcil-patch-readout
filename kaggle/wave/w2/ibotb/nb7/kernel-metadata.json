@@ -1,0 +1,20 @@
+{
+ "id": "nlnk1607/mlcil-w2-nb7-ibotb",
+ "title": "mlcil-w2-nb7-ibotb",
+ "code_file": "mlcil-w2-nb7-ibotb.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "nlnk1607/mlcil-w1-extract-ibotb-448",
+  "nlnk1607/mlcil-w2-nb4-ibotb",
+  "nlnk1607/mlcil-w2-nb6-ibotb"
+ ],
+ "competition_sources": []
+}

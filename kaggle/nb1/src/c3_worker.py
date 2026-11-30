@@ -6,7 +6,7 @@ from PIL import Image
 
 job = json.load(open(sys.argv[1]))
 dev = torch.device("cuda" if torch.cuda.is_available() and not job["dryrun"] else "cpu")
-HALF = dev.type == "cuda"            # frozen backbone in fp16 on GPU; PCA/statistics in fp32/fp64
+HALF = dev.type == "cuda" and not job.get("fp32", False)   # frozen backbone in fp16 on GPU (fp32 where fp16 overflows); stats fp32/fp64
 S = job["img_size"]
 files = json.load(open(job["files"]))
 log = lambda *a: print(f"[{job['tag']}]", *a, flush=True)
@@ -61,6 +61,7 @@ def preprocess(imgs):
 @torch.no_grad()
 def tokens(x, m=None):
     m = m or model; tr = m.forward_features(x); t = tr.float()   # timm applies the final norm here
+    if not torch.isfinite(t).all(): raise FloatingPointError(f"non-finite backbone output ({(~torch.isfinite(t)).sum().item()} values)")
     assert t.shape[1] == PREFIX + (S // model.patch_embed.patch_size[0]) ** 2, t.shape
     g = t[:, 0] if PREFIX > 0 else m.forward_head(tr, pre_logits=True).float()   # no CLS (SigLIP 2): attention-pool output
     return g, t[:, PREFIX:]                                # global (CLS), patch tokens (registers removed)

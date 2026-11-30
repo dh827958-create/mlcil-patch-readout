@@ -24,6 +24,7 @@ BACKBONES = {
     "ibotb": ("ibot:vit_base_patch16_224", {"img_size": IMG_SIZE}),          # official iBOT ViT-B/16 teacher checkpoint
     "siglip2b": ("vit_base_patch16_siglip_224.v2_webli", {"img_size": IMG_SIZE}),
 }
+FP32_BACKBONES = {"dinov3b"}   # DINOv3 overflows fp16 (inf activations on some images) -> run in fp32
 IBOT_URL = "https://lf3-nlp-opensource.bytetos.com/obj/nlp-opensource/archive/2022/ibot/vitb_16/checkpoint_teacher.pth"
 N_GPU = len(GPU_IDS)
 if not DRYRUN:

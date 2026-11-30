@@ -1,0 +1,17 @@
+{
+ "id": "pmaiiiii/mlcil-w2-nb6-dinov2s",
+ "title": "mlcil-w2-nb6-dinov2s",
+ "code_file": "mlcil-w2-nb6-dinov2s.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-w1-extract-dinov2s-448",
+  "pmaiiiii/mlcil-w2-nb4-dinov2s"
+ ],
+ "competition_sources": []
+}
