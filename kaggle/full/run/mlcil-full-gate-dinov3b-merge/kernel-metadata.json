@@ -1,0 +1,21 @@
+{
+ "id": "pmaiiiii/mlcil-full-gate-dinov3b-merge",
+ "title": "mlcil-full-gate-dinov3b-merge",
+ "code_file": "mlcil-full-gate-dinov3b-merge.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-full-gate-dinov3b-p01",
+  "pmaiiiii/mlcil-full-gate-dinov3b-p23",
+  "pmaiiiii/mlcil-w2-nb4-dinov3b",
+  "pmaiiiii/mlcil-w2-nb6-dinov3b"
+ ],
+ "competition_sources": []
+}

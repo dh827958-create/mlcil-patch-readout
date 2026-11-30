@@ -1,0 +1,16 @@
+{
+ "id": "emmdua/mlcil-full-gate-dino-readtest",
+ "title": "mlcil-full-gate-dino-readtest",
+ "code_file": "mlcil-full-gate-dino-readtest.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [],
+ "kernel_sources": [
+  "emmdua/mlcil-full-gate-dino-p01",
+  "emmdua/mlcil-full-gate-dino-p23"
+ ],
+ "competition_sources": []
+}

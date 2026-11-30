@@ -1,0 +1,18 @@
+{
+ "id": "pmaiiiii/mlcil-full-gate-dinov3b-p01",
+ "title": "mlcil-full-gate-dinov3b-p01",
+ "code_file": "mlcil-full-gate-dinov3b-p01.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-w1-extract-dinov3b-448"
+ ],
+ "competition_sources": []
+}
