@@ -1,0 +1,19 @@
+{
+ "id": "pmaiiiii/mlcil-dd-dinov3b",
+ "title": "mlcil-dd-dinov3b",
+ "code_file": "mlcil-dd-dinov3b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-w1-extract-dinov3b-448",
+  "pmaiiiii/mlcil-w2-nb4-dinov3b",
+  "pmaiiiii/mlcil-w2-nb6-dinov3b",
+  "pmaiiiii/mlcil-w2-nb7-dinov3b"
+ ]
+}
