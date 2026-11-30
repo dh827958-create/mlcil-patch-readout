@@ -1,0 +1,33 @@
+{
+ "backbone": "siglip2b",
+ "expected_patches": 784,
+ "rc": 0,
+ "status": "OK",
+ "selfcheck_pass": true,
+ "fp16_cos": 0.9999977350234985,
+ "preproc_cos": 0.9996675252914429,
+ "n_patches": 784,
+ "prefix": 0,
+ "dim": 768,
+ "mean": [
+  0.5,
+  0.5,
+  0.5
+ ],
+ "std": [
+  0.5,
+  0.5,
+  0.5
+ ],
+ "pca_expl": 0.819693181542545,
+ "train_imgs": 200,
+ "val_imgs": 100,
+ "imgs_without_label": 0,
+ "pos_pairs_small/medium/large": [
+  48,
+  93,
+  124
+ ],
+ "nan_rows": 0,
+ "pass": true
+}

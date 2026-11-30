@@ -1,0 +1,206 @@
+{
+ "backbone": "dino1b",
+ "model": "vit_base_patch16_224.dino",
+ "dryrun": false,
+ "config": {
+  "N_TRAIN": 20000,
+  "N_VAL": 10000,
+  "SUBSET_SEED": 0,
+  "PCA_DIM": 256,
+  "PCA_FIT_IMGS": 2000,
+  "IMG_SIZE": 448,
+  "BATCH": 32
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.31"
+ },
+ "data": {
+  "paths": {
+   "ann": {
+    "train2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_train2014.json",
+    "val2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_val2014.json"
+   },
+   "img": {
+    "train2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/train2014",
+    "val2014": "/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/images/val2014"
+   }
+  },
+  "train": {
+   "json_images": 82783,
+   "missing_on_disk": 0,
+   "present": 82783,
+   "no_label_removed": 702,
+   "eligible": 82081,
+   "selected": 20000,
+   "missing_examples": []
+  },
+  "val": {
+   "json_images": 40504,
+   "missing_on_disk": 46,
+   "present": 40458,
+   "no_label_removed": 321,
+   "eligible": 40137,
+   "selected": 10000,
+   "missing_examples": [
+    "COCO_val2014_000000023017.jpg",
+    "COCO_val2014_000000058636.jpg",
+    "COCO_val2014_000000101623.jpg",
+    "COCO_val2014_000000127135.jpg",
+    "COCO_val2014_000000130712.jpg"
+   ]
+  },
+  "class_order": "alphabetical by name (KRT/L3A coco_loader)",
+  "train_pos_per_class_min": 36,
+  "val_pos_per_class_min": 19
+ },
+ "checks": {
+  "selfcheck": {
+   "fp16_vs_fp32_cls_cos_min": 0.9999984502792358,
+   "gpu_vs_pil_preproc_cls_cos_min": 0.9997817873954773,
+   "prefix_tokens": 1,
+   "dim": 768,
+   "n_patches": 784,
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "device": "cuda",
+   "pass": true
+  },
+  "pca": {
+   "n_patches": 1568000,
+   "fit_images": 2000,
+   "explained_var_ratio": 0.7164999059804621,
+   "explained_at": {
+    "32": 0.25288451470170836,
+    "64": 0.3708137246280618,
+    "128": 0.5262310446778053,
+    "256": 0.7164999059804621
+   }
+  },
+  "disk": {
+   "need_GB": 12.13,
+   "free_GB": 20.89,
+   "n_patches": 784
+  },
+  "extract_train": {
+   "cls": {
+    "shape": [
+     20000,
+     768
+    ],
+    "nan_rows": 0,
+    "GB": 0.031
+   },
+   "meanpatch": {
+    "shape": [
+     20000,
+     768
+    ],
+    "nan_rows": 0,
+    "GB": 0.031
+   },
+   "patch": {
+    "shape": [
+     20000,
+     784,
+     256
+    ],
+    "nan_rows": 0,
+    "GB": 8.028
+   }
+  },
+  "extract_val": {
+   "cls": {
+    "shape": [
+     10000,
+     768
+    ],
+    "nan_rows": 0,
+    "GB": 0.015
+   },
+   "meanpatch": {
+    "shape": [
+     10000,
+     768
+    ],
+    "nan_rows": 0,
+    "GB": 0.015
+   },
+   "patch": {
+    "shape": [
+     10000,
+     784,
+     256
+    ],
+    "nan_rows": 0,
+    "GB": 4.014
+   }
+  }
+ },
+ "timings": {
+  "meta": 18.8,
+  "selfcheck": 12.1,
+  "pca_fit": 45.0,
+  "disk_estimate": 0.0,
+  "extract_train": 447.3,
+  "extract_val": 244.0
+ },
+ "workers": {
+  "check:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 0,
+   "seconds": 4.5
+  },
+  "pcafit:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 1000,
+   "seconds": 36.6
+  },
+  "pcafit:g1": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 1000,
+   "seconds": 36.3
+  },
+  "ext_train:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 10000,
+   "seconds": 404.4
+  },
+  "ext_train:g1": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 10000,
+   "seconds": 399.5
+  },
+  "ext_val:g0": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 5000,
+   "seconds": 216.8
+  },
+  "ext_val:g1": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 5000,
+   "seconds": 213.4
+  }
+ },
+ "failed": [],
+ "notes": [
+  "val2014: 46 images listed in the annotation file are missing from the Kaggle dataset; they are excluded (decision 1). Paper numbers need the full val set."
+ ],
+ "output_GB": 12.176,
+ "status": "OK"
+}

@@ -9,7 +9,7 @@ def run_workers(mode, files, tag, extra=None, ngpu=N_GPU):
     for g, idx in enumerate(parts):
         if len(idx) == 0: continue
         fl = f"{WORK}/_files_{tag}_{g}.json"; json.dump([str(files[i]) for i in idx], open(fl, "w"))
-        job = dict(mode=mode, model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, files=fl, tag=f"{tag}:g{g}", out=f"{WORK}/_out_{tag}_{g}.json", row0=int(idx[0]), **(extra or {}))
+        job = dict(mode=mode, model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, files=fl, tag=f"{tag}:g{g}", out=f"{WORK}/_out_{tag}_{g}.json", row0=int(idx[0]), ibot_url=globals().get("IBOT_URL"), **(extra or {}))
         jf = f"{WORK}/_job_{tag}_{g}.json"; json.dump(job, open(jf, "w")); jobs.append(job)
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
         p = subprocess.Popen([sys.executable, WORKER, jf], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -83,6 +83,18 @@ with guard("score_frozen"):
                     M_[f"U4-cl[{GN[v]}|N-frz]"] = np.maximum(z(G_[v], zf[v]), z(L_, zf["L"]) + st["b_main"][v])
                     M_[f"U4-cl[{GN[v]}|b-re]"] = np.maximum(z(G_[v], zm[v]), z(L_, zm["L"]) + st["b_re"][v])
             for m, s in M_.items(): SC.setdefault((prot, m), {})[seed] = s.astype(np.float32)
+    NB4F = sorted(glob.glob(f"{INPUT}/**/frozen_{BACKBONE}/frozen.json", recursive=True))
+    if NB4F:   # non-continual models frozen in NB4: (1) CLS ridge, (2) = G, (4) = L (= reference A's L head), S, U4
+        FR4 = json.load(open(NB4F[0]))
+        for i, k in enumerate(KEYS):
+            if not k.startswith("A|"): continue
+            seed = int(k.split("|")[1]); f4 = dict(np.load(f"{os.path.dirname(NB4F[0])}/frozen_seed{seed}.npz")); L_ = LS[i]
+            def rp(n, Fm): return ((Fm - torch.tensor(f4[f"{n}|mx"], device=dv)) @ torch.tensor(f4[f"{n}|W"], device=dv) + torch.tensor(f4[f"{n}|my"], device=dv)).cpu().numpy()
+            c1 = rp("1_cls", F_[:, :F_.shape[1] // 2].float()); g2 = rp(FR4["G"], F_.float()); zg = (g2 - f4[f"{FR4['G']}|zmu"]) / f4[f"{FR4['G']}|zsd"]
+            zl = (L_ - f4[f"{FR4['L']}|zmu"]) / f4[f"{FR4['L']}|zsd"]
+            nm = {"NB4 (1) CLS ridge": c1, "NB4 (2) G": g2, "NB4 (4) L": L_, "NB4 S": zg + float(f4["S_alpha"]) * zl, "NB4 U4": np.maximum(zg, zl + float(f4["U4_b"]))}
+            for prot in PROTOCOLS:
+                for m, s in nm.items(): SC.setdefault((prot, m), {})[seed] = s.astype(np.float32)
 from lib_nb2 import ap_per_class
 GR = ["area_small", "area_medium", "area_large", "not_largest", "all"]
 pos = Lv; neg = ~pos
@@ -120,6 +132,14 @@ with guard("predictions"):
             d = {g: ps(prot, ref, g) - ps(prot, m, g) for g in GR}; RES.setdefault("loss_vs_B_unused", {})[f"{prot}|{m}"] = {g: float(x.mean()) for g, x in d.items()}
             print(f"     {m:20s} " + " ".join(f"{g}:{x.mean():+.2f}" for g, x in d.items()))
         print("   A - B (duplicated images) on unused val: " + " ".join(f"{h}|{g}:{(ps(prot, f'A one-shot: {h}', g) - ps(prot, f'B oracle: {h}', g)).mean():+.2f}" for h in ["G", "L", "U4"] for g in ["all", "area_small"]))
+with guard("prediction_non_cl"):   # wave 2: U4 vs (2), non-continual NB4 models, unused val
+    P = list(PROTOCOLS)[0]
+    if (P, "NB4 U4") in SC:
+        TH = {"area_small": (3.0, ">= +3"), "area_medium": (2.0, ">= +2"), "all": (2.0, ">= +2"), "area_large": (-0.5, ">= -0.5")}; det = {}
+        for g, (thr, txt) in TH.items():
+            d = ps(P, "NB4 U4", g) - ps(P, "NB4 (2) G", g); det[g] = [float(d.mean()), float(d.std(ddof=1)), txt, bool(d.mean() >= thr)]
+        RES["P_nonCL_U4_vs_2"] = {"pass": all(v[3] for v in det.values()), "detail": det}
+        print("PREDICTION (non-continual) U4 - (2) on unused val:", "ĐẠT" if RES["P_nonCL_U4_vs_2"]["pass"] else "KHÔNG ĐẠT", det)
 for f in glob.glob(f"{WORK}/_*"):
     if os.path.isfile(f): os.remove(f)
 RES["status"] = "OK" if not FAILED else "FAILED: " + ",".join(FAILED); save_res(); print("status", RES["status"])

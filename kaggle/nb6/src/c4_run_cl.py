@@ -5,7 +5,7 @@ NB4P = json.load(open(FJ[0]))["params"]; PARAMS = {str(s): {k: NB4P[str(s)][k] f
 RES["params_from_nb4"] = PARAMS; print("params from NB4:", PARAMS)
 NB4CSV = sorted(glob.glob(f"{INPUT}/**/nb4_{BACKBONE}_groups.csv", recursive=True))
 CFGW = dict(SEEDS=SEEDS, HOLDOUT_FRAC=HOLDOUT_FRAC, PROTOCOLS=PROTOCOLS, PL_GRID=PL_GRID, B_GRID=B_GRID, TOPK=TOPK)
-JOBS = [("B40-C10", 0, True), ("B0-C10", 1, False)]          # (protocol, gpu, also compute reference A = one-shot, NB4 split)
+JOBS = [(p, i % 2, i == 0) for i, p in enumerate(PROTOCOLS)]   # (protocol, gpu, also compute reference A = one-shot, NB4 split)
 with guard("workers"):
     procs = []
     for prot, g, one in JOBS:

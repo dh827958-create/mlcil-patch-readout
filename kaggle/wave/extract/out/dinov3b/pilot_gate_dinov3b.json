@@ -1,0 +1,33 @@
+{
+ "backbone": "dinov3b",
+ "expected_patches": 784,
+ "rc": 0,
+ "status": "OK",
+ "selfcheck_pass": true,
+ "fp16_cos": 0.9999968409538269,
+ "preproc_cos": 0.9997340440750122,
+ "n_patches": 784,
+ "prefix": 5,
+ "dim": 768,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "pca_expl": 0.8869715840337185,
+ "train_imgs": 200,
+ "val_imgs": 100,
+ "imgs_without_label": 0,
+ "pos_pairs_small/medium/large": [
+  48,
+  93,
+  124
+ ],
+ "nan_rows": 0,
+ "pass": true
+}
