@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":6.063450548,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.063504554,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.852145696,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.8521699609999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.852175434,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.852179244,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.413292251,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.413319909,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.413324754,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.413328236,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.464100772,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":26.464441257,"data":"features: /kaggle/input/mlcil-w1-extract-siglip2b-448/feats_siglip2b\n"}
+,{"stream_name":"stdout","time":27.744962152,"data":"{'N_train': 20000, 'N_val': 10000, 'patches': 784, 'grid': 28, 'pca_dim': 256, 'image_side': 448}\n"}
+,{"stream_name":"stdout","time":27.744994647,"data":"\n"}
+,{"stream_name":"stdout","time":27.744999312,"data":"=== masks\n"}
+,{"stream_name":"stdout","time":41.665226214,"data":"val2014 masks done 10000 (14s) box fallbacks: 0\n"}
+,{"stream_name":"stdout","time":68.474128768,"data":"train2014 masks done 20000 (41s) box fallbacks: 0\n"}
+,{"stream_name":"stdout","time":68.482331975,"data":"val positives without mask: 0\n"}
+,{"stream_name":"stdout","time":68.482357745,"data":"\n"}
+,{"stream_name":"stdout","time":68.482363988,"data":"=== nb4_heads\n"}
+,{"stream_name":"stdout","time":88.174432902,"data":"NB4 seed 0: old val mAP G 80.66  L 74.23 | reproduces NB4 scores (max rel. err G, L): 0.0e+00 0.0e+00\n"}
+,{"stream_name":"stdout","time":96.045494125,"data":"NB4 seed 1: old val mAP G 80.66  L 74.23 | reproduces NB4 scores (max rel. err G, L): 0.0e+00 0.0e+00\n"}
+,{"stream_name":"stdout","time":103.920243016,"data":"NB4 seed 2: old val mAP G 80.66  L 74.23 | reproduces NB4 scores (max rel. err G, L): 0.0e+00 0.0e+00\n"}
+,{"stream_name":"stdout","time":103.928168687,"data":"\n"}
+,{"stream_name":"stdout","time":103.928193761,"data":"=== m4_stats\n"}
+,{"stream_name":"stdout","time":167.113598294,"data":"\n"}
+,{"stream_name":"stdout","time":167.113646311,"data":"=== M1\n"}
+,{"stream_name":"stdout","time":175.022392265,"data":"M1 mean cos(patch, CLS) = -0.0017 (SD over images 0.0267); patch PCA keeps 78.7% of patch variance\n"}
+,{"stream_name":"stdout","time":175.022424439,"data":"\n"}
+,{"stream_name":"stdout","time":175.022430559,"data":"=== M2\n"}
+,{"stream_name":"stdout","time":176.258887946,"data":"M2 pearson positive 0.838±0.001  negative 0.552±0.001 | spearman positive 0.871\n"}
+,{"stream_name":"stdout","time":176.258925624,"data":"M2 L catches G misses [all]: 13.1%±0.1 (n misses seed0 = 5798)\n"}
+,{"stream_name":"stdout","time":176.258954323,"data":"M2 L catches G misses [area_small]: 12.4%±0.0 (n misses seed0 = 2041)\n"}
+,{"stream_name":"stdout","time":176.258959568,"data":"M2 L catches G misses [area_medium]: 17.2%±0.1 (n misses seed0 = 2014)\n"}
+,{"stream_name":"stdout","time":176.25896425,"data":"M2 L catches G misses [area_large]: 9.0%±0.2 (n misses seed0 = 1743)\n"}
+,{"stream_name":"stdout","time":176.258968942,"data":"\n"}
+,{"stream_name":"stdout","time":176.258973137,"data":"=== M3\n"}
+,{"stream_name":"stdout","time":200.826896003,"data":"M3 area_small   n=  6148  hit(\u003e=50% covered)   9.2%±0.0 vs chance(mask area)   0.3% (\u003e=50% patches   0.2%) | hit(any overlap)  27.7% vs   1.2%\n"}
+,{"stream_name":"stdout","time":200.826928146,"data":"M3 area_medium  n=  9801  hit(\u003e=50% covered)  30.5%±0.0 vs chance(mask area)   2.5% (\u003e=50% patches   2.4%) | hit(any overlap)  48.1% vs   4.8%\n"}
+,{"stream_name":"stdout","time":200.826935215,"data":"M3 area_large   n= 13038  hit(\u003e=50% covered)  53.6%±0.0 vs chance(mask area)  22.3% (\u003e=50% patches  22.5%) | hit(any overlap)  65.2% vs  27.5%\n"}
+,{"stream_name":"stdout","time":200.826940226,"data":"M3 all          n= 28987  hit(\u003e=50% covered)  36.4%±0.0 vs chance(mask area)  10.9% (\u003e=50% patches  10.9%) | hit(any overlap)  51.5% vs  14.3%\n"}
+,{"stream_name":"stdout","time":200.826945126,"data":"\n"}
+,{"stream_name":"stdout","time":200.826949104,"data":"=== M4\n"}
+,{"stream_name":"stdout","time":232.525298681,"data":"M4 area_small {'acc': 0.379221565954869, 'n_patches': 6603}\n"}
+,{"stream_name":"stdout","time":232.525335926,"data":"M4 area_medium {'acc': 0.5464394277728956, 'n_patches': 138826}\n"}
+,{"stream_name":"stdout","time":232.525342066,"data":"M4 area_large {'acc': 0.6861012550396609, 'n_patches': 2117702}\n"}
+,{"stream_name":"stdout","time":232.525346799,"data":"M4 object_all {'acc': 0.6766386921481787, 'n_patches': 2263131}\n"}
+,{"stream_name":"stdout","time":232.525351608,"data":"M4 background {'acc': 0.7106126442049382, 'n_patches': 4861484}\n"}
+,{"stream_name":"stdout","time":232.525356279,"data":"M4 mean_class_acc_objects 0.3876263665334246\n"}
+,{"stream_name":"stdout","time":232.52536087,"data":"\n"}
+,{"stream_name":"stdout","time":232.525367241,"data":"=== figures\n"}
+,{"stream_name":"stdout","time":252.124916574,"data":"saved 30 maps to /kaggle/working/m14_maps_siglip2b\n"}
+,{"stream_name":"stdout","time":252.124944354,"data":"status OK\n"}
+,{"stream_name":"stderr","time":257.298785776,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":257.298813436,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":257.437360124,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":257.437386311,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":258.163195529,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":258.235738133,"data":"[NbConvertApp] Writing 31891 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":260.717898282,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":261.349981618,"data":"[NbConvertApp] Writing 440423 bytes to __results__.html\n"}
+]

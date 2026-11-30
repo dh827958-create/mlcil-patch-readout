@@ -79,7 +79,7 @@ def label_map(cv):
     return lab.reshape(-1)
 # ---------------- NB4 heads (frozen, all 3 seeds) + M4 statistics ----------------
 with guard("nb4_heads"):
-    FJ = sorted(glob.glob(f"{INPUT}/**/frozen_{BACKBONE}/frozen.json", recursive=True)); assert FJ, "NB4 frozen.json not found"; FR = json.load(open(FJ[0]))
+    FJ = sorted(glob.glob(f"{INPUT}/**/frozen_{BACKBONE}/frozen.json", recursive=True)) or sorted(glob.glob(f"{INPUT}/**/mlcil-nb4-frozen-{BACKBONE}/frozen.json", recursive=True)); assert FJ, "NB4 frozen.json not found"; FR = json.load(open(FJ[0]))
     SEEDS = [int(x) for x in FR["seeds"]]; GH, LH = FR["G"], FR["L"]; HEADS = {}
     sys.path.insert(0, WORK); from lib_nb2 import mAP
     def lsc_all(Pm, W, bb, k, d):

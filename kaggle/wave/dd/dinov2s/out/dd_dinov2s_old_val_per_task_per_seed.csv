@@ -1,0 +1,2536 @@
+part,protocol,method,seed,task,group,mAP
+job1,B40-C10,G-naive,0,0,area_small,29.41266632080078
+job1,B40-C10,G-naive,0,0,area_medium,60.94256591796875
+job1,B40-C10,G-naive,0,0,area_large,74.85785675048828
+job1,B40-C10,G-naive,0,0,not_largest,64.34505462646484
+job1,B40-C10,G-naive,0,0,all,78.73412322998047
+job1,B40-C10,L-cl,0,0,area_small,28.861921310424805
+job1,B40-C10,L-cl,0,0,area_medium,64.6935806274414
+job1,B40-C10,L-cl,0,0,area_large,71.78569793701172
+job1,B40-C10,L-cl,0,0,not_largest,66.82049560546875
+job1,B40-C10,L-cl,0,0,all,79.01222229003906
+job1,B40-C10,U4-cl[G-naive],0,0,area_small,29.902681350708008
+job1,B40-C10,U4-cl[G-naive],0,0,area_medium,65.92046356201172
+job1,B40-C10,U4-cl[G-naive],0,0,area_large,75.46795654296875
+job1,B40-C10,U4-cl[G-naive],0,0,not_largest,68.63700103759766
+job1,B40-C10,U4-cl[G-naive],0,0,all,80.75731658935547
+job1,B40-C10,G-dedup,0,0,area_small,29.41266632080078
+job1,B40-C10,G-dedup,0,0,area_medium,60.94256591796875
+job1,B40-C10,G-dedup,0,0,area_large,74.85785675048828
+job1,B40-C10,G-dedup,0,0,not_largest,64.34505462646484
+job1,B40-C10,G-dedup,0,0,all,78.73412322998047
+job1,B40-C10,L-dedup,0,0,area_small,28.861921310424805
+job1,B40-C10,L-dedup,0,0,area_medium,64.6935806274414
+job1,B40-C10,L-dedup,0,0,area_large,71.78569793701172
+job1,B40-C10,L-dedup,0,0,not_largest,66.82049560546875
+job1,B40-C10,L-dedup,0,0,all,79.01222229003906
+job1,B40-C10,U4-cl[G-dedup],0,0,area_small,29.902681350708008
+job1,B40-C10,U4-cl[G-dedup],0,0,area_medium,65.92046356201172
+job1,B40-C10,U4-cl[G-dedup],0,0,area_large,75.46795654296875
+job1,B40-C10,U4-cl[G-dedup],0,0,not_largest,68.63700103759766
+job1,B40-C10,U4-cl[G-dedup],0,0,all,80.75731658935547
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,0,area_small,29.902681350708008
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,0,area_medium,65.92046356201172
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,0,area_large,75.46795654296875
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,0,not_largest,68.63700103759766
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,0,all,80.75731658935547
+job1,B40-C10,G-naive,0,1,area_small,26.101282119750977
+job1,B40-C10,G-naive,0,1,area_medium,56.7446403503418
+job1,B40-C10,G-naive,0,1,area_large,74.51592254638672
+job1,B40-C10,G-naive,0,1,not_largest,61.27600860595703
+job1,B40-C10,G-naive,0,1,all,76.48417663574219
+job1,B40-C10,L-cl,0,1,area_small,26.45941734313965
+job1,B40-C10,L-cl,0,1,area_medium,61.74658966064453
+job1,B40-C10,L-cl,0,1,area_large,70.42922973632812
+job1,B40-C10,L-cl,0,1,not_largest,64.44926452636719
+job1,B40-C10,L-cl,0,1,all,76.81462860107422
+job1,B40-C10,U4-cl[G-naive],0,1,area_small,27.308067321777344
+job1,B40-C10,U4-cl[G-naive],0,1,area_medium,62.048484802246094
+job1,B40-C10,U4-cl[G-naive],0,1,area_large,74.93053436279297
+job1,B40-C10,U4-cl[G-naive],0,1,not_largest,65.7328109741211
+job1,B40-C10,U4-cl[G-naive],0,1,all,78.57758331298828
+job1,B40-C10,G-dedup,0,1,area_small,28.145599365234375
+job1,B40-C10,G-dedup,0,1,area_medium,59.05187225341797
+job1,B40-C10,G-dedup,0,1,area_large,73.7401123046875
+job1,B40-C10,G-dedup,0,1,not_largest,63.50678253173828
+job1,B40-C10,G-dedup,0,1,all,77.47665405273438
+job1,B40-C10,L-dedup,0,1,area_small,27.657752990722656
+job1,B40-C10,L-dedup,0,1,area_medium,62.8713264465332
+job1,B40-C10,L-dedup,0,1,area_large,69.90882873535156
+job1,B40-C10,L-dedup,0,1,not_largest,65.59712982177734
+job1,B40-C10,L-dedup,0,1,all,77.32410430908203
+job1,B40-C10,U4-cl[G-dedup],0,1,area_small,28.255033493041992
+job1,B40-C10,U4-cl[G-dedup],0,1,area_medium,62.955902099609375
+job1,B40-C10,U4-cl[G-dedup],0,1,area_large,74.5183334350586
+job1,B40-C10,U4-cl[G-dedup],0,1,not_largest,66.76752471923828
+job1,B40-C10,U4-cl[G-dedup],0,1,all,79.04389190673828
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,1,area_small,28.823448181152344
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,1,area_medium,63.65690231323242
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,1,area_large,74.40353393554688
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,1,not_largest,67.42127227783203
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,1,all,79.38674926757812
+job1,B40-C10,G-naive,0,2,area_small,26.61418342590332
+job1,B40-C10,G-naive,0,2,area_medium,55.18223571777344
+job1,B40-C10,G-naive,0,2,area_large,73.37300109863281
+job1,B40-C10,G-naive,0,2,not_largest,61.16486358642578
+job1,B40-C10,G-naive,0,2,all,75.9435806274414
+job1,B40-C10,L-cl,0,2,area_small,26.508766174316406
+job1,B40-C10,L-cl,0,2,area_medium,59.76482009887695
+job1,B40-C10,L-cl,0,2,area_large,69.48567962646484
+job1,B40-C10,L-cl,0,2,not_largest,64.02656555175781
+job1,B40-C10,L-cl,0,2,all,76.04962921142578
+job1,B40-C10,U4-cl[G-naive],0,2,area_small,28.03409767150879
+job1,B40-C10,U4-cl[G-naive],0,2,area_medium,59.97561264038086
+job1,B40-C10,U4-cl[G-naive],0,2,area_large,74.2148666381836
+job1,B40-C10,U4-cl[G-naive],0,2,not_largest,65.3042221069336
+job1,B40-C10,U4-cl[G-naive],0,2,all,78.31824493408203
+job1,B40-C10,G-dedup,0,2,area_small,29.09284210205078
+job1,B40-C10,G-dedup,0,2,area_medium,58.392662048339844
+job1,B40-C10,G-dedup,0,2,area_large,72.08779907226562
+job1,B40-C10,G-dedup,0,2,not_largest,63.893157958984375
+job1,B40-C10,G-dedup,0,2,all,77.19725036621094
+job1,B40-C10,L-dedup,0,2,area_small,28.08852767944336
+job1,B40-C10,L-dedup,0,2,area_medium,61.15865707397461
+job1,B40-C10,L-dedup,0,2,area_large,68.08289337158203
+job1,B40-C10,L-dedup,0,2,not_largest,65.31542205810547
+job1,B40-C10,L-dedup,0,2,all,76.52362823486328
+job1,B40-C10,U4-cl[G-dedup],0,2,area_small,29.52449607849121
+job1,B40-C10,U4-cl[G-dedup],0,2,area_medium,61.92479705810547
+job1,B40-C10,U4-cl[G-dedup],0,2,area_large,73.1462173461914
+job1,B40-C10,U4-cl[G-dedup],0,2,not_largest,66.95477294921875
+job1,B40-C10,U4-cl[G-dedup],0,2,all,79.01004791259766
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,2,area_small,30.210140228271484
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,2,area_medium,62.45985794067383
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,2,area_large,72.809814453125
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,2,not_largest,67.42484283447266
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,2,all,79.20057678222656
+job1,B40-C10,G-naive,0,3,area_small,27.794677734375
+job1,B40-C10,G-naive,0,3,area_medium,54.477054595947266
+job1,B40-C10,G-naive,0,3,area_large,72.09408569335938
+job1,B40-C10,G-naive,0,3,not_largest,60.41505813598633
+job1,B40-C10,G-naive,0,3,all,74.630859375
+job1,B40-C10,L-cl,0,3,area_small,27.30567741394043
+job1,B40-C10,L-cl,0,3,area_medium,58.265995025634766
+job1,B40-C10,L-cl,0,3,area_large,67.09688568115234
+job1,B40-C10,L-cl,0,3,not_largest,62.628997802734375
+job1,B40-C10,L-cl,0,3,all,74.1337661743164
+job1,B40-C10,U4-cl[G-naive],0,3,area_small,28.840967178344727
+job1,B40-C10,U4-cl[G-naive],0,3,area_medium,59.343971252441406
+job1,B40-C10,U4-cl[G-naive],0,3,area_large,72.8398666381836
+job1,B40-C10,U4-cl[G-naive],0,3,not_largest,64.31654357910156
+job1,B40-C10,U4-cl[G-naive],0,3,all,76.93191528320312
+job1,B40-C10,G-dedup,0,3,area_small,30.114639282226562
+job1,B40-C10,G-dedup,0,3,area_medium,57.430057525634766
+job1,B40-C10,G-dedup,0,3,area_large,70.84697723388672
+job1,B40-C10,G-dedup,0,3,not_largest,63.08976364135742
+job1,B40-C10,G-dedup,0,3,all,75.87006378173828
+job1,B40-C10,L-dedup,0,3,area_small,28.75726890563965
+job1,B40-C10,L-dedup,0,3,area_medium,59.38711166381836
+job1,B40-C10,L-dedup,0,3,area_large,65.65261840820312
+job1,B40-C10,L-dedup,0,3,not_largest,63.80866622924805
+job1,B40-C10,L-dedup,0,3,all,74.57190704345703
+job1,B40-C10,U4-cl[G-dedup],0,3,area_small,30.097118377685547
+job1,B40-C10,U4-cl[G-dedup],0,3,area_medium,60.82465744018555
+job1,B40-C10,U4-cl[G-dedup],0,3,area_large,71.71444702148438
+job1,B40-C10,U4-cl[G-dedup],0,3,not_largest,65.77880859375
+job1,B40-C10,U4-cl[G-dedup],0,3,all,77.47359466552734
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,3,area_small,30.87626075744629
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,3,area_medium,61.469512939453125
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,3,area_large,71.46013641357422
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,3,not_largest,66.36590576171875
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,3,all,77.77978515625
+job1,B40-C10,G-naive,0,4,area_small,26.533788681030273
+job1,B40-C10,G-naive,0,4,area_medium,54.63362503051758
+job1,B40-C10,G-naive,0,4,area_large,73.74433135986328
+job1,B40-C10,G-naive,0,4,not_largest,59.624881744384766
+job1,B40-C10,G-naive,0,4,all,74.45209503173828
+job1,B40-C10,L-cl,0,4,area_small,26.698415756225586
+job1,B40-C10,L-cl,0,4,area_medium,58.86619567871094
+job1,B40-C10,L-cl,0,4,area_large,69.15869903564453
+job1,B40-C10,L-cl,0,4,not_largest,62.66313934326172
+job1,B40-C10,L-cl,0,4,all,74.46930694580078
+job1,B40-C10,U4-cl[G-naive],0,4,area_small,27.91990089416504
+job1,B40-C10,U4-cl[G-naive],0,4,area_medium,59.49784469604492
+job1,B40-C10,U4-cl[G-naive],0,4,area_large,74.11907196044922
+job1,B40-C10,U4-cl[G-naive],0,4,not_largest,63.89983367919922
+job1,B40-C10,U4-cl[G-naive],0,4,all,76.68328094482422
+job1,B40-C10,G-dedup,0,4,area_small,29.531436920166016
+job1,B40-C10,G-dedup,0,4,area_medium,57.97141647338867
+job1,B40-C10,G-dedup,0,4,area_large,72.12785339355469
+job1,B40-C10,G-dedup,0,4,not_largest,62.838661193847656
+job1,B40-C10,G-dedup,0,4,all,75.959228515625
+job1,B40-C10,L-dedup,0,4,area_small,28.283315658569336
+job1,B40-C10,L-dedup,0,4,area_medium,60.015499114990234
+job1,B40-C10,L-dedup,0,4,area_large,66.79259490966797
+job1,B40-C10,L-dedup,0,4,not_largest,64.0123519897461
+job1,B40-C10,L-dedup,0,4,all,74.91641998291016
+job1,B40-C10,U4-cl[G-dedup],0,4,area_small,29.630521774291992
+job1,B40-C10,U4-cl[G-dedup],0,4,area_medium,61.23455810546875
+job1,B40-C10,U4-cl[G-dedup],0,4,area_large,72.73738098144531
+job1,B40-C10,U4-cl[G-dedup],0,4,not_largest,65.62348937988281
+job1,B40-C10,U4-cl[G-dedup],0,4,all,77.35586547851562
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,4,area_small,30.521291732788086
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,4,area_medium,61.800872802734375
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,4,area_large,72.37847900390625
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,4,not_largest,66.31988525390625
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",0,4,all,77.70169067382812
+job1,B40-C10,G-naive,1,0,area_small,29.41166114807129
+job1,B40-C10,G-naive,1,0,area_medium,60.9431037902832
+job1,B40-C10,G-naive,1,0,area_large,74.8541030883789
+job1,B40-C10,G-naive,1,0,not_largest,64.34554290771484
+job1,B40-C10,G-naive,1,0,all,78.73373413085938
+job1,B40-C10,L-cl,1,0,area_small,28.861724853515625
+job1,B40-C10,L-cl,1,0,area_medium,64.69334411621094
+job1,B40-C10,L-cl,1,0,area_large,71.78594207763672
+job1,B40-C10,L-cl,1,0,not_largest,66.81979370117188
+job1,B40-C10,L-cl,1,0,all,79.01203155517578
+job1,B40-C10,U4-cl[G-naive],1,0,area_small,29.62888526916504
+job1,B40-C10,U4-cl[G-naive],1,0,area_medium,66.06703186035156
+job1,B40-C10,U4-cl[G-naive],1,0,area_large,75.11814880371094
+job1,B40-C10,U4-cl[G-naive],1,0,not_largest,68.52740478515625
+job1,B40-C10,U4-cl[G-naive],1,0,all,80.57758331298828
+job1,B40-C10,G-dedup,1,0,area_small,29.41166114807129
+job1,B40-C10,G-dedup,1,0,area_medium,60.9431037902832
+job1,B40-C10,G-dedup,1,0,area_large,74.8541030883789
+job1,B40-C10,G-dedup,1,0,not_largest,64.34554290771484
+job1,B40-C10,G-dedup,1,0,all,78.73373413085938
+job1,B40-C10,L-dedup,1,0,area_small,28.861724853515625
+job1,B40-C10,L-dedup,1,0,area_medium,64.69334411621094
+job1,B40-C10,L-dedup,1,0,area_large,71.78594207763672
+job1,B40-C10,L-dedup,1,0,not_largest,66.81979370117188
+job1,B40-C10,L-dedup,1,0,all,79.01203155517578
+job1,B40-C10,U4-cl[G-dedup],1,0,area_small,29.62888526916504
+job1,B40-C10,U4-cl[G-dedup],1,0,area_medium,66.06703186035156
+job1,B40-C10,U4-cl[G-dedup],1,0,area_large,75.11814880371094
+job1,B40-C10,U4-cl[G-dedup],1,0,not_largest,68.52740478515625
+job1,B40-C10,U4-cl[G-dedup],1,0,all,80.57758331298828
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,0,area_small,29.62888526916504
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,0,area_medium,66.06703186035156
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,0,area_large,75.11814880371094
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,0,not_largest,68.52740478515625
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,0,all,80.57758331298828
+job1,B40-C10,G-naive,1,1,area_small,26.098800659179688
+job1,B40-C10,G-naive,1,1,area_medium,56.749420166015625
+job1,B40-C10,G-naive,1,1,area_large,74.51983642578125
+job1,B40-C10,G-naive,1,1,not_largest,61.27633285522461
+job1,B40-C10,G-naive,1,1,all,76.4845199584961
+job1,B40-C10,L-cl,1,1,area_small,26.45953941345215
+job1,B40-C10,L-cl,1,1,area_medium,61.74601745605469
+job1,B40-C10,L-cl,1,1,area_large,70.43001556396484
+job1,B40-C10,L-cl,1,1,not_largest,64.4495849609375
+job1,B40-C10,L-cl,1,1,all,76.81472778320312
+job1,B40-C10,U4-cl[G-naive],1,1,area_small,27.19196128845215
+job1,B40-C10,U4-cl[G-naive],1,1,area_medium,62.24506378173828
+job1,B40-C10,U4-cl[G-naive],1,1,area_large,74.64153289794922
+job1,B40-C10,U4-cl[G-naive],1,1,not_largest,65.74236297607422
+job1,B40-C10,U4-cl[G-naive],1,1,all,78.45370483398438
+job1,B40-C10,G-dedup,1,1,area_small,28.144546508789062
+job1,B40-C10,G-dedup,1,1,area_medium,59.05497741699219
+job1,B40-C10,G-dedup,1,1,area_large,73.74230194091797
+job1,B40-C10,G-dedup,1,1,not_largest,63.506019592285156
+job1,B40-C10,G-dedup,1,1,all,77.4765396118164
+job1,B40-C10,L-dedup,1,1,area_small,27.653575897216797
+job1,B40-C10,L-dedup,1,1,area_medium,62.87131881713867
+job1,B40-C10,L-dedup,1,1,area_large,69.9096450805664
+job1,B40-C10,L-dedup,1,1,not_largest,65.59575653076172
+job1,B40-C10,L-dedup,1,1,all,77.32443237304688
+job1,B40-C10,U4-cl[G-dedup],1,1,area_small,28.06120491027832
+job1,B40-C10,U4-cl[G-dedup],1,1,area_medium,63.00998306274414
+job1,B40-C10,U4-cl[G-dedup],1,1,area_large,74.26940155029297
+job1,B40-C10,U4-cl[G-dedup],1,1,not_largest,66.66546630859375
+job1,B40-C10,U4-cl[G-dedup],1,1,all,78.8890609741211
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,1,area_small,28.786462783813477
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,1,area_medium,63.8408317565918
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,1,area_large,74.11853790283203
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,1,not_largest,67.41301727294922
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,1,all,79.28169250488281
+job1,B40-C10,G-naive,1,2,area_small,26.611560821533203
+job1,B40-C10,G-naive,1,2,area_medium,55.18940734863281
+job1,B40-C10,G-naive,1,2,area_large,73.37715911865234
+job1,B40-C10,G-naive,1,2,not_largest,61.16592788696289
+job1,B40-C10,G-naive,1,2,all,75.94345092773438
+job1,B40-C10,L-cl,1,2,area_small,26.5080509185791
+job1,B40-C10,L-cl,1,2,area_medium,59.76932144165039
+job1,B40-C10,L-cl,1,2,area_large,69.48529815673828
+job1,B40-C10,L-cl,1,2,not_largest,64.02842712402344
+job1,B40-C10,L-cl,1,2,all,76.04962158203125
+job1,B40-C10,U4-cl[G-naive],1,2,area_small,28.00612449645996
+job1,B40-C10,U4-cl[G-naive],1,2,area_medium,60.58935546875
+job1,B40-C10,U4-cl[G-naive],1,2,area_large,74.05206298828125
+job1,B40-C10,U4-cl[G-naive],1,2,not_largest,65.65239715576172
+job1,B40-C10,U4-cl[G-naive],1,2,all,78.4176254272461
+job1,B40-C10,G-dedup,1,2,area_small,29.09700584411621
+job1,B40-C10,G-dedup,1,2,area_medium,58.39625549316406
+job1,B40-C10,G-dedup,1,2,area_large,72.09710693359375
+job1,B40-C10,G-dedup,1,2,not_largest,63.894683837890625
+job1,B40-C10,G-dedup,1,2,all,77.19847869873047
+job1,B40-C10,L-dedup,1,2,area_small,28.08835220336914
+job1,B40-C10,L-dedup,1,2,area_medium,61.15863800048828
+job1,B40-C10,L-dedup,1,2,area_large,68.08312225341797
+job1,B40-C10,L-dedup,1,2,not_largest,65.31616973876953
+job1,B40-C10,L-dedup,1,2,all,76.52409362792969
+job1,B40-C10,U4-cl[G-dedup],1,2,area_small,29.340261459350586
+job1,B40-C10,U4-cl[G-dedup],1,2,area_medium,62.192440032958984
+job1,B40-C10,U4-cl[G-dedup],1,2,area_large,73.01222229003906
+job1,B40-C10,U4-cl[G-dedup],1,2,not_largest,66.94398498535156
+job1,B40-C10,U4-cl[G-dedup],1,2,all,78.9512710571289
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,2,area_small,30.187606811523438
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,2,area_medium,62.884307861328125
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,2,area_large,72.58814239501953
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,2,not_largest,67.57888793945312
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,2,all,79.19584655761719
+job1,B40-C10,G-naive,1,3,area_small,27.795583724975586
+job1,B40-C10,G-naive,1,3,area_medium,54.484222412109375
+job1,B40-C10,G-naive,1,3,area_large,72.09428405761719
+job1,B40-C10,G-naive,1,3,not_largest,60.41091537475586
+job1,B40-C10,G-naive,1,3,all,74.63058471679688
+job1,B40-C10,L-cl,1,3,area_small,27.30628776550293
+job1,B40-C10,L-cl,1,3,area_medium,58.267127990722656
+job1,B40-C10,L-cl,1,3,area_large,67.0964584350586
+job1,B40-C10,L-cl,1,3,not_largest,62.629032135009766
+job1,B40-C10,L-cl,1,3,all,74.13365173339844
+job1,B40-C10,U4-cl[G-naive],1,3,area_small,28.619483947753906
+job1,B40-C10,U4-cl[G-naive],1,3,area_medium,59.35703659057617
+job1,B40-C10,U4-cl[G-naive],1,3,area_large,72.46675872802734
+job1,B40-C10,U4-cl[G-naive],1,3,not_largest,64.252197265625
+job1,B40-C10,U4-cl[G-naive],1,3,all,76.76432800292969
+job1,B40-C10,G-dedup,1,3,area_small,30.086132049560547
+job1,B40-C10,G-dedup,1,3,area_medium,57.432437896728516
+job1,B40-C10,G-dedup,1,3,area_large,70.85218048095703
+job1,B40-C10,G-dedup,1,3,not_largest,63.08972930908203
+job1,B40-C10,G-dedup,1,3,all,75.87109375
+job1,B40-C10,L-dedup,1,3,area_small,28.756193161010742
+job1,B40-C10,L-dedup,1,3,area_medium,59.38713073730469
+job1,B40-C10,L-dedup,1,3,area_large,65.6529769897461
+job1,B40-C10,L-dedup,1,3,not_largest,63.8087158203125
+job1,B40-C10,L-dedup,1,3,all,74.57181549072266
+job1,B40-C10,U4-cl[G-dedup],1,3,area_small,29.71586036682129
+job1,B40-C10,U4-cl[G-dedup],1,3,area_medium,60.65497589111328
+job1,B40-C10,U4-cl[G-dedup],1,3,area_large,71.46431732177734
+job1,B40-C10,U4-cl[G-dedup],1,3,not_largest,65.57439422607422
+job1,B40-C10,U4-cl[G-dedup],1,3,all,77.23795318603516
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,3,area_small,30.540847778320312
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,3,area_medium,61.39812469482422
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,3,area_large,71.09331512451172
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,3,not_largest,66.2148666381836
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,3,all,77.58313751220703
+job1,B40-C10,G-naive,1,4,area_small,26.537433624267578
+job1,B40-C10,G-naive,1,4,area_medium,54.63053512573242
+job1,B40-C10,G-naive,1,4,area_large,73.7484359741211
+job1,B40-C10,G-naive,1,4,not_largest,59.62458419799805
+job1,B40-C10,G-naive,1,4,all,74.45201873779297
+job1,B40-C10,L-cl,1,4,area_small,26.698911666870117
+job1,B40-C10,L-cl,1,4,area_medium,58.86782455444336
+job1,B40-C10,L-cl,1,4,area_large,69.1590576171875
+job1,B40-C10,L-cl,1,4,not_largest,62.66340637207031
+job1,B40-C10,L-cl,1,4,all,74.46949005126953
+job1,B40-C10,U4-cl[G-naive],1,4,area_small,27.917232513427734
+job1,B40-C10,U4-cl[G-naive],1,4,area_medium,59.99951171875
+job1,B40-C10,U4-cl[G-naive],1,4,area_large,74.1537857055664
+job1,B40-C10,U4-cl[G-naive],1,4,not_largest,64.17815399169922
+job1,B40-C10,U4-cl[G-naive],1,4,all,76.85432434082031
+job1,B40-C10,G-dedup,1,4,area_small,29.530668258666992
+job1,B40-C10,G-dedup,1,4,area_medium,57.96913528442383
+job1,B40-C10,G-dedup,1,4,area_large,72.12948608398438
+job1,B40-C10,G-dedup,1,4,not_largest,62.83727264404297
+job1,B40-C10,G-dedup,1,4,all,75.95826721191406
+job1,B40-C10,L-dedup,1,4,area_small,28.283700942993164
+job1,B40-C10,L-dedup,1,4,area_medium,60.0158805847168
+job1,B40-C10,L-dedup,1,4,area_large,66.79273986816406
+job1,B40-C10,L-dedup,1,4,not_largest,64.01277923583984
+job1,B40-C10,L-dedup,1,4,all,74.91677856445312
+job1,B40-C10,U4-cl[G-dedup],1,4,area_small,29.612445831298828
+job1,B40-C10,U4-cl[G-dedup],1,4,area_medium,61.554443359375
+job1,B40-C10,U4-cl[G-dedup],1,4,area_large,72.7279052734375
+job1,B40-C10,U4-cl[G-dedup],1,4,not_largest,65.65898132324219
+job1,B40-C10,U4-cl[G-dedup],1,4,all,77.3940658569336
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,4,area_small,30.533435821533203
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,4,area_medium,62.26591491699219
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,4,area_large,72.1934585571289
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,4,not_largest,66.5230941772461
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",1,4,all,77.81594848632812
+job1,B40-C10,G-naive,2,0,area_small,29.407501220703125
+job1,B40-C10,G-naive,2,0,area_medium,60.9445915222168
+job1,B40-C10,G-naive,2,0,area_large,74.85893249511719
+job1,B40-C10,G-naive,2,0,not_largest,64.34724426269531
+job1,B40-C10,G-naive,2,0,all,78.7348861694336
+job1,B40-C10,L-cl,2,0,area_small,28.861713409423828
+job1,B40-C10,L-cl,2,0,area_medium,64.69335174560547
+job1,B40-C10,L-cl,2,0,area_large,71.78594970703125
+job1,B40-C10,L-cl,2,0,not_largest,66.81979370117188
+job1,B40-C10,L-cl,2,0,all,79.01202392578125
+job1,B40-C10,U4-cl[G-naive],2,0,area_small,29.772165298461914
+job1,B40-C10,U4-cl[G-naive],2,0,area_medium,65.85530853271484
+job1,B40-C10,U4-cl[G-naive],2,0,area_large,75.43162536621094
+job1,B40-C10,U4-cl[G-naive],2,0,not_largest,68.56311798095703
+job1,B40-C10,U4-cl[G-naive],2,0,all,80.72665405273438
+job1,B40-C10,G-dedup,2,0,area_small,29.407501220703125
+job1,B40-C10,G-dedup,2,0,area_medium,60.9445915222168
+job1,B40-C10,G-dedup,2,0,area_large,74.85893249511719
+job1,B40-C10,G-dedup,2,0,not_largest,64.34724426269531
+job1,B40-C10,G-dedup,2,0,all,78.7348861694336
+job1,B40-C10,L-dedup,2,0,area_small,28.861713409423828
+job1,B40-C10,L-dedup,2,0,area_medium,64.69335174560547
+job1,B40-C10,L-dedup,2,0,area_large,71.78594970703125
+job1,B40-C10,L-dedup,2,0,not_largest,66.81979370117188
+job1,B40-C10,L-dedup,2,0,all,79.01202392578125
+job1,B40-C10,U4-cl[G-dedup],2,0,area_small,29.772165298461914
+job1,B40-C10,U4-cl[G-dedup],2,0,area_medium,65.85530853271484
+job1,B40-C10,U4-cl[G-dedup],2,0,area_large,75.43162536621094
+job1,B40-C10,U4-cl[G-dedup],2,0,not_largest,68.56311798095703
+job1,B40-C10,U4-cl[G-dedup],2,0,all,80.72665405273438
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,0,area_small,29.772165298461914
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,0,area_medium,65.85530853271484
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,0,area_large,75.43162536621094
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,0,not_largest,68.56311798095703
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,0,all,80.72665405273438
+job1,B40-C10,G-naive,2,1,area_small,26.097881317138672
+job1,B40-C10,G-naive,2,1,area_medium,56.75259780883789
+job1,B40-C10,G-naive,2,1,area_large,74.5196533203125
+job1,B40-C10,G-naive,2,1,not_largest,61.27919006347656
+job1,B40-C10,G-naive,2,1,all,76.48605346679688
+job1,B40-C10,L-cl,2,1,area_small,26.45954704284668
+job1,B40-C10,L-cl,2,1,area_medium,61.74601745605469
+job1,B40-C10,L-cl,2,1,area_large,70.4298095703125
+job1,B40-C10,L-cl,2,1,not_largest,64.4495849609375
+job1,B40-C10,L-cl,2,1,all,76.81465148925781
+job1,B40-C10,U4-cl[G-naive],2,1,area_small,27.219776153564453
+job1,B40-C10,U4-cl[G-naive],2,1,area_medium,61.90590286254883
+job1,B40-C10,U4-cl[G-naive],2,1,area_large,74.84957122802734
+job1,B40-C10,U4-cl[G-naive],2,1,not_largest,65.67201232910156
+job1,B40-C10,U4-cl[G-naive],2,1,all,78.47473907470703
+job1,B40-C10,G-dedup,2,1,area_small,28.14434242248535
+job1,B40-C10,G-dedup,2,1,area_medium,59.04378890991211
+job1,B40-C10,G-dedup,2,1,area_large,73.74373626708984
+job1,B40-C10,G-dedup,2,1,not_largest,63.50519561767578
+job1,B40-C10,G-dedup,2,1,all,77.4759750366211
+job1,B40-C10,L-dedup,2,1,area_small,27.653583526611328
+job1,B40-C10,L-dedup,2,1,area_medium,62.87153244018555
+job1,B40-C10,L-dedup,2,1,area_large,69.90962219238281
+job1,B40-C10,L-dedup,2,1,not_largest,65.59585571289062
+job1,B40-C10,L-dedup,2,1,all,77.32451629638672
+job1,B40-C10,U4-cl[G-dedup],2,1,area_small,28.14885139465332
+job1,B40-C10,U4-cl[G-dedup],2,1,area_medium,62.82572937011719
+job1,B40-C10,U4-cl[G-dedup],2,1,area_large,74.36582946777344
+job1,B40-C10,U4-cl[G-dedup],2,1,not_largest,66.67436981201172
+job1,B40-C10,U4-cl[G-dedup],2,1,all,78.95455169677734
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,1,area_small,28.74770164489746
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,1,area_medium,63.44873809814453
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,1,area_large,74.28710174560547
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,1,not_largest,67.3056411743164
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,1,all,79.28135681152344
+job1,B40-C10,G-naive,2,2,area_small,26.612281799316406
+job1,B40-C10,G-naive,2,2,area_medium,55.1793212890625
+job1,B40-C10,G-naive,2,2,area_large,73.37133026123047
+job1,B40-C10,G-naive,2,2,not_largest,61.16593933105469
+job1,B40-C10,G-naive,2,2,all,75.94239807128906
+job1,B40-C10,L-cl,2,2,area_small,26.5080509185791
+job1,B40-C10,L-cl,2,2,area_medium,59.7691535949707
+job1,B40-C10,L-cl,2,2,area_large,69.485107421875
+job1,B40-C10,L-cl,2,2,not_largest,64.02642059326172
+job1,B40-C10,L-cl,2,2,all,76.04949188232422
+job1,B40-C10,U4-cl[G-naive],2,2,area_small,28.039287567138672
+job1,B40-C10,U4-cl[G-naive],2,2,area_medium,60.225955963134766
+job1,B40-C10,U4-cl[G-naive],2,2,area_large,74.27098083496094
+job1,B40-C10,U4-cl[G-naive],2,2,not_largest,65.46186828613281
+job1,B40-C10,U4-cl[G-naive],2,2,all,78.37655639648438
+job1,B40-C10,G-dedup,2,2,area_small,29.09437370300293
+job1,B40-C10,G-dedup,2,2,area_medium,58.39908218383789
+job1,B40-C10,G-dedup,2,2,area_large,72.08768463134766
+job1,B40-C10,G-dedup,2,2,not_largest,63.89672088623047
+job1,B40-C10,G-dedup,2,2,all,77.19757843017578
+job1,B40-C10,L-dedup,2,2,area_small,28.088716506958008
+job1,B40-C10,L-dedup,2,2,area_medium,61.15986633300781
+job1,B40-C10,L-dedup,2,2,area_large,68.0829849243164
+job1,B40-C10,L-dedup,2,2,not_largest,65.31659698486328
+job1,B40-C10,L-dedup,2,2,all,76.52450561523438
+job1,B40-C10,U4-cl[G-dedup],2,2,area_small,29.446537017822266
+job1,B40-C10,U4-cl[G-dedup],2,2,area_medium,62.10622024536133
+job1,B40-C10,U4-cl[G-dedup],2,2,area_large,73.17374420166016
+job1,B40-C10,U4-cl[G-dedup],2,2,not_largest,67.01311492919922
+job1,B40-C10,U4-cl[G-dedup],2,2,all,79.02582550048828
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,2,area_small,30.15548324584961
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,2,area_medium,62.62126541137695
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,2,area_large,72.8559799194336
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,2,not_largest,67.4994888305664
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,2,all,79.22803497314453
+job1,B40-C10,G-naive,2,3,area_small,27.794981002807617
+job1,B40-C10,G-naive,2,3,area_medium,54.48567199707031
+job1,B40-C10,G-naive,2,3,area_large,72.1260986328125
+job1,B40-C10,G-naive,2,3,not_largest,60.41899871826172
+job1,B40-C10,G-naive,2,3,all,74.63377380371094
+job1,B40-C10,L-cl,2,3,area_small,27.30634307861328
+job1,B40-C10,L-cl,2,3,area_medium,58.26710891723633
+job1,B40-C10,L-cl,2,3,area_large,67.09657287597656
+job1,B40-C10,L-cl,2,3,not_largest,62.629051208496094
+job1,B40-C10,L-cl,2,3,all,74.1337890625
+job1,B40-C10,U4-cl[G-naive],2,3,area_small,28.697734832763672
+job1,B40-C10,U4-cl[G-naive],2,3,area_medium,59.305931091308594
+job1,B40-C10,U4-cl[G-naive],2,3,area_large,72.7158432006836
+job1,B40-C10,U4-cl[G-naive],2,3,not_largest,64.31173706054688
+job1,B40-C10,U4-cl[G-naive],2,3,all,76.85372161865234
+job1,B40-C10,G-dedup,2,3,area_small,30.104827880859375
+job1,B40-C10,G-dedup,2,3,area_medium,57.42989730834961
+job1,B40-C10,G-dedup,2,3,area_large,70.84899139404297
+job1,B40-C10,G-dedup,2,3,not_largest,63.088138580322266
+job1,B40-C10,G-dedup,2,3,all,75.86923217773438
+job1,B40-C10,L-dedup,2,3,area_small,28.75618553161621
+job1,B40-C10,L-dedup,2,3,area_medium,59.38690185546875
+job1,B40-C10,L-dedup,2,3,area_large,65.65313720703125
+job1,B40-C10,L-dedup,2,3,not_largest,63.808677673339844
+job1,B40-C10,L-dedup,2,3,all,74.57180786132812
+job1,B40-C10,U4-cl[G-dedup],2,3,area_small,30.023664474487305
+job1,B40-C10,U4-cl[G-dedup],2,3,area_medium,60.69710922241211
+job1,B40-C10,U4-cl[G-dedup],2,3,area_large,71.57057189941406
+job1,B40-C10,U4-cl[G-dedup],2,3,not_largest,65.758544921875
+job1,B40-C10,U4-cl[G-dedup],2,3,all,77.39347839355469
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,3,area_small,30.783340454101562
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,3,area_medium,61.35717010498047
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,3,area_large,71.32757568359375
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,3,not_largest,66.3344955444336
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,3,all,77.70060729980469
+job1,B40-C10,G-naive,2,4,area_small,26.536161422729492
+job1,B40-C10,G-naive,2,4,area_medium,54.634273529052734
+job1,B40-C10,G-naive,2,4,area_large,73.7496337890625
+job1,B40-C10,G-naive,2,4,not_largest,59.626136779785156
+job1,B40-C10,G-naive,2,4,all,74.45262908935547
+job1,B40-C10,L-cl,2,4,area_small,26.698928833007812
+job1,B40-C10,L-cl,2,4,area_medium,58.868186950683594
+job1,B40-C10,L-cl,2,4,area_large,69.15904235839844
+job1,B40-C10,L-cl,2,4,not_largest,62.663448333740234
+job1,B40-C10,L-cl,2,4,all,74.46953582763672
+job1,B40-C10,U4-cl[G-naive],2,4,area_small,27.89403533935547
+job1,B40-C10,U4-cl[G-naive],2,4,area_medium,59.3618278503418
+job1,B40-C10,U4-cl[G-naive],2,4,area_large,73.79217529296875
+job1,B40-C10,U4-cl[G-naive],2,4,not_largest,63.78345489501953
+job1,B40-C10,U4-cl[G-naive],2,4,all,76.60469818115234
+job1,B40-C10,G-dedup,2,4,area_small,29.536231994628906
+job1,B40-C10,G-dedup,2,4,area_medium,57.96497344970703
+job1,B40-C10,G-dedup,2,4,area_large,72.12642669677734
+job1,B40-C10,G-dedup,2,4,not_largest,62.8387451171875
+job1,B40-C10,G-dedup,2,4,all,75.95735931396484
+job1,B40-C10,L-dedup,2,4,area_small,28.2836971282959
+job1,B40-C10,L-dedup,2,4,area_medium,60.01593017578125
+job1,B40-C10,L-dedup,2,4,area_large,66.79267883300781
+job1,B40-C10,L-dedup,2,4,not_largest,64.01275634765625
+job1,B40-C10,L-dedup,2,4,all,74.91675567626953
+job1,B40-C10,U4-cl[G-dedup],2,4,area_small,29.507112503051758
+job1,B40-C10,U4-cl[G-dedup],2,4,area_medium,61.05501174926758
+job1,B40-C10,U4-cl[G-dedup],2,4,area_large,72.31446838378906
+job1,B40-C10,U4-cl[G-dedup],2,4,not_largest,65.46495819091797
+job1,B40-C10,U4-cl[G-dedup],2,4,all,77.24476623535156
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,4,area_small,30.386268615722656
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,4,area_medium,61.668922424316406
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,4,area_large,71.93578338623047
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,4,not_largest,66.20800018310547
+job1,B40-C10,"U4-cl[G-dedup,L-dedup]",2,4,all,77.61446380615234
+job1,B0-C10,G-naive,0,0,area_small,46.80348205566406
+job1,B0-C10,G-naive,0,0,area_medium,76.83881378173828
+job1,B0-C10,G-naive,0,0,area_large,75.73655700683594
+job1,B0-C10,G-naive,0,0,not_largest,83.9053955078125
+job1,B0-C10,G-naive,0,0,all,90.47929382324219
+job1,B0-C10,L-cl,0,0,area_small,46.25484085083008
+job1,B0-C10,L-cl,0,0,area_medium,77.260986328125
+job1,B0-C10,L-cl,0,0,area_large,76.3391342163086
+job1,B0-C10,L-cl,0,0,not_largest,85.2441177368164
+job1,B0-C10,L-cl,0,0,all,90.6899642944336
+job1,B0-C10,U4-cl[G-naive],0,0,area_small,46.870113372802734
+job1,B0-C10,U4-cl[G-naive],0,0,area_medium,79.3702163696289
+job1,B0-C10,U4-cl[G-naive],0,0,area_large,77.32940673828125
+job1,B0-C10,U4-cl[G-naive],0,0,not_largest,86.48823547363281
+job1,B0-C10,U4-cl[G-naive],0,0,all,91.55170440673828
+job1,B0-C10,G-dedup,0,0,area_small,46.80348205566406
+job1,B0-C10,G-dedup,0,0,area_medium,76.83881378173828
+job1,B0-C10,G-dedup,0,0,area_large,75.73655700683594
+job1,B0-C10,G-dedup,0,0,not_largest,83.9053955078125
+job1,B0-C10,G-dedup,0,0,all,90.47929382324219
+job1,B0-C10,L-dedup,0,0,area_small,46.25484085083008
+job1,B0-C10,L-dedup,0,0,area_medium,77.260986328125
+job1,B0-C10,L-dedup,0,0,area_large,76.3391342163086
+job1,B0-C10,L-dedup,0,0,not_largest,85.2441177368164
+job1,B0-C10,L-dedup,0,0,all,90.6899642944336
+job1,B0-C10,U4-cl[G-dedup],0,0,area_small,46.870113372802734
+job1,B0-C10,U4-cl[G-dedup],0,0,area_medium,79.3702163696289
+job1,B0-C10,U4-cl[G-dedup],0,0,area_large,77.32940673828125
+job1,B0-C10,U4-cl[G-dedup],0,0,not_largest,86.48823547363281
+job1,B0-C10,U4-cl[G-dedup],0,0,all,91.55170440673828
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,0,area_small,46.870113372802734
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,0,area_medium,79.3702163696289
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,0,area_large,77.32940673828125
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,0,not_largest,86.48823547363281
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,0,all,91.55170440673828
+job1,B0-C10,G-naive,0,1,area_small,34.656681060791016
+job1,B0-C10,G-naive,0,1,area_medium,65.8077163696289
+job1,B0-C10,G-naive,0,1,area_large,75.42518615722656
+job1,B0-C10,G-naive,0,1,not_largest,69.57405853271484
+job1,B0-C10,G-naive,0,1,all,83.16561126708984
+job1,B0-C10,L-cl,0,1,area_small,35.19997024536133
+job1,B0-C10,L-cl,0,1,area_medium,70.958251953125
+job1,B0-C10,L-cl,0,1,area_large,72.02119445800781
+job1,B0-C10,L-cl,0,1,not_largest,72.47608947753906
+job1,B0-C10,L-cl,0,1,all,83.67450714111328
+job1,B0-C10,U4-cl[G-naive],0,1,area_small,35.66146469116211
+job1,B0-C10,U4-cl[G-naive],0,1,area_medium,71.06446838378906
+job1,B0-C10,U4-cl[G-naive],0,1,area_large,76.31608581542969
+job1,B0-C10,U4-cl[G-naive],0,1,not_largest,74.1242446899414
+job1,B0-C10,U4-cl[G-naive],0,1,all,84.95337677001953
+job1,B0-C10,G-dedup,0,1,area_small,35.3956413269043
+job1,B0-C10,G-dedup,0,1,area_medium,67.0517578125
+job1,B0-C10,G-dedup,0,1,area_large,76.14298248291016
+job1,B0-C10,G-dedup,0,1,not_largest,70.53137969970703
+job1,B0-C10,G-dedup,0,1,all,83.74083709716797
+job1,B0-C10,L-dedup,0,1,area_small,35.667545318603516
+job1,B0-C10,L-dedup,0,1,area_medium,72.14366149902344
+job1,B0-C10,L-dedup,0,1,area_large,73.24222564697266
+job1,B0-C10,L-dedup,0,1,not_largest,73.28001403808594
+job1,B0-C10,L-dedup,0,1,all,84.28187561035156
+job1,B0-C10,U4-cl[G-dedup],0,1,area_small,36.029685974121094
+job1,B0-C10,U4-cl[G-dedup],0,1,area_medium,71.4502182006836
+job1,B0-C10,U4-cl[G-dedup],0,1,area_large,76.67139434814453
+job1,B0-C10,U4-cl[G-dedup],0,1,not_largest,74.48927307128906
+job1,B0-C10,U4-cl[G-dedup],0,1,all,85.19579315185547
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,1,area_small,36.37181091308594
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,1,area_medium,72.20491790771484
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,1,area_large,77.1361083984375
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,1,not_largest,74.88651275634766
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,1,all,85.46894073486328
+job1,B0-C10,G-naive,0,2,area_small,28.25438690185547
+job1,B0-C10,G-naive,0,2,area_medium,59.471649169921875
+job1,B0-C10,G-naive,0,2,area_large,77.12234497070312
+job1,B0-C10,G-naive,0,2,not_largest,64.20524597167969
+job1,B0-C10,G-naive,0,2,all,79.59033203125
+job1,B0-C10,L-cl,0,2,area_small,29.0856990814209
+job1,B0-C10,L-cl,0,2,area_medium,65.29358673095703
+job1,B0-C10,L-cl,0,2,area_large,74.91217041015625
+job1,B0-C10,L-cl,0,2,not_largest,68.40795135498047
+job1,B0-C10,L-cl,0,2,all,80.83148956298828
+job1,B0-C10,U4-cl[G-naive],0,2,area_small,29.74771499633789
+job1,B0-C10,U4-cl[G-naive],0,2,area_medium,64.4642105102539
+job1,B0-C10,U4-cl[G-naive],0,2,area_large,78.0545425415039
+job1,B0-C10,U4-cl[G-naive],0,2,not_largest,69.099365234375
+job1,B0-C10,U4-cl[G-naive],0,2,all,81.76628875732422
+job1,B0-C10,G-dedup,0,2,area_small,29.286008834838867
+job1,B0-C10,G-dedup,0,2,area_medium,61.91712188720703
+job1,B0-C10,G-dedup,0,2,area_large,78.21540832519531
+job1,B0-C10,G-dedup,0,2,not_largest,66.08411407470703
+job1,B0-C10,G-dedup,0,2,all,80.85658264160156
+job1,B0-C10,L-dedup,0,2,area_small,29.475740432739258
+job1,B0-C10,L-dedup,0,2,area_medium,66.85182189941406
+job1,B0-C10,L-dedup,0,2,area_large,75.7923355102539
+job1,B0-C10,L-dedup,0,2,not_largest,69.46935272216797
+job1,B0-C10,L-dedup,0,2,all,81.5972900390625
+job1,B0-C10,U4-cl[G-dedup],0,2,area_small,30.18842315673828
+job1,B0-C10,U4-cl[G-dedup],0,2,area_medium,65.79523468017578
+job1,B0-C10,U4-cl[G-dedup],0,2,area_large,78.66098022460938
+job1,B0-C10,U4-cl[G-dedup],0,2,not_largest,70.00330352783203
+job1,B0-C10,U4-cl[G-dedup],0,2,all,82.4129409790039
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,2,area_small,30.735660552978516
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,2,area_medium,66.79395294189453
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,2,area_large,79.31149291992188
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,2,not_largest,70.68712615966797
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,2,all,82.93897247314453
+job1,B0-C10,G-naive,0,3,area_small,27.444929122924805
+job1,B0-C10,G-naive,0,3,area_medium,58.057640075683594
+job1,B0-C10,G-naive,0,3,area_large,73.85244750976562
+job1,B0-C10,G-naive,0,3,not_largest,62.03266525268555
+job1,B0-C10,G-naive,0,3,all,77.22476959228516
+job1,B0-C10,L-cl,0,3,area_small,28.216890335083008
+job1,B0-C10,L-cl,0,3,area_medium,63.137977600097656
+job1,B0-C10,L-cl,0,3,area_large,71.32970428466797
+job1,B0-C10,L-cl,0,3,not_largest,65.6507339477539
+job1,B0-C10,L-cl,0,3,all,78.18365478515625
+job1,B0-C10,U4-cl[G-naive],0,3,area_small,28.533002853393555
+job1,B0-C10,U4-cl[G-naive],0,3,area_medium,62.704341888427734
+job1,B0-C10,U4-cl[G-naive],0,3,area_large,74.59564208984375
+job1,B0-C10,U4-cl[G-naive],0,3,not_largest,66.08348846435547
+job1,B0-C10,U4-cl[G-naive],0,3,all,79.26734924316406
+job1,B0-C10,G-dedup,0,3,area_small,29.41266632080078
+job1,B0-C10,G-dedup,0,3,area_medium,60.94256591796875
+job1,B0-C10,G-dedup,0,3,area_large,74.85785675048828
+job1,B0-C10,G-dedup,0,3,not_largest,64.34505462646484
+job1,B0-C10,G-dedup,0,3,all,78.73412322998047
+job1,B0-C10,L-dedup,0,3,area_small,28.861921310424805
+job1,B0-C10,L-dedup,0,3,area_medium,64.69357299804688
+job1,B0-C10,L-dedup,0,3,area_large,71.78569793701172
+job1,B0-C10,L-dedup,0,3,not_largest,66.82049560546875
+job1,B0-C10,L-dedup,0,3,all,79.01222229003906
+job1,B0-C10,U4-cl[G-dedup],0,3,area_small,29.529157638549805
+job1,B0-C10,U4-cl[G-dedup],0,3,area_medium,64.32808685302734
+job1,B0-C10,U4-cl[G-dedup],0,3,area_large,74.87589263916016
+job1,B0-C10,U4-cl[G-dedup],0,3,not_largest,67.35403442382812
+job1,B0-C10,U4-cl[G-dedup],0,3,all,80.05901336669922
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,3,area_small,29.912399291992188
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,3,area_medium,65.28701782226562
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,3,area_large,75.5235366821289
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,3,not_largest,68.0565414428711
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,3,all,80.59544372558594
+job1,B0-C10,G-naive,0,4,area_small,25.15260887145996
+job1,B0-C10,G-naive,0,4,area_medium,54.893314361572266
+job1,B0-C10,G-naive,0,4,area_large,74.14905548095703
+job1,B0-C10,G-naive,0,4,not_largest,59.572845458984375
+job1,B0-C10,G-naive,0,4,all,75.57050323486328
+job1,B0-C10,L-cl,0,4,area_small,26.146892547607422
+job1,B0-C10,L-cl,0,4,area_medium,60.93720245361328
+job1,B0-C10,L-cl,0,4,area_large,70.41524505615234
+job1,B0-C10,L-cl,0,4,not_largest,63.92668914794922
+job1,B0-C10,L-cl,0,4,all,76.4799575805664
+job1,B0-C10,U4-cl[G-naive],0,4,area_small,26.645570755004883
+job1,B0-C10,U4-cl[G-naive],0,4,area_medium,60.26524353027344
+job1,B0-C10,U4-cl[G-naive],0,4,area_large,74.86700439453125
+job1,B0-C10,U4-cl[G-naive],0,4,not_largest,64.44009399414062
+job1,B0-C10,U4-cl[G-naive],0,4,all,77.85128784179688
+job1,B0-C10,G-dedup,0,4,area_small,28.145599365234375
+job1,B0-C10,G-dedup,0,4,area_medium,59.05187225341797
+job1,B0-C10,G-dedup,0,4,area_large,73.7401123046875
+job1,B0-C10,G-dedup,0,4,not_largest,63.50678253173828
+job1,B0-C10,G-dedup,0,4,all,77.47665405273438
+job1,B0-C10,L-dedup,0,4,area_small,27.657758712768555
+job1,B0-C10,L-dedup,0,4,area_medium,62.8713264465332
+job1,B0-C10,L-dedup,0,4,area_large,69.90882873535156
+job1,B0-C10,L-dedup,0,4,not_largest,65.59713745117188
+job1,B0-C10,L-dedup,0,4,all,77.32410430908203
+job1,B0-C10,U4-cl[G-dedup],0,4,area_small,28.2896728515625
+job1,B0-C10,U4-cl[G-dedup],0,4,area_medium,62.34705352783203
+job1,B0-C10,U4-cl[G-dedup],0,4,area_large,74.24971008300781
+job1,B0-C10,U4-cl[G-dedup],0,4,not_largest,66.39043426513672
+job1,B0-C10,U4-cl[G-dedup],0,4,all,78.81787872314453
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,4,area_small,28.89012908935547
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,4,area_medium,63.28523635864258
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,4,area_large,74.51225280761719
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,4,not_largest,67.25760650634766
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,4,all,79.31832885742188
+job1,B0-C10,G-naive,0,5,area_small,25.80988311767578
+job1,B0-C10,G-naive,0,5,area_medium,53.71672439575195
+job1,B0-C10,G-naive,0,5,area_large,73.29498291015625
+job1,B0-C10,G-naive,0,5,not_largest,59.75381088256836
+job1,B0-C10,G-naive,0,5,all,75.19324493408203
+job1,B0-C10,L-cl,0,5,area_small,26.1745548248291
+job1,B0-C10,L-cl,0,5,area_medium,59.35915756225586
+job1,B0-C10,L-cl,0,5,area_large,69.55500793457031
+job1,B0-C10,L-cl,0,5,not_largest,63.65802764892578
+job1,B0-C10,L-cl,0,5,all,75.90873718261719
+job1,B0-C10,U4-cl[G-naive],0,5,area_small,27.226110458374023
+job1,B0-C10,U4-cl[G-naive],0,5,area_medium,58.29358673095703
+job1,B0-C10,U4-cl[G-naive],0,5,area_large,74.16108703613281
+job1,B0-C10,U4-cl[G-naive],0,5,not_largest,63.884342193603516
+job1,B0-C10,U4-cl[G-naive],0,5,all,77.54646301269531
+job1,B0-C10,G-dedup,0,5,area_small,29.09284210205078
+job1,B0-C10,G-dedup,0,5,area_medium,58.392662048339844
+job1,B0-C10,G-dedup,0,5,area_large,72.08779907226562
+job1,B0-C10,G-dedup,0,5,not_largest,63.893157958984375
+job1,B0-C10,G-dedup,0,5,all,77.19725036621094
+job1,B0-C10,L-dedup,0,5,area_small,28.08852767944336
+job1,B0-C10,L-dedup,0,5,area_medium,61.15865707397461
+job1,B0-C10,L-dedup,0,5,area_large,68.08289337158203
+job1,B0-C10,L-dedup,0,5,not_largest,65.31542205810547
+job1,B0-C10,L-dedup,0,5,all,76.52362823486328
+job1,B0-C10,U4-cl[G-dedup],0,5,area_small,29.427343368530273
+job1,B0-C10,U4-cl[G-dedup],0,5,area_medium,61.37150573730469
+job1,B0-C10,U4-cl[G-dedup],0,5,area_large,72.86516571044922
+job1,B0-C10,U4-cl[G-dedup],0,5,not_largest,66.52806091308594
+job1,B0-C10,U4-cl[G-dedup],0,5,all,78.73436737060547
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,5,area_small,30.103281021118164
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,5,area_medium,61.944698333740234
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,5,area_large,72.78653717041016
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,5,not_largest,67.06732177734375
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,5,all,78.99854278564453
+job1,B0-C10,G-naive,0,6,area_small,27.077415466308594
+job1,B0-C10,G-naive,0,6,area_medium,53.06090545654297
+job1,B0-C10,G-naive,0,6,area_large,71.8919448852539
+job1,B0-C10,G-naive,0,6,not_largest,59.194828033447266
+job1,B0-C10,G-naive,0,6,all,73.91055297851562
+job1,B0-C10,L-cl,0,6,area_small,27.038415908813477
+job1,B0-C10,L-cl,0,6,area_medium,57.730472564697266
+job1,B0-C10,L-cl,0,6,area_large,67.07048034667969
+job1,B0-C10,L-cl,0,6,not_largest,62.27372741699219
+job1,B0-C10,L-cl,0,6,all,73.94816589355469
+job1,B0-C10,U4-cl[G-naive],0,6,area_small,28.274627685546875
+job1,B0-C10,U4-cl[G-naive],0,6,area_medium,57.89653778076172
+job1,B0-C10,U4-cl[G-naive],0,6,area_large,72.78451538085938
+job1,B0-C10,U4-cl[G-naive],0,6,not_largest,63.24313735961914
+job1,B0-C10,U4-cl[G-naive],0,6,all,76.2767562866211
+job1,B0-C10,G-dedup,0,6,area_small,30.114639282226562
+job1,B0-C10,G-dedup,0,6,area_medium,57.430057525634766
+job1,B0-C10,G-dedup,0,6,area_large,70.84697723388672
+job1,B0-C10,G-dedup,0,6,not_largest,63.08976364135742
+job1,B0-C10,G-dedup,0,6,all,75.87006378173828
+job1,B0-C10,L-dedup,0,6,area_small,28.75726890563965
+job1,B0-C10,L-dedup,0,6,area_medium,59.38711166381836
+job1,B0-C10,L-dedup,0,6,area_large,65.65261840820312
+job1,B0-C10,L-dedup,0,6,not_largest,63.80866622924805
+job1,B0-C10,L-dedup,0,6,all,74.57190704345703
+job1,B0-C10,U4-cl[G-dedup],0,6,area_small,29.972925186157227
+job1,B0-C10,U4-cl[G-dedup],0,6,area_medium,60.350929260253906
+job1,B0-C10,U4-cl[G-dedup],0,6,area_large,71.64093017578125
+job1,B0-C10,U4-cl[G-dedup],0,6,not_largest,65.45146179199219
+job1,B0-C10,U4-cl[G-dedup],0,6,all,77.29495239257812
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,6,area_small,30.798126220703125
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,6,area_medium,61.08281707763672
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,6,area_large,71.56519317626953
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,6,not_largest,66.15141296386719
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,6,all,77.68746948242188
+job1,B0-C10,G-naive,0,7,area_small,25.838214874267578
+job1,B0-C10,G-naive,0,7,area_medium,53.401161193847656
+job1,B0-C10,G-naive,0,7,area_large,73.38886260986328
+job1,B0-C10,G-naive,0,7,not_largest,58.453590393066406
+job1,B0-C10,G-naive,0,7,all,73.79914093017578
+job1,B0-C10,L-cl,0,7,area_small,26.382423400878906
+job1,B0-C10,L-cl,0,7,area_medium,58.37507247924805
+job1,B0-C10,L-cl,0,7,area_large,68.8306884765625
+job1,B0-C10,L-cl,0,7,not_largest,62.25147247314453
+job1,B0-C10,L-cl,0,7,all,74.24449157714844
+job1,B0-C10,U4-cl[G-naive],0,7,area_small,27.309925079345703
+job1,B0-C10,U4-cl[G-naive],0,7,area_medium,58.280487060546875
+job1,B0-C10,U4-cl[G-naive],0,7,area_large,73.85506439208984
+job1,B0-C10,U4-cl[G-naive],0,7,not_largest,62.80303192138672
+job1,B0-C10,U4-cl[G-naive],0,7,all,76.15171813964844
+job1,B0-C10,G-dedup,0,7,area_small,29.531436920166016
+job1,B0-C10,G-dedup,0,7,area_medium,57.97141647338867
+job1,B0-C10,G-dedup,0,7,area_large,72.12785339355469
+job1,B0-C10,G-dedup,0,7,not_largest,62.838661193847656
+job1,B0-C10,G-dedup,0,7,all,75.959228515625
+job1,B0-C10,L-dedup,0,7,area_small,28.283315658569336
+job1,B0-C10,L-dedup,0,7,area_medium,60.015499114990234
+job1,B0-C10,L-dedup,0,7,area_large,66.79259490966797
+job1,B0-C10,L-dedup,0,7,not_largest,64.0123519897461
+job1,B0-C10,L-dedup,0,7,all,74.91641998291016
+job1,B0-C10,U4-cl[G-dedup],0,7,area_small,29.56208038330078
+job1,B0-C10,U4-cl[G-dedup],0,7,area_medium,60.79856872558594
+job1,B0-C10,U4-cl[G-dedup],0,7,area_large,72.4692153930664
+job1,B0-C10,U4-cl[G-dedup],0,7,not_largest,65.2560043334961
+job1,B0-C10,U4-cl[G-dedup],0,7,all,77.18621063232422
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,7,area_small,30.639314651489258
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,7,area_medium,61.486045837402344
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,7,area_large,72.33859252929688
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,7,not_largest,66.07013702392578
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",0,7,all,77.61483001708984
+job1,B0-C10,G-naive,1,0,area_small,46.80830764770508
+job1,B0-C10,G-naive,1,0,area_medium,76.82899475097656
+job1,B0-C10,G-naive,1,0,area_large,75.65380096435547
+job1,B0-C10,G-naive,1,0,not_largest,83.90568542480469
+job1,B0-C10,G-naive,1,0,all,90.47669219970703
+job1,B0-C10,L-cl,1,0,area_small,46.254730224609375
+job1,B0-C10,L-cl,1,0,area_medium,77.26074981689453
+job1,B0-C10,L-cl,1,0,area_large,76.33916473388672
+job1,B0-C10,L-cl,1,0,not_largest,85.24398803710938
+job1,B0-C10,L-cl,1,0,all,90.68983459472656
+job1,B0-C10,U4-cl[G-naive],1,0,area_small,47.01873779296875
+job1,B0-C10,U4-cl[G-naive],1,0,area_medium,79.39058685302734
+job1,B0-C10,U4-cl[G-naive],1,0,area_large,77.50613403320312
+job1,B0-C10,U4-cl[G-naive],1,0,not_largest,86.51742553710938
+job1,B0-C10,U4-cl[G-naive],1,0,all,91.58976745605469
+job1,B0-C10,G-dedup,1,0,area_small,46.80830764770508
+job1,B0-C10,G-dedup,1,0,area_medium,76.82899475097656
+job1,B0-C10,G-dedup,1,0,area_large,75.65380096435547
+job1,B0-C10,G-dedup,1,0,not_largest,83.90568542480469
+job1,B0-C10,G-dedup,1,0,all,90.47669219970703
+job1,B0-C10,L-dedup,1,0,area_small,46.254730224609375
+job1,B0-C10,L-dedup,1,0,area_medium,77.26074981689453
+job1,B0-C10,L-dedup,1,0,area_large,76.33916473388672
+job1,B0-C10,L-dedup,1,0,not_largest,85.24398803710938
+job1,B0-C10,L-dedup,1,0,all,90.68983459472656
+job1,B0-C10,U4-cl[G-dedup],1,0,area_small,47.01873779296875
+job1,B0-C10,U4-cl[G-dedup],1,0,area_medium,79.39058685302734
+job1,B0-C10,U4-cl[G-dedup],1,0,area_large,77.50613403320312
+job1,B0-C10,U4-cl[G-dedup],1,0,not_largest,86.51742553710938
+job1,B0-C10,U4-cl[G-dedup],1,0,all,91.58976745605469
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,0,area_small,47.01873779296875
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,0,area_medium,79.39058685302734
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,0,area_large,77.50613403320312
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,0,not_largest,86.51742553710938
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,0,all,91.58976745605469
+job1,B0-C10,G-naive,1,1,area_small,34.65029525756836
+job1,B0-C10,G-naive,1,1,area_medium,65.80795288085938
+job1,B0-C10,G-naive,1,1,area_large,75.42638397216797
+job1,B0-C10,G-naive,1,1,not_largest,69.55227661132812
+job1,B0-C10,G-naive,1,1,all,83.1625747680664
+job1,B0-C10,L-cl,1,1,area_small,35.19990921020508
+job1,B0-C10,L-cl,1,1,area_medium,70.9587173461914
+job1,B0-C10,L-cl,1,1,area_large,72.02117156982422
+job1,B0-C10,L-cl,1,1,not_largest,72.47621154785156
+job1,B0-C10,L-cl,1,1,all,83.67457580566406
+job1,B0-C10,U4-cl[G-naive],1,1,area_small,35.707550048828125
+job1,B0-C10,U4-cl[G-naive],1,1,area_medium,71.23206329345703
+job1,B0-C10,U4-cl[G-naive],1,1,area_large,76.31333923339844
+job1,B0-C10,U4-cl[G-naive],1,1,not_largest,74.28345489501953
+job1,B0-C10,U4-cl[G-naive],1,1,all,85.0438461303711
+job1,B0-C10,G-dedup,1,1,area_small,35.39784622192383
+job1,B0-C10,G-dedup,1,1,area_medium,67.04727935791016
+job1,B0-C10,G-dedup,1,1,area_large,76.1424560546875
+job1,B0-C10,G-dedup,1,1,not_largest,70.5323486328125
+job1,B0-C10,G-dedup,1,1,all,83.73904418945312
+job1,B0-C10,L-dedup,1,1,area_small,35.66825866699219
+job1,B0-C10,L-dedup,1,1,area_medium,72.14382934570312
+job1,B0-C10,L-dedup,1,1,area_large,73.24365997314453
+job1,B0-C10,L-dedup,1,1,not_largest,73.28075408935547
+job1,B0-C10,L-dedup,1,1,all,84.28226470947266
+job1,B0-C10,U4-cl[G-dedup],1,1,area_small,35.953311920166016
+job1,B0-C10,U4-cl[G-dedup],1,1,area_medium,71.49645233154297
+job1,B0-C10,U4-cl[G-dedup],1,1,area_large,76.65139770507812
+job1,B0-C10,U4-cl[G-dedup],1,1,not_largest,74.63261413574219
+job1,B0-C10,U4-cl[G-dedup],1,1,all,85.23391723632812
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,1,area_small,36.367916107177734
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,1,area_medium,72.38353729248047
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,1,area_large,77.48404693603516
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,1,not_largest,75.08650970458984
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,1,all,85.55884552001953
+job1,B0-C10,G-naive,1,2,area_small,28.25287628173828
+job1,B0-C10,G-naive,1,2,area_medium,59.469093322753906
+job1,B0-C10,G-naive,1,2,area_large,77.12281036376953
+job1,B0-C10,G-naive,1,2,not_largest,64.20272827148438
+job1,B0-C10,G-naive,1,2,all,79.58832550048828
+job1,B0-C10,L-cl,1,2,area_small,29.085567474365234
+job1,B0-C10,L-cl,1,2,area_medium,65.29395294189453
+job1,B0-C10,L-cl,1,2,area_large,74.91254425048828
+job1,B0-C10,L-cl,1,2,not_largest,68.40806579589844
+job1,B0-C10,L-cl,1,2,all,80.83161926269531
+job1,B0-C10,U4-cl[G-naive],1,2,area_small,29.383628845214844
+job1,B0-C10,U4-cl[G-naive],1,2,area_medium,64.80413055419922
+job1,B0-C10,U4-cl[G-naive],1,2,area_large,77.9859619140625
+job1,B0-C10,U4-cl[G-naive],1,2,not_largest,69.40066528320312
+job1,B0-C10,U4-cl[G-naive],1,2,all,81.80415344238281
+job1,B0-C10,G-dedup,1,2,area_small,29.28553009033203
+job1,B0-C10,G-dedup,1,2,area_medium,61.91864776611328
+job1,B0-C10,G-dedup,1,2,area_large,78.21720123291016
+job1,B0-C10,G-dedup,1,2,not_largest,66.08382415771484
+job1,B0-C10,G-dedup,1,2,all,80.8555679321289
+job1,B0-C10,L-dedup,1,2,area_small,29.475290298461914
+job1,B0-C10,L-dedup,1,2,area_medium,66.85234832763672
+job1,B0-C10,L-dedup,1,2,area_large,75.79209899902344
+job1,B0-C10,L-dedup,1,2,not_largest,69.46905517578125
+job1,B0-C10,L-dedup,1,2,all,81.59722137451172
+job1,B0-C10,U4-cl[G-dedup],1,2,area_small,29.93854331970215
+job1,B0-C10,U4-cl[G-dedup],1,2,area_medium,65.95577239990234
+job1,B0-C10,U4-cl[G-dedup],1,2,area_large,78.44356536865234
+job1,B0-C10,U4-cl[G-dedup],1,2,not_largest,70.18163299560547
+job1,B0-C10,U4-cl[G-dedup],1,2,all,82.39395141601562
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,2,area_small,30.500408172607422
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,2,area_medium,67.20686340332031
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,2,area_large,79.28663635253906
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,2,not_largest,71.02633666992188
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,2,all,83.00936889648438
+job1,B0-C10,G-naive,1,3,area_small,27.444740295410156
+job1,B0-C10,G-naive,1,3,area_medium,58.05931091308594
+job1,B0-C10,G-naive,1,3,area_large,73.8536376953125
+job1,B0-C10,G-naive,1,3,not_largest,62.02914047241211
+job1,B0-C10,G-naive,1,3,all,77.22444152832031
+job1,B0-C10,L-cl,1,3,area_small,28.216691970825195
+job1,B0-C10,L-cl,1,3,area_medium,63.14288330078125
+job1,B0-C10,L-cl,1,3,area_large,71.33058166503906
+job1,B0-C10,L-cl,1,3,not_largest,65.65758514404297
+job1,B0-C10,L-cl,1,3,all,78.18404388427734
+job1,B0-C10,U4-cl[G-naive],1,3,area_small,28.70011329650879
+job1,B0-C10,U4-cl[G-naive],1,3,area_medium,63.3453483581543
+job1,B0-C10,U4-cl[G-naive],1,3,area_large,74.5425796508789
+job1,B0-C10,U4-cl[G-naive],1,3,not_largest,66.51654052734375
+job1,B0-C10,U4-cl[G-naive],1,3,all,79.43286895751953
+job1,B0-C10,G-dedup,1,3,area_small,29.41166114807129
+job1,B0-C10,G-dedup,1,3,area_medium,60.9431037902832
+job1,B0-C10,G-dedup,1,3,area_large,74.8541030883789
+job1,B0-C10,G-dedup,1,3,not_largest,64.34554290771484
+job1,B0-C10,G-dedup,1,3,all,78.73373413085938
+job1,B0-C10,L-dedup,1,3,area_small,28.861724853515625
+job1,B0-C10,L-dedup,1,3,area_medium,64.69334411621094
+job1,B0-C10,L-dedup,1,3,area_large,71.78594970703125
+job1,B0-C10,L-dedup,1,3,not_largest,66.81979370117188
+job1,B0-C10,L-dedup,1,3,all,79.01203918457031
+job1,B0-C10,U4-cl[G-dedup],1,3,area_small,29.537498474121094
+job1,B0-C10,U4-cl[G-dedup],1,3,area_medium,64.61294555664062
+job1,B0-C10,U4-cl[G-dedup],1,3,area_large,74.70082092285156
+job1,B0-C10,U4-cl[G-dedup],1,3,not_largest,67.52999114990234
+job1,B0-C10,U4-cl[G-dedup],1,3,all,80.09649658203125
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,3,area_small,30.05461311340332
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,3,area_medium,65.7721939086914
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,3,area_large,75.43022155761719
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,3,not_largest,68.38798522949219
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,3,all,80.69981384277344
+job1,B0-C10,G-naive,1,4,area_small,25.15236473083496
+job1,B0-C10,G-naive,1,4,area_medium,54.892425537109375
+job1,B0-C10,G-naive,1,4,area_large,74.15098571777344
+job1,B0-C10,G-naive,1,4,not_largest,59.57289505004883
+job1,B0-C10,G-naive,1,4,all,75.5699234008789
+job1,B0-C10,L-cl,1,4,area_small,26.145748138427734
+job1,B0-C10,L-cl,1,4,area_medium,60.936336517333984
+job1,B0-C10,L-cl,1,4,area_large,70.41539001464844
+job1,B0-C10,L-cl,1,4,not_largest,63.92582702636719
+job1,B0-C10,L-cl,1,4,all,76.479248046875
+job1,B0-C10,U4-cl[G-naive],1,4,area_small,26.62126922607422
+job1,B0-C10,U4-cl[G-naive],1,4,area_medium,60.70102310180664
+job1,B0-C10,U4-cl[G-naive],1,4,area_large,74.80012512207031
+job1,B0-C10,U4-cl[G-naive],1,4,not_largest,64.76213073730469
+job1,B0-C10,U4-cl[G-naive],1,4,all,77.97820281982422
+job1,B0-C10,G-dedup,1,4,area_small,28.144546508789062
+job1,B0-C10,G-dedup,1,4,area_medium,59.05497741699219
+job1,B0-C10,G-dedup,1,4,area_large,73.74230194091797
+job1,B0-C10,G-dedup,1,4,not_largest,63.506019592285156
+job1,B0-C10,G-dedup,1,4,all,77.4765396118164
+job1,B0-C10,L-dedup,1,4,area_small,27.653575897216797
+job1,B0-C10,L-dedup,1,4,area_medium,62.87131881713867
+job1,B0-C10,L-dedup,1,4,area_large,69.9096450805664
+job1,B0-C10,L-dedup,1,4,not_largest,65.59575653076172
+job1,B0-C10,L-dedup,1,4,all,77.32442474365234
+job1,B0-C10,U4-cl[G-dedup],1,4,area_small,28.091886520385742
+job1,B0-C10,U4-cl[G-dedup],1,4,area_medium,62.502872467041016
+job1,B0-C10,U4-cl[G-dedup],1,4,area_large,74.11709594726562
+job1,B0-C10,U4-cl[G-dedup],1,4,not_largest,66.44690704345703
+job1,B0-C10,U4-cl[G-dedup],1,4,all,78.78885650634766
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,4,area_small,28.799257278442383
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,4,area_medium,63.580928802490234
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,4,area_large,74.390625
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,4,not_largest,67.39555358886719
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,4,all,79.35548400878906
+job1,B0-C10,G-naive,1,5,area_small,25.808513641357422
+job1,B0-C10,G-naive,1,5,area_medium,53.71614074707031
+job1,B0-C10,G-naive,1,5,area_large,73.29835510253906
+job1,B0-C10,G-naive,1,5,not_largest,59.75254821777344
+job1,B0-C10,G-naive,1,5,all,75.193115234375
+job1,B0-C10,L-cl,1,5,area_small,26.17428207397461
+job1,B0-C10,L-cl,1,5,area_medium,59.358604431152344
+job1,B0-C10,L-cl,1,5,area_large,69.53125762939453
+job1,B0-C10,L-cl,1,5,not_largest,63.65719985961914
+job1,B0-C10,L-cl,1,5,all,75.90807342529297
+job1,B0-C10,U4-cl[G-naive],1,5,area_small,27.455821990966797
+job1,B0-C10,U4-cl[G-naive],1,5,area_medium,59.21751403808594
+job1,B0-C10,U4-cl[G-naive],1,5,area_large,74.33135223388672
+job1,B0-C10,U4-cl[G-naive],1,5,not_largest,64.5020523071289
+job1,B0-C10,U4-cl[G-naive],1,5,all,77.95783996582031
+job1,B0-C10,G-dedup,1,5,area_small,29.09700584411621
+job1,B0-C10,G-dedup,1,5,area_medium,58.39625549316406
+job1,B0-C10,G-dedup,1,5,area_large,72.09710693359375
+job1,B0-C10,G-dedup,1,5,not_largest,63.894683837890625
+job1,B0-C10,G-dedup,1,5,all,77.19847869873047
+job1,B0-C10,L-dedup,1,5,area_small,28.088356018066406
+job1,B0-C10,L-dedup,1,5,area_medium,61.158634185791016
+job1,B0-C10,L-dedup,1,5,area_large,68.08312225341797
+job1,B0-C10,L-dedup,1,5,not_largest,65.31616973876953
+job1,B0-C10,L-dedup,1,5,all,76.52409362792969
+job1,B0-C10,U4-cl[G-dedup],1,5,area_small,29.35266876220703
+job1,B0-C10,U4-cl[G-dedup],1,5,area_medium,61.81961441040039
+job1,B0-C10,U4-cl[G-dedup],1,5,area_large,73.00530242919922
+job1,B0-C10,U4-cl[G-dedup],1,5,not_largest,66.72186279296875
+job1,B0-C10,U4-cl[G-dedup],1,5,all,78.87348175048828
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,5,area_small,30.24662208557129
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,5,area_medium,62.60470199584961
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,5,area_large,72.82279205322266
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,5,not_largest,67.47888946533203
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,5,all,79.23257446289062
+job1,B0-C10,G-naive,1,6,area_small,27.076322555541992
+job1,B0-C10,G-naive,1,6,area_medium,53.053062438964844
+job1,B0-C10,G-naive,1,6,area_large,71.88933563232422
+job1,B0-C10,G-naive,1,6,not_largest,59.192848205566406
+job1,B0-C10,G-naive,1,6,all,73.90813446044922
+job1,B0-C10,L-cl,1,6,area_small,27.03866958618164
+job1,B0-C10,L-cl,1,6,area_medium,57.72936248779297
+job1,B0-C10,L-cl,1,6,area_large,67.07086181640625
+job1,B0-C10,L-cl,1,6,not_largest,62.27357482910156
+job1,B0-C10,L-cl,1,6,all,73.94798278808594
+job1,B0-C10,U4-cl[G-naive],1,6,area_small,28.320911407470703
+job1,B0-C10,U4-cl[G-naive],1,6,area_medium,58.46286392211914
+job1,B0-C10,U4-cl[G-naive],1,6,area_large,72.6819839477539
+job1,B0-C10,U4-cl[G-naive],1,6,not_largest,63.59099578857422
+job1,B0-C10,U4-cl[G-naive],1,6,all,76.45804595947266
+job1,B0-C10,G-dedup,1,6,area_small,30.086132049560547
+job1,B0-C10,G-dedup,1,6,area_medium,57.432437896728516
+job1,B0-C10,G-dedup,1,6,area_large,70.85218048095703
+job1,B0-C10,G-dedup,1,6,not_largest,63.08972930908203
+job1,B0-C10,G-dedup,1,6,all,75.87109375
+job1,B0-C10,L-dedup,1,6,area_small,28.756193161010742
+job1,B0-C10,L-dedup,1,6,area_medium,59.38690185546875
+job1,B0-C10,L-dedup,1,6,area_large,65.6529769897461
+job1,B0-C10,L-dedup,1,6,not_largest,63.80866622924805
+job1,B0-C10,L-dedup,1,6,all,74.57179260253906
+job1,B0-C10,U4-cl[G-dedup],1,6,area_small,29.93845558166504
+job1,B0-C10,U4-cl[G-dedup],1,6,area_medium,60.60851287841797
+job1,B0-C10,U4-cl[G-dedup],1,6,area_large,71.58322143554688
+job1,B0-C10,U4-cl[G-dedup],1,6,not_largest,65.5441665649414
+job1,B0-C10,U4-cl[G-dedup],1,6,all,77.31022644042969
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,6,area_small,30.84354019165039
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,6,area_medium,61.46810531616211
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,6,area_large,71.3809585571289
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,6,not_largest,66.36473846435547
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,6,all,77.73694610595703
+job1,B0-C10,G-naive,1,7,area_small,25.835269927978516
+job1,B0-C10,G-naive,1,7,area_medium,53.405494689941406
+job1,B0-C10,G-naive,1,7,area_large,73.38843536376953
+job1,B0-C10,G-naive,1,7,not_largest,58.45168685913086
+job1,B0-C10,G-naive,1,7,all,73.79794311523438
+job1,B0-C10,L-cl,1,7,area_small,26.382530212402344
+job1,B0-C10,L-cl,1,7,area_medium,58.374847412109375
+job1,B0-C10,L-cl,1,7,area_large,68.83069610595703
+job1,B0-C10,L-cl,1,7,not_largest,62.251365661621094
+job1,B0-C10,L-cl,1,7,all,74.24437713623047
+job1,B0-C10,U4-cl[G-naive],1,7,area_small,27.467182159423828
+job1,B0-C10,U4-cl[G-naive],1,7,area_medium,58.745086669921875
+job1,B0-C10,U4-cl[G-naive],1,7,area_large,73.72097778320312
+job1,B0-C10,U4-cl[G-naive],1,7,not_largest,63.23790740966797
+job1,B0-C10,U4-cl[G-naive],1,7,all,76.37731170654297
+job1,B0-C10,G-dedup,1,7,area_small,29.530668258666992
+job1,B0-C10,G-dedup,1,7,area_medium,57.96913528442383
+job1,B0-C10,G-dedup,1,7,area_large,72.12948608398438
+job1,B0-C10,G-dedup,1,7,not_largest,62.83727264404297
+job1,B0-C10,G-dedup,1,7,all,75.95826721191406
+job1,B0-C10,L-dedup,1,7,area_small,28.283700942993164
+job1,B0-C10,L-dedup,1,7,area_medium,60.0158805847168
+job1,B0-C10,L-dedup,1,7,area_large,66.79273986816406
+job1,B0-C10,L-dedup,1,7,not_largest,64.01277923583984
+job1,B0-C10,L-dedup,1,7,all,74.91677856445312
+job1,B0-C10,U4-cl[G-dedup],1,7,area_small,29.135740280151367
+job1,B0-C10,U4-cl[G-dedup],1,7,area_medium,61.00493240356445
+job1,B0-C10,U4-cl[G-dedup],1,7,area_large,72.17210388183594
+job1,B0-C10,U4-cl[G-dedup],1,7,not_largest,65.3576431274414
+job1,B0-C10,U4-cl[G-dedup],1,7,all,77.23042297363281
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,7,area_small,30.290189743041992
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,7,area_medium,61.81867218017578
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,7,area_large,72.0715103149414
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,7,not_largest,66.33191680908203
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",1,7,all,77.7396011352539
+job1,B0-C10,G-naive,2,0,area_small,46.815948486328125
+job1,B0-C10,G-naive,2,0,area_medium,76.8083724975586
+job1,B0-C10,G-naive,2,0,area_large,75.72174072265625
+job1,B0-C10,G-naive,2,0,not_largest,83.89779663085938
+job1,B0-C10,G-naive,2,0,all,90.47309875488281
+job1,B0-C10,L-cl,2,0,area_small,46.254730224609375
+job1,B0-C10,L-cl,2,0,area_medium,77.26082611083984
+job1,B0-C10,L-cl,2,0,area_large,76.3391342163086
+job1,B0-C10,L-cl,2,0,not_largest,85.24400329589844
+job1,B0-C10,L-cl,2,0,all,90.68984985351562
+job1,B0-C10,U4-cl[G-naive],2,0,area_small,46.96576690673828
+job1,B0-C10,U4-cl[G-naive],2,0,area_medium,79.40664672851562
+job1,B0-C10,U4-cl[G-naive],2,0,area_large,77.92349243164062
+job1,B0-C10,U4-cl[G-naive],2,0,not_largest,86.4728775024414
+job1,B0-C10,U4-cl[G-naive],2,0,all,91.57168579101562
+job1,B0-C10,G-dedup,2,0,area_small,46.815948486328125
+job1,B0-C10,G-dedup,2,0,area_medium,76.8083724975586
+job1,B0-C10,G-dedup,2,0,area_large,75.72174072265625
+job1,B0-C10,G-dedup,2,0,not_largest,83.89779663085938
+job1,B0-C10,G-dedup,2,0,all,90.47309875488281
+job1,B0-C10,L-dedup,2,0,area_small,46.254730224609375
+job1,B0-C10,L-dedup,2,0,area_medium,77.26082611083984
+job1,B0-C10,L-dedup,2,0,area_large,76.3391342163086
+job1,B0-C10,L-dedup,2,0,not_largest,85.24400329589844
+job1,B0-C10,L-dedup,2,0,all,90.68984985351562
+job1,B0-C10,U4-cl[G-dedup],2,0,area_small,46.96576690673828
+job1,B0-C10,U4-cl[G-dedup],2,0,area_medium,79.40664672851562
+job1,B0-C10,U4-cl[G-dedup],2,0,area_large,77.92349243164062
+job1,B0-C10,U4-cl[G-dedup],2,0,not_largest,86.4728775024414
+job1,B0-C10,U4-cl[G-dedup],2,0,all,91.57168579101562
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,0,area_small,46.96576690673828
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,0,area_medium,79.40664672851562
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,0,area_large,77.92349243164062
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,0,not_largest,86.4728775024414
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,0,all,91.57168579101562
+job1,B0-C10,G-naive,2,1,area_small,34.67763137817383
+job1,B0-C10,G-naive,2,1,area_medium,65.81307983398438
+job1,B0-C10,G-naive,2,1,area_large,75.42488861083984
+job1,B0-C10,G-naive,2,1,not_largest,69.55760955810547
+job1,B0-C10,G-naive,2,1,all,83.16577911376953
+job1,B0-C10,L-cl,2,1,area_small,35.19990921020508
+job1,B0-C10,L-cl,2,1,area_medium,70.95872497558594
+job1,B0-C10,L-cl,2,1,area_large,72.02117156982422
+job1,B0-C10,L-cl,2,1,not_largest,72.47621154785156
+job1,B0-C10,L-cl,2,1,all,83.6745834350586
+job1,B0-C10,U4-cl[G-naive],2,1,area_small,35.77675247192383
+job1,B0-C10,U4-cl[G-naive],2,1,area_medium,71.53614807128906
+job1,B0-C10,U4-cl[G-naive],2,1,area_large,76.27655029296875
+job1,B0-C10,U4-cl[G-naive],2,1,not_largest,74.41388702392578
+job1,B0-C10,U4-cl[G-naive],2,1,all,85.14732360839844
+job1,B0-C10,G-dedup,2,1,area_small,35.39149475097656
+job1,B0-C10,G-dedup,2,1,area_medium,67.04366302490234
+job1,B0-C10,G-dedup,2,1,area_large,76.12135314941406
+job1,B0-C10,G-dedup,2,1,not_largest,70.53101348876953
+job1,B0-C10,G-dedup,2,1,all,83.736328125
+job1,B0-C10,L-dedup,2,1,area_small,35.66825485229492
+job1,B0-C10,L-dedup,2,1,area_medium,72.14385986328125
+job1,B0-C10,L-dedup,2,1,area_large,73.24339294433594
+job1,B0-C10,L-dedup,2,1,not_largest,73.28044891357422
+job1,B0-C10,L-dedup,2,1,all,84.2821273803711
+job1,B0-C10,U4-cl[G-dedup],2,1,area_small,36.11911392211914
+job1,B0-C10,U4-cl[G-dedup],2,1,area_medium,71.9744644165039
+job1,B0-C10,U4-cl[G-dedup],2,1,area_large,76.57733154296875
+job1,B0-C10,U4-cl[G-dedup],2,1,not_largest,74.74919891357422
+job1,B0-C10,U4-cl[G-dedup],2,1,all,85.38052368164062
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,1,area_small,36.513580322265625
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,1,area_medium,72.80786895751953
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,1,area_large,77.05675506591797
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,1,not_largest,75.23342895507812
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,1,all,85.69291687011719
+job1,B0-C10,G-naive,2,2,area_small,28.2449893951416
+job1,B0-C10,G-naive,2,2,area_medium,59.46856689453125
+job1,B0-C10,G-naive,2,2,area_large,77.12373352050781
+job1,B0-C10,G-naive,2,2,not_largest,64.19920349121094
+job1,B0-C10,G-naive,2,2,all,79.58904266357422
+job1,B0-C10,L-cl,2,2,area_small,29.085582733154297
+job1,B0-C10,L-cl,2,2,area_medium,65.29395294189453
+job1,B0-C10,L-cl,2,2,area_large,74.91255187988281
+job1,B0-C10,L-cl,2,2,not_largest,68.4080810546875
+job1,B0-C10,L-cl,2,2,all,80.83165740966797
+job1,B0-C10,U4-cl[G-naive],2,2,area_small,29.405635833740234
+job1,B0-C10,U4-cl[G-naive],2,2,area_medium,64.89733123779297
+job1,B0-C10,U4-cl[G-naive],2,2,area_large,78.01782989501953
+job1,B0-C10,U4-cl[G-naive],2,2,not_largest,69.40916442871094
+job1,B0-C10,U4-cl[G-naive],2,2,all,81.85011291503906
+job1,B0-C10,G-dedup,2,2,area_small,29.29363250732422
+job1,B0-C10,G-dedup,2,2,area_medium,61.9345588684082
+job1,B0-C10,G-dedup,2,2,area_large,78.21308898925781
+job1,B0-C10,G-dedup,2,2,not_largest,66.10013580322266
+job1,B0-C10,G-dedup,2,2,all,80.85943603515625
+job1,B0-C10,L-dedup,2,2,area_small,29.475269317626953
+job1,B0-C10,L-dedup,2,2,area_medium,66.85235595703125
+job1,B0-C10,L-dedup,2,2,area_large,75.79210662841797
+job1,B0-C10,L-dedup,2,2,not_largest,69.46907043457031
+job1,B0-C10,L-dedup,2,2,all,81.59725189208984
+job1,B0-C10,U4-cl[G-dedup],2,2,area_small,29.921049118041992
+job1,B0-C10,U4-cl[G-dedup],2,2,area_medium,65.94640350341797
+job1,B0-C10,U4-cl[G-dedup],2,2,area_large,78.40179443359375
+job1,B0-C10,U4-cl[G-dedup],2,2,not_largest,70.17567443847656
+job1,B0-C10,U4-cl[G-dedup],2,2,all,82.4053955078125
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,2,area_small,30.4445858001709
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,2,area_medium,67.21450805664062
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,2,area_large,79.28401947021484
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,2,not_largest,71.00684356689453
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,2,all,83.02139282226562
+job1,B0-C10,G-naive,2,3,area_small,27.44205665588379
+job1,B0-C10,G-naive,2,3,area_medium,58.05841827392578
+job1,B0-C10,G-naive,2,3,area_large,73.85258483886719
+job1,B0-C10,G-naive,2,3,not_largest,62.028133392333984
+job1,B0-C10,G-naive,2,3,all,77.2231674194336
+job1,B0-C10,L-cl,2,3,area_small,28.216705322265625
+job1,B0-C10,L-cl,2,3,area_medium,63.14283752441406
+job1,B0-C10,L-cl,2,3,area_large,71.33058166503906
+job1,B0-C10,L-cl,2,3,not_largest,65.6575698852539
+job1,B0-C10,L-cl,2,3,all,78.18402099609375
+job1,B0-C10,U4-cl[G-naive],2,3,area_small,28.648208618164062
+job1,B0-C10,U4-cl[G-naive],2,3,area_medium,63.41630172729492
+job1,B0-C10,U4-cl[G-naive],2,3,area_large,74.62056732177734
+job1,B0-C10,U4-cl[G-naive],2,3,not_largest,66.52873992919922
+job1,B0-C10,U4-cl[G-naive],2,3,all,79.46002960205078
+job1,B0-C10,G-dedup,2,3,area_small,29.407501220703125
+job1,B0-C10,G-dedup,2,3,area_medium,60.9445915222168
+job1,B0-C10,G-dedup,2,3,area_large,74.85893249511719
+job1,B0-C10,G-dedup,2,3,not_largest,64.34724426269531
+job1,B0-C10,G-dedup,2,3,all,78.7348861694336
+job1,B0-C10,L-dedup,2,3,area_small,28.861713409423828
+job1,B0-C10,L-dedup,2,3,area_medium,64.69335174560547
+job1,B0-C10,L-dedup,2,3,area_large,71.78594970703125
+job1,B0-C10,L-dedup,2,3,not_largest,66.81979370117188
+job1,B0-C10,L-dedup,2,3,all,79.01202392578125
+job1,B0-C10,U4-cl[G-dedup],2,3,area_small,29.501747131347656
+job1,B0-C10,U4-cl[G-dedup],2,3,area_medium,64.67113494873047
+job1,B0-C10,U4-cl[G-dedup],2,3,area_large,74.80655670166016
+job1,B0-C10,U4-cl[G-dedup],2,3,not_largest,67.4989242553711
+job1,B0-C10,U4-cl[G-dedup],2,3,all,80.07194519042969
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,3,area_small,29.93860626220703
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,3,area_medium,65.7700424194336
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,3,area_large,75.47718811035156
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,3,not_largest,68.35175323486328
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,3,all,80.65650177001953
+job1,B0-C10,G-naive,2,4,area_small,25.14855194091797
+job1,B0-C10,G-naive,2,4,area_medium,54.89360046386719
+job1,B0-C10,G-naive,2,4,area_large,74.1596450805664
+job1,B0-C10,G-naive,2,4,not_largest,59.5687255859375
+job1,B0-C10,G-naive,2,4,all,75.57084655761719
+job1,B0-C10,L-cl,2,4,area_small,26.145675659179688
+job1,B0-C10,L-cl,2,4,area_medium,60.9361572265625
+job1,B0-C10,L-cl,2,4,area_large,70.41539001464844
+job1,B0-C10,L-cl,2,4,not_largest,63.92578887939453
+job1,B0-C10,L-cl,2,4,all,76.47920227050781
+job1,B0-C10,U4-cl[G-naive],2,4,area_small,26.540029525756836
+job1,B0-C10,U4-cl[G-naive],2,4,area_medium,60.61874771118164
+job1,B0-C10,U4-cl[G-naive],2,4,area_large,74.7090072631836
+job1,B0-C10,U4-cl[G-naive],2,4,not_largest,64.65503692626953
+job1,B0-C10,U4-cl[G-naive],2,4,all,77.92035675048828
+job1,B0-C10,G-dedup,2,4,area_small,28.14434242248535
+job1,B0-C10,G-dedup,2,4,area_medium,59.04378890991211
+job1,B0-C10,G-dedup,2,4,area_large,73.74373626708984
+job1,B0-C10,G-dedup,2,4,not_largest,63.50519561767578
+job1,B0-C10,G-dedup,2,4,all,77.4759750366211
+job1,B0-C10,L-dedup,2,4,area_small,27.653583526611328
+job1,B0-C10,L-dedup,2,4,area_medium,62.87153244018555
+job1,B0-C10,L-dedup,2,4,area_large,69.90962219238281
+job1,B0-C10,L-dedup,2,4,not_largest,65.59585571289062
+job1,B0-C10,L-dedup,2,4,all,77.32451629638672
+job1,B0-C10,U4-cl[G-dedup],2,4,area_small,28.032413482666016
+job1,B0-C10,U4-cl[G-dedup],2,4,area_medium,62.36308670043945
+job1,B0-C10,U4-cl[G-dedup],2,4,area_large,73.98721313476562
+job1,B0-C10,U4-cl[G-dedup],2,4,not_largest,66.31138610839844
+job1,B0-C10,U4-cl[G-dedup],2,4,all,78.69573211669922
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,4,area_small,28.796594619750977
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,4,area_medium,63.548828125
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,4,area_large,74.31352233886719
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,4,not_largest,67.36750793457031
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,4,all,79.31159210205078
+job1,B0-C10,G-naive,2,5,area_small,25.805980682373047
+job1,B0-C10,G-naive,2,5,area_medium,53.72141647338867
+job1,B0-C10,G-naive,2,5,area_large,73.2809066772461
+job1,B0-C10,G-naive,2,5,not_largest,59.75056457519531
+job1,B0-C10,G-naive,2,5,all,75.19064331054688
+job1,B0-C10,L-cl,2,5,area_small,26.174158096313477
+job1,B0-C10,L-cl,2,5,area_medium,59.35855484008789
+job1,B0-C10,L-cl,2,5,area_large,69.53054809570312
+job1,B0-C10,L-cl,2,5,not_largest,63.657005310058594
+job1,B0-C10,L-cl,2,5,all,75.90774536132812
+job1,B0-C10,U4-cl[G-naive],2,5,area_small,27.345666885375977
+job1,B0-C10,U4-cl[G-naive],2,5,area_medium,59.219879150390625
+job1,B0-C10,U4-cl[G-naive],2,5,area_large,74.22703552246094
+job1,B0-C10,U4-cl[G-naive],2,5,not_largest,64.46314239501953
+job1,B0-C10,U4-cl[G-naive],2,5,all,77.89781951904297
+job1,B0-C10,G-dedup,2,5,area_small,29.09437370300293
+job1,B0-C10,G-dedup,2,5,area_medium,58.39908218383789
+job1,B0-C10,G-dedup,2,5,area_large,72.08768463134766
+job1,B0-C10,G-dedup,2,5,not_largest,63.89672088623047
+job1,B0-C10,G-dedup,2,5,all,77.19757843017578
+job1,B0-C10,L-dedup,2,5,area_small,28.088716506958008
+job1,B0-C10,L-dedup,2,5,area_medium,61.15986633300781
+job1,B0-C10,L-dedup,2,5,area_large,68.0829849243164
+job1,B0-C10,L-dedup,2,5,not_largest,65.31659698486328
+job1,B0-C10,L-dedup,2,5,all,76.52450561523438
+job1,B0-C10,U4-cl[G-dedup],2,5,area_small,29.345788955688477
+job1,B0-C10,U4-cl[G-dedup],2,5,area_medium,61.84160614013672
+job1,B0-C10,U4-cl[G-dedup],2,5,area_large,72.9797592163086
+job1,B0-C10,U4-cl[G-dedup],2,5,not_largest,66.7305679321289
+job1,B0-C10,U4-cl[G-dedup],2,5,all,78.87602233886719
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,5,area_small,30.21053123474121
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,5,area_medium,62.58228302001953
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,5,area_large,72.79713439941406
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,5,not_largest,67.46072387695312
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,5,all,79.22386169433594
+job1,B0-C10,G-naive,2,6,area_small,27.069496154785156
+job1,B0-C10,G-naive,2,6,area_medium,53.05330276489258
+job1,B0-C10,G-naive,2,6,area_large,71.88993072509766
+job1,B0-C10,G-naive,2,6,not_largest,59.19198226928711
+job1,B0-C10,G-naive,2,6,all,73.90685272216797
+job1,B0-C10,L-cl,2,6,area_small,27.038639068603516
+job1,B0-C10,L-cl,2,6,area_medium,57.72938537597656
+job1,B0-C10,L-cl,2,6,area_large,67.07086181640625
+job1,B0-C10,L-cl,2,6,not_largest,62.273597717285156
+job1,B0-C10,L-cl,2,6,all,73.94798278808594
+job1,B0-C10,U4-cl[G-naive],2,6,area_small,28.417030334472656
+job1,B0-C10,U4-cl[G-naive],2,6,area_medium,58.7086067199707
+job1,B0-C10,U4-cl[G-naive],2,6,area_large,72.7386245727539
+job1,B0-C10,U4-cl[G-naive],2,6,not_largest,63.747013092041016
+job1,B0-C10,U4-cl[G-naive],2,6,all,76.56205749511719
+job1,B0-C10,G-dedup,2,6,area_small,30.104827880859375
+job1,B0-C10,G-dedup,2,6,area_medium,57.42989730834961
+job1,B0-C10,G-dedup,2,6,area_large,70.84899139404297
+job1,B0-C10,G-dedup,2,6,not_largest,63.088138580322266
+job1,B0-C10,G-dedup,2,6,all,75.86923217773438
+job1,B0-C10,L-dedup,2,6,area_small,28.756189346313477
+job1,B0-C10,L-dedup,2,6,area_medium,59.38690185546875
+job1,B0-C10,L-dedup,2,6,area_large,65.65313720703125
+job1,B0-C10,L-dedup,2,6,not_largest,63.808677673339844
+job1,B0-C10,L-dedup,2,6,all,74.57180786132812
+job1,B0-C10,U4-cl[G-dedup],2,6,area_small,29.979082107543945
+job1,B0-C10,U4-cl[G-dedup],2,6,area_medium,60.73857116699219
+job1,B0-C10,U4-cl[G-dedup],2,6,area_large,71.62186431884766
+job1,B0-C10,U4-cl[G-dedup],2,6,not_largest,65.65882873535156
+job1,B0-C10,U4-cl[G-dedup],2,6,all,77.37259674072266
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,6,area_small,30.967594146728516
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,6,area_medium,61.635009765625
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,6,area_large,71.4532241821289
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,6,not_largest,66.47175598144531
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,6,all,77.8250961303711
+job1,B0-C10,G-naive,2,7,area_small,25.833389282226562
+job1,B0-C10,G-naive,2,7,area_medium,53.40140914916992
+job1,B0-C10,G-naive,2,7,area_large,73.39827728271484
+job1,B0-C10,G-naive,2,7,not_largest,58.450233459472656
+job1,B0-C10,G-naive,2,7,all,73.79728698730469
+job1,B0-C10,L-cl,2,7,area_small,26.382530212402344
+job1,B0-C10,L-cl,2,7,area_medium,58.37477493286133
+job1,B0-C10,L-cl,2,7,area_large,68.83069610595703
+job1,B0-C10,L-cl,2,7,not_largest,62.2513427734375
+job1,B0-C10,L-cl,2,7,all,74.24434661865234
+job1,B0-C10,U4-cl[G-naive],2,7,area_small,27.31589698791504
+job1,B0-C10,U4-cl[G-naive],2,7,area_medium,58.8704833984375
+job1,B0-C10,U4-cl[G-naive],2,7,area_large,73.93925476074219
+job1,B0-C10,U4-cl[G-naive],2,7,not_largest,63.25339126586914
+job1,B0-C10,U4-cl[G-naive],2,7,all,76.38174438476562
+job1,B0-C10,G-dedup,2,7,area_small,29.536231994628906
+job1,B0-C10,G-dedup,2,7,area_medium,57.96497344970703
+job1,B0-C10,G-dedup,2,7,area_large,72.12642669677734
+job1,B0-C10,G-dedup,2,7,not_largest,62.8387451171875
+job1,B0-C10,G-dedup,2,7,all,75.95735931396484
+job1,B0-C10,L-dedup,2,7,area_small,28.2836971282959
+job1,B0-C10,L-dedup,2,7,area_medium,60.01591491699219
+job1,B0-C10,L-dedup,2,7,area_large,66.79267883300781
+job1,B0-C10,L-dedup,2,7,not_largest,64.01275634765625
+job1,B0-C10,L-dedup,2,7,all,74.91675567626953
+job1,B0-C10,U4-cl[G-dedup],2,7,area_small,29.42008399963379
+job1,B0-C10,U4-cl[G-dedup],2,7,area_medium,61.08234405517578
+job1,B0-C10,U4-cl[G-dedup],2,7,area_large,72.5960693359375
+job1,B0-C10,U4-cl[G-dedup],2,7,not_largest,65.38211822509766
+job1,B0-C10,U4-cl[G-dedup],2,7,all,77.1987075805664
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,7,area_small,30.369657516479492
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,7,area_medium,61.92180633544922
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,7,area_large,72.34749603271484
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,7,not_largest,66.35965728759766
+job1,B0-C10,"U4-cl[G-dedup,L-dedup]",2,7,all,77.70860290527344
+job1,B0-C10,A one-shot: G,0,0,area_small,43.36223602294922
+job1,B0-C10,A one-shot: G,0,0,area_medium,72.12223815917969
+job1,B0-C10,A one-shot: G,0,0,area_large,73.52320098876953
+job1,B0-C10,A one-shot: G,0,0,not_largest,79.86251068115234
+job1,B0-C10,A one-shot: G,0,0,all,87.63160705566406
+job1,B0-C10,A one-shot: L,0,0,area_small,44.51045227050781
+job1,B0-C10,A one-shot: L,0,0,area_medium,77.040771484375
+job1,B0-C10,A one-shot: L,0,0,area_large,74.61522674560547
+job1,B0-C10,A one-shot: L,0,0,not_largest,83.63800048828125
+job1,B0-C10,A one-shot: L,0,0,all,88.72502899169922
+job1,B0-C10,A one-shot: U4,0,0,area_small,45.00230026245117
+job1,B0-C10,A one-shot: U4,0,0,area_medium,78.84529876708984
+job1,B0-C10,A one-shot: U4,0,0,area_large,75.13831329345703
+job1,B0-C10,A one-shot: U4,0,0,not_largest,83.96161651611328
+job1,B0-C10,A one-shot: U4,0,0,all,89.42736053466797
+job1,B0-C10,A one-shot: G,0,1,area_small,32.532135009765625
+job1,B0-C10,A one-shot: G,0,1,area_medium,65.3584213256836
+job1,B0-C10,A one-shot: G,0,1,area_large,75.36952209472656
+job1,B0-C10,A one-shot: G,0,1,not_largest,68.43067169189453
+job1,B0-C10,A one-shot: G,0,1,all,82.42095184326172
+job1,B0-C10,A one-shot: L,0,1,area_small,35.54081344604492
+job1,B0-C10,A one-shot: L,0,1,area_medium,72.31221771240234
+job1,B0-C10,A one-shot: L,0,1,area_large,74.23221588134766
+job1,B0-C10,A one-shot: L,0,1,not_largest,72.8152084350586
+job1,B0-C10,A one-shot: L,0,1,all,83.80596160888672
+job1,B0-C10,A one-shot: U4,0,1,area_small,35.212425231933594
+job1,B0-C10,A one-shot: U4,0,1,area_medium,73.01896667480469
+job1,B0-C10,A one-shot: U4,0,1,area_large,77.25205993652344
+job1,B0-C10,A one-shot: U4,0,1,not_largest,74.38880157470703
+job1,B0-C10,A one-shot: U4,0,1,all,85.09849548339844
+job1,B0-C10,A one-shot: G,0,2,area_small,27.2797908782959
+job1,B0-C10,A one-shot: G,0,2,area_medium,60.71614456176758
+job1,B0-C10,A one-shot: G,0,2,area_large,77.81413269042969
+job1,B0-C10,A one-shot: G,0,2,not_largest,64.84302520751953
+job1,B0-C10,A one-shot: G,0,2,all,80.01533508300781
+job1,B0-C10,A one-shot: L,0,2,area_small,28.35486602783203
+job1,B0-C10,A one-shot: L,0,2,area_medium,66.17350006103516
+job1,B0-C10,A one-shot: L,0,2,area_large,75.80580139160156
+job1,B0-C10,A one-shot: L,0,2,not_largest,68.67256164550781
+job1,B0-C10,A one-shot: L,0,2,all,80.90616607666016
+job1,B0-C10,A one-shot: U4,0,2,area_small,28.938583374023438
+job1,B0-C10,A one-shot: U4,0,2,area_medium,66.7273941040039
+job1,B0-C10,A one-shot: U4,0,2,area_large,79.32633972167969
+job1,B0-C10,A one-shot: U4,0,2,not_largest,70.18123626708984
+job1,B0-C10,A one-shot: U4,0,2,all,82.43510437011719
+job1,B0-C10,A one-shot: G,0,3,area_small,28.429889678955078
+job1,B0-C10,A one-shot: G,0,3,area_medium,60.107784271240234
+job1,B0-C10,A one-shot: G,0,3,area_large,74.5693359375
+job1,B0-C10,A one-shot: G,0,3,not_largest,63.539527893066406
+job1,B0-C10,A one-shot: G,0,3,all,78.24774932861328
+job1,B0-C10,A one-shot: L,0,3,area_small,28.306678771972656
+job1,B0-C10,A one-shot: L,0,3,area_medium,64.52069091796875
+job1,B0-C10,A one-shot: L,0,3,area_large,71.89373016357422
+job1,B0-C10,A one-shot: L,0,3,not_largest,66.58004760742188
+job1,B0-C10,A one-shot: L,0,3,all,78.54545593261719
+job1,B0-C10,A one-shot: U4,0,3,area_small,29.32550811767578
+job1,B0-C10,A one-shot: U4,0,3,area_medium,65.51809692382812
+job1,B0-C10,A one-shot: U4,0,3,area_large,75.6185531616211
+job1,B0-C10,A one-shot: U4,0,3,not_largest,68.36988067626953
+job1,B0-C10,A one-shot: U4,0,3,all,80.44694519042969
+job1,B0-C10,A one-shot: G,0,4,area_small,28.418954849243164
+job1,B0-C10,A one-shot: G,0,4,area_medium,58.948028564453125
+job1,B0-C10,A one-shot: G,0,4,area_large,73.28289794921875
+job1,B0-C10,A one-shot: G,0,4,not_largest,63.38043975830078
+job1,B0-C10,A one-shot: G,0,4,all,77.36823272705078
+job1,B0-C10,A one-shot: L,0,4,area_small,27.81246566772461
+job1,B0-C10,A one-shot: L,0,4,area_medium,62.942726135253906
+job1,B0-C10,A one-shot: L,0,4,area_large,69.53168487548828
+job1,B0-C10,A one-shot: L,0,4,not_largest,65.77523040771484
+job1,B0-C10,A one-shot: L,0,4,all,77.19746398925781
+job1,B0-C10,A one-shot: U4,0,4,area_small,29.020994186401367
+job1,B0-C10,A one-shot: U4,0,4,area_medium,63.6280403137207
+job1,B0-C10,A one-shot: U4,0,4,area_large,73.83436584472656
+job1,B0-C10,A one-shot: U4,0,4,not_largest,67.54830169677734
+job1,B0-C10,A one-shot: U4,0,4,all,79.28311920166016
+job1,B0-C10,A one-shot: G,0,5,area_small,29.413217544555664
+job1,B0-C10,A one-shot: G,0,5,area_medium,58.3214111328125
+job1,B0-C10,A one-shot: G,0,5,area_large,71.79827117919922
+job1,B0-C10,A one-shot: G,0,5,not_largest,63.78254318237305
+job1,B0-C10,A one-shot: G,0,5,all,77.11437225341797
+job1,B0-C10,A one-shot: L,0,5,area_small,28.178485870361328
+job1,B0-C10,A one-shot: L,0,5,area_medium,61.34051513671875
+job1,B0-C10,A one-shot: L,0,5,area_large,67.82322692871094
+job1,B0-C10,A one-shot: L,0,5,not_largest,65.37984466552734
+job1,B0-C10,A one-shot: L,0,5,all,76.4510726928711
+job1,B0-C10,A one-shot: U4,0,5,area_small,29.85681915283203
+job1,B0-C10,A one-shot: U4,0,5,area_medium,62.49753189086914
+job1,B0-C10,A one-shot: U4,0,5,area_large,72.26799011230469
+job1,B0-C10,A one-shot: U4,0,5,not_largest,67.4829330444336
+job1,B0-C10,A one-shot: U4,0,5,all,78.94388580322266
+job1,B0-C10,A one-shot: G,0,6,area_small,30.34527015686035
+job1,B0-C10,A one-shot: G,0,6,area_medium,57.451011657714844
+job1,B0-C10,A one-shot: G,0,6,area_large,70.65057373046875
+job1,B0-C10,A one-shot: G,0,6,not_largest,63.04262161254883
+job1,B0-C10,A one-shot: G,0,6,all,75.81578826904297
+job1,B0-C10,A one-shot: L,0,6,area_small,28.87713623046875
+job1,B0-C10,A one-shot: L,0,6,area_medium,59.52106857299805
+job1,B0-C10,A one-shot: L,0,6,area_large,65.48408508300781
+job1,B0-C10,A one-shot: L,0,6,not_largest,63.90260314941406
+job1,B0-C10,A one-shot: L,0,6,all,74.51295471191406
+job1,B0-C10,A one-shot: U4,0,6,area_small,30.761354446411133
+job1,B0-C10,A one-shot: U4,0,6,area_medium,61.32918167114258
+job1,B0-C10,A one-shot: U4,0,6,area_large,70.92406463623047
+job1,B0-C10,A one-shot: U4,0,6,not_largest,66.39604187011719
+job1,B0-C10,A one-shot: U4,0,6,all,77.52039337158203
+job1,B0-C10,A one-shot: G,0,7,area_small,29.532299041748047
+job1,B0-C10,A one-shot: G,0,7,area_medium,57.96612548828125
+job1,B0-C10,A one-shot: G,0,7,area_large,72.12651062011719
+job1,B0-C10,A one-shot: G,0,7,not_largest,62.837730407714844
+job1,B0-C10,A one-shot: G,0,7,all,75.95835876464844
+job1,B0-C10,A one-shot: L,0,7,area_small,28.286239624023438
+job1,B0-C10,A one-shot: L,0,7,area_medium,60.00530242919922
+job1,B0-C10,A one-shot: L,0,7,area_large,66.779296875
+job1,B0-C10,A one-shot: L,0,7,not_largest,64.01170349121094
+job1,B0-C10,A one-shot: L,0,7,all,74.9149169921875
+job1,B0-C10,A one-shot: U4,0,7,area_small,30.176841735839844
+job1,B0-C10,A one-shot: U4,0,7,area_medium,62.01565170288086
+job1,B0-C10,A one-shot: U4,0,7,area_large,72.58642578125
+job1,B0-C10,A one-shot: U4,0,7,not_largest,66.52661895751953
+job1,B0-C10,A one-shot: U4,0,7,all,77.90131378173828
+job1,B0-C10,B oracle: G,0,0,area_small,46.80348205566406
+job1,B0-C10,B oracle: G,0,0,area_medium,76.83881378173828
+job1,B0-C10,B oracle: G,0,0,area_large,75.73655700683594
+job1,B0-C10,B oracle: G,0,0,not_largest,83.9053955078125
+job1,B0-C10,B oracle: G,0,0,all,90.47929382324219
+job1,B0-C10,B oracle: L,0,0,area_small,46.25484085083008
+job1,B0-C10,B oracle: L,0,0,area_medium,77.260986328125
+job1,B0-C10,B oracle: L,0,0,area_large,76.3391342163086
+job1,B0-C10,B oracle: L,0,0,not_largest,85.2441177368164
+job1,B0-C10,B oracle: L,0,0,all,90.6899642944336
+job1,B0-C10,B oracle: U4,0,0,area_small,46.870113372802734
+job1,B0-C10,B oracle: U4,0,0,area_medium,79.3702163696289
+job1,B0-C10,B oracle: U4,0,0,area_large,77.32940673828125
+job1,B0-C10,B oracle: U4,0,0,not_largest,86.48823547363281
+job1,B0-C10,B oracle: U4,0,0,all,91.55170440673828
+job1,B0-C10,B oracle: G,0,1,area_small,35.31086349487305
+job1,B0-C10,B oracle: G,0,1,area_medium,66.89016723632812
+job1,B0-C10,B oracle: G,0,1,area_large,76.08441162109375
+job1,B0-C10,B oracle: G,0,1,not_largest,70.4537353515625
+job1,B0-C10,B oracle: G,0,1,all,83.64068603515625
+job1,B0-C10,B oracle: L,0,1,area_small,35.67622756958008
+job1,B0-C10,B oracle: L,0,1,area_medium,72.02294921875
+job1,B0-C10,B oracle: L,0,1,area_large,73.45246124267578
+job1,B0-C10,B oracle: L,0,1,not_largest,73.21923828125
+job1,B0-C10,B oracle: L,0,1,all,84.23702239990234
+job1,B0-C10,B oracle: U4,0,1,area_small,36.22413635253906
+job1,B0-C10,B oracle: U4,0,1,area_medium,72.19332122802734
+job1,B0-C10,B oracle: U4,0,1,area_large,77.27395629882812
+job1,B0-C10,B oracle: U4,0,1,not_largest,74.90445709228516
+job1,B0-C10,B oracle: U4,0,1,all,85.4508056640625
+job1,B0-C10,B oracle: G,0,2,area_small,29.342493057250977
+job1,B0-C10,B oracle: G,0,2,area_medium,61.56099319458008
+job1,B0-C10,B oracle: G,0,2,area_large,77.97220611572266
+job1,B0-C10,B oracle: G,0,2,not_largest,65.81412506103516
+job1,B0-C10,B oracle: G,0,2,all,80.67062377929688
+job1,B0-C10,B oracle: L,0,2,area_small,29.628293991088867
+job1,B0-C10,B oracle: L,0,2,area_medium,66.36344146728516
+job1,B0-C10,B oracle: L,0,2,area_large,75.71006774902344
+job1,B0-C10,B oracle: L,0,2,not_largest,69.20982360839844
+job1,B0-C10,B oracle: L,0,2,all,81.41422271728516
+job1,B0-C10,B oracle: U4,0,2,area_small,30.49144744873047
+job1,B0-C10,B oracle: U4,0,2,area_medium,66.4994125366211
+job1,B0-C10,B oracle: U4,0,2,area_large,79.35750579833984
+job1,B0-C10,B oracle: U4,0,2,not_largest,70.45782470703125
+job1,B0-C10,B oracle: U4,0,2,all,82.81017303466797
+job1,B0-C10,B oracle: G,0,3,area_small,29.032093048095703
+job1,B0-C10,B oracle: G,0,3,area_medium,60.40630340576172
+job1,B0-C10,B oracle: G,0,3,area_large,74.45909118652344
+job1,B0-C10,B oracle: G,0,3,not_largest,63.99877166748047
+job1,B0-C10,B oracle: G,0,3,all,78.4968490600586
+job1,B0-C10,B oracle: L,0,3,area_small,29.070276260375977
+job1,B0-C10,B oracle: L,0,3,area_medium,64.24449920654297
+job1,B0-C10,B oracle: L,0,3,area_large,71.65522766113281
+job1,B0-C10,B oracle: L,0,3,not_largest,66.5920639038086
+job1,B0-C10,B oracle: L,0,3,all,78.80805969238281
+job1,B0-C10,B oracle: U4,0,3,area_small,29.9678897857666
+job1,B0-C10,B oracle: U4,0,3,area_medium,64.82582092285156
+job1,B0-C10,B oracle: U4,0,3,area_large,75.29689025878906
+job1,B0-C10,B oracle: U4,0,3,not_largest,67.81321716308594
+job1,B0-C10,B oracle: U4,0,3,all,80.41873168945312
+job1,B0-C10,B oracle: G,0,4,area_small,28.131017684936523
+job1,B0-C10,B oracle: G,0,4,area_medium,58.969974517822266
+job1,B0-C10,B oracle: G,0,4,area_large,73.5280990600586
+job1,B0-C10,B oracle: G,0,4,not_largest,63.283836364746094
+job1,B0-C10,B oracle: G,0,4,all,77.32963562011719
+job1,B0-C10,B oracle: L,0,4,area_small,27.819618225097656
+job1,B0-C10,B oracle: L,0,4,area_medium,62.30781555175781
+job1,B0-C10,B oracle: L,0,4,area_large,69.26863861083984
+job1,B0-C10,B oracle: L,0,4,not_largest,65.13946533203125
+job1,B0-C10,B oracle: L,0,4,all,77.00774383544922
+job1,B0-C10,B oracle: U4,0,4,area_small,28.928302764892578
+job1,B0-C10,B oracle: U4,0,4,area_medium,63.030094146728516
+job1,B0-C10,B oracle: U4,0,4,area_large,74.04580688476562
+job1,B0-C10,B oracle: U4,0,4,not_largest,66.90866088867188
+job1,B0-C10,B oracle: U4,0,4,all,79.07304382324219
+job1,B0-C10,B oracle: G,0,5,area_small,28.876083374023438
+job1,B0-C10,B oracle: G,0,5,area_medium,58.30396270751953
+job1,B0-C10,B oracle: G,0,5,area_large,71.95550537109375
+job1,B0-C10,B oracle: G,0,5,not_largest,63.68485641479492
+job1,B0-C10,B oracle: G,0,5,all,77.06437683105469
+job1,B0-C10,B oracle: L,0,5,area_small,27.93796730041504
+job1,B0-C10,B oracle: L,0,5,area_medium,60.529815673828125
+job1,B0-C10,B oracle: L,0,5,area_large,67.5219497680664
+job1,B0-C10,B oracle: L,0,5,not_largest,64.71662902832031
+job1,B0-C10,B oracle: L,0,5,all,76.1611557006836
+job1,B0-C10,B oracle: U4,0,5,area_small,29.775774002075195
+job1,B0-C10,B oracle: U4,0,5,area_medium,61.62103271484375
+job1,B0-C10,B oracle: U4,0,5,area_large,72.42765808105469
+job1,B0-C10,B oracle: U4,0,5,not_largest,66.73087310791016
+job1,B0-C10,B oracle: U4,0,5,all,78.75251770019531
+job1,B0-C10,B oracle: G,0,6,area_small,29.97260093688965
+job1,B0-C10,B oracle: G,0,6,area_medium,57.138221740722656
+job1,B0-C10,B oracle: G,0,6,area_large,70.61277770996094
+job1,B0-C10,B oracle: G,0,6,not_largest,62.866188049316406
+job1,B0-C10,B oracle: G,0,6,all,75.68780517578125
+job1,B0-C10,B oracle: L,0,6,area_small,28.8177433013916
+job1,B0-C10,B oracle: L,0,6,area_medium,58.705108642578125
+job1,B0-C10,B oracle: L,0,6,area_large,65.01274108886719
+job1,B0-C10,B oracle: L,0,6,not_largest,63.30119323730469
+job1,B0-C10,B oracle: L,0,6,all,74.21402740478516
+job1,B0-C10,B oracle: U4,0,6,area_small,30.687788009643555
+job1,B0-C10,B oracle: U4,0,6,area_medium,60.592037200927734
+job1,B0-C10,B oracle: U4,0,6,area_large,71.05809020996094
+job1,B0-C10,B oracle: U4,0,6,not_largest,65.7696533203125
+job1,B0-C10,B oracle: U4,0,6,all,77.3372802734375
+job1,B0-C10,B oracle: G,0,7,area_small,28.90646743774414
+job1,B0-C10,B oracle: G,0,7,area_medium,57.58517837524414
+job1,B0-C10,B oracle: G,0,7,area_large,71.71651458740234
+job1,B0-C10,B oracle: G,0,7,not_largest,62.55120086669922
+job1,B0-C10,B oracle: G,0,7,all,75.71891784667969
+job1,B0-C10,B oracle: L,0,7,area_small,28.020132064819336
+job1,B0-C10,B oracle: L,0,7,area_medium,58.95498275756836
+job1,B0-C10,B oracle: L,0,7,area_large,65.8621826171875
+job1,B0-C10,B oracle: L,0,7,not_largest,63.184783935546875
+job1,B0-C10,B oracle: L,0,7,all,74.32266235351562
+job1,B0-C10,B oracle: U4,0,7,area_small,30.10736656188965
+job1,B0-C10,B oracle: U4,0,7,area_medium,60.91805648803711
+job1,B0-C10,B oracle: U4,0,7,area_large,71.87580108642578
+job1,B0-C10,B oracle: U4,0,7,not_largest,65.57778930664062
+job1,B0-C10,B oracle: U4,0,7,all,77.29850769042969
+job1,B0-C10,A one-shot: G,1,0,area_small,43.367069244384766
+job1,B0-C10,A one-shot: G,1,0,area_medium,72.12165069580078
+job1,B0-C10,A one-shot: G,1,0,area_large,73.52183532714844
+job1,B0-C10,A one-shot: G,1,0,not_largest,79.86141204833984
+job1,B0-C10,A one-shot: G,1,0,all,87.6314926147461
+job1,B0-C10,A one-shot: L,1,0,area_small,44.51045227050781
+job1,B0-C10,A one-shot: L,1,0,area_medium,77.04154205322266
+job1,B0-C10,A one-shot: L,1,0,area_large,74.6172103881836
+job1,B0-C10,A one-shot: L,1,0,not_largest,83.638427734375
+job1,B0-C10,A one-shot: L,1,0,all,88.7252426147461
+job1,B0-C10,A one-shot: U4,1,0,area_small,44.784793853759766
+job1,B0-C10,A one-shot: U4,1,0,area_medium,78.71302795410156
+job1,B0-C10,A one-shot: U4,1,0,area_large,75.02750396728516
+job1,B0-C10,A one-shot: U4,1,0,not_largest,83.87881469726562
+job1,B0-C10,A one-shot: U4,1,0,all,89.33738708496094
+job1,B0-C10,A one-shot: G,1,1,area_small,32.531307220458984
+job1,B0-C10,A one-shot: G,1,1,area_medium,65.35711669921875
+job1,B0-C10,A one-shot: G,1,1,area_large,75.37178039550781
+job1,B0-C10,A one-shot: G,1,1,not_largest,68.42779541015625
+job1,B0-C10,A one-shot: G,1,1,all,82.42041778564453
+job1,B0-C10,A one-shot: L,1,1,area_small,35.540977478027344
+job1,B0-C10,A one-shot: L,1,1,area_medium,72.31269836425781
+job1,B0-C10,A one-shot: L,1,1,area_large,74.23271179199219
+job1,B0-C10,A one-shot: L,1,1,not_largest,72.81549835205078
+job1,B0-C10,A one-shot: L,1,1,all,83.80611419677734
+job1,B0-C10,A one-shot: U4,1,1,area_small,35.191410064697266
+job1,B0-C10,A one-shot: U4,1,1,area_medium,72.82593536376953
+job1,B0-C10,A one-shot: U4,1,1,area_large,77.21275329589844
+job1,B0-C10,A one-shot: U4,1,1,not_largest,74.12318420410156
+job1,B0-C10,A one-shot: U4,1,1,all,85.0519790649414
+job1,B0-C10,A one-shot: G,1,2,area_small,27.279848098754883
+job1,B0-C10,A one-shot: G,1,2,area_medium,60.71605682373047
+job1,B0-C10,A one-shot: G,1,2,area_large,77.81831359863281
+job1,B0-C10,A one-shot: G,1,2,not_largest,64.84156799316406
+job1,B0-C10,A one-shot: G,1,2,all,80.01512145996094
+job1,B0-C10,A one-shot: L,1,2,area_small,28.35474395751953
+job1,B0-C10,A one-shot: L,1,2,area_medium,66.1737289428711
+job1,B0-C10,A one-shot: L,1,2,area_large,75.80596160888672
+job1,B0-C10,A one-shot: L,1,2,not_largest,68.67259979248047
+job1,B0-C10,A one-shot: L,1,2,all,80.90617370605469
+job1,B0-C10,A one-shot: U4,1,2,area_small,28.836387634277344
+job1,B0-C10,A one-shot: U4,1,2,area_medium,66.50919342041016
+job1,B0-C10,A one-shot: U4,1,2,area_large,79.27958679199219
+job1,B0-C10,A one-shot: U4,1,2,not_largest,69.94749450683594
+job1,B0-C10,A one-shot: U4,1,2,all,82.38507080078125
+job1,B0-C10,A one-shot: G,1,3,area_small,28.4298095703125
+job1,B0-C10,A one-shot: G,1,3,area_medium,60.1069221496582
+job1,B0-C10,A one-shot: G,1,3,area_large,74.57377624511719
+job1,B0-C10,A one-shot: G,1,3,not_largest,63.537933349609375
+job1,B0-C10,A one-shot: G,1,3,all,78.24718475341797
+job1,B0-C10,A one-shot: L,1,3,area_small,28.30660629272461
+job1,B0-C10,A one-shot: L,1,3,area_medium,64.52114868164062
+job1,B0-C10,A one-shot: L,1,3,area_large,71.8937759399414
+job1,B0-C10,A one-shot: L,1,3,not_largest,66.58011627197266
+job1,B0-C10,A one-shot: L,1,3,all,78.54558563232422
+job1,B0-C10,A one-shot: U4,1,3,area_small,29.243114471435547
+job1,B0-C10,A one-shot: U4,1,3,area_medium,65.30318450927734
+job1,B0-C10,A one-shot: U4,1,3,area_large,75.58319854736328
+job1,B0-C10,A one-shot: U4,1,3,not_largest,68.15151977539062
+job1,B0-C10,A one-shot: U4,1,3,all,80.36734008789062
+job1,B0-C10,A one-shot: G,1,4,area_small,28.418296813964844
+job1,B0-C10,A one-shot: G,1,4,area_medium,58.949363708496094
+job1,B0-C10,A one-shot: G,1,4,area_large,73.2871322631836
+job1,B0-C10,A one-shot: G,1,4,not_largest,63.379173278808594
+job1,B0-C10,A one-shot: G,1,4,all,77.3681640625
+job1,B0-C10,A one-shot: L,1,4,area_small,27.812454223632812
+job1,B0-C10,A one-shot: L,1,4,area_medium,62.943058013916016
+job1,B0-C10,A one-shot: L,1,4,area_large,69.53168487548828
+job1,B0-C10,A one-shot: L,1,4,not_largest,65.7752914428711
+job1,B0-C10,A one-shot: L,1,4,all,77.19757843017578
+job1,B0-C10,A one-shot: U4,1,4,area_small,28.982311248779297
+job1,B0-C10,A one-shot: U4,1,4,area_medium,63.51075744628906
+job1,B0-C10,A one-shot: U4,1,4,area_large,73.85659790039062
+job1,B0-C10,A one-shot: U4,1,4,not_largest,67.39069366455078
+job1,B0-C10,A one-shot: U4,1,4,all,79.22564697265625
+job1,B0-C10,A one-shot: G,1,5,area_small,29.412416458129883
+job1,B0-C10,A one-shot: G,1,5,area_medium,58.321720123291016
+job1,B0-C10,A one-shot: G,1,5,area_large,71.8026123046875
+job1,B0-C10,A one-shot: G,1,5,not_largest,63.7817497253418
+job1,B0-C10,A one-shot: G,1,5,all,77.11436462402344
+job1,B0-C10,A one-shot: L,1,5,area_small,28.178489685058594
+job1,B0-C10,A one-shot: L,1,5,area_medium,61.34080123901367
+job1,B0-C10,A one-shot: L,1,5,area_large,67.82322692871094
+job1,B0-C10,A one-shot: L,1,5,not_largest,65.3799057006836
+job1,B0-C10,A one-shot: L,1,5,all,76.45117950439453
+job1,B0-C10,A one-shot: U4,1,5,area_small,29.82427215576172
+job1,B0-C10,A one-shot: U4,1,5,area_medium,62.41279983520508
+job1,B0-C10,A one-shot: U4,1,5,area_large,72.28460693359375
+job1,B0-C10,A one-shot: U4,1,5,not_largest,67.36389923095703
+job1,B0-C10,A one-shot: U4,1,5,all,78.90970611572266
+job1,B0-C10,A one-shot: G,1,6,area_small,30.34447479248047
+job1,B0-C10,A one-shot: G,1,6,area_medium,57.45204544067383
+job1,B0-C10,A one-shot: G,1,6,area_large,70.65389251708984
+job1,B0-C10,A one-shot: G,1,6,not_largest,63.041526794433594
+job1,B0-C10,A one-shot: G,1,6,all,75.815673828125
+job1,B0-C10,A one-shot: L,1,6,area_small,28.87714195251465
+job1,B0-C10,A one-shot: L,1,6,area_medium,59.521305084228516
+job1,B0-C10,A one-shot: L,1,6,area_large,65.48408508300781
+job1,B0-C10,A one-shot: L,1,6,not_largest,63.902652740478516
+job1,B0-C10,A one-shot: L,1,6,all,74.51304626464844
+job1,B0-C10,A one-shot: U4,1,6,area_small,30.709392547607422
+job1,B0-C10,A one-shot: U4,1,6,area_medium,61.23849105834961
+job1,B0-C10,A one-shot: U4,1,6,area_large,70.8988037109375
+job1,B0-C10,A one-shot: U4,1,6,not_largest,66.27153015136719
+job1,B0-C10,A one-shot: U4,1,6,all,77.46187591552734
+job1,B0-C10,A one-shot: G,1,7,area_small,29.531267166137695
+job1,B0-C10,A one-shot: G,1,7,area_medium,57.967674255371094
+job1,B0-C10,A one-shot: G,1,7,area_large,72.12940979003906
+job1,B0-C10,A one-shot: G,1,7,not_largest,62.8373908996582
+job1,B0-C10,A one-shot: G,1,7,all,75.95854949951172
+job1,B0-C10,A one-shot: L,1,7,area_small,28.286203384399414
+job1,B0-C10,A one-shot: L,1,7,area_medium,60.00543975830078
+job1,B0-C10,A one-shot: L,1,7,area_large,66.77930450439453
+job1,B0-C10,A one-shot: L,1,7,not_largest,64.01171112060547
+job1,B0-C10,A one-shot: L,1,7,all,74.91496276855469
+job1,B0-C10,A one-shot: U4,1,7,area_small,30.151350021362305
+job1,B0-C10,A one-shot: U4,1,7,area_medium,61.98353576660156
+job1,B0-C10,A one-shot: U4,1,7,area_large,72.56299591064453
+job1,B0-C10,A one-shot: U4,1,7,not_largest,66.44462585449219
+job1,B0-C10,A one-shot: U4,1,7,all,77.86775970458984
+job1,B0-C10,B oracle: G,1,0,area_small,46.80830764770508
+job1,B0-C10,B oracle: G,1,0,area_medium,76.82899475097656
+job1,B0-C10,B oracle: G,1,0,area_large,75.65380096435547
+job1,B0-C10,B oracle: G,1,0,not_largest,83.90568542480469
+job1,B0-C10,B oracle: G,1,0,all,90.47669219970703
+job1,B0-C10,B oracle: L,1,0,area_small,46.254730224609375
+job1,B0-C10,B oracle: L,1,0,area_medium,77.26074981689453
+job1,B0-C10,B oracle: L,1,0,area_large,76.33916473388672
+job1,B0-C10,B oracle: L,1,0,not_largest,85.24398803710938
+job1,B0-C10,B oracle: L,1,0,all,90.68983459472656
+job1,B0-C10,B oracle: U4,1,0,area_small,47.01873779296875
+job1,B0-C10,B oracle: U4,1,0,area_medium,79.39058685302734
+job1,B0-C10,B oracle: U4,1,0,area_large,77.50613403320312
+job1,B0-C10,B oracle: U4,1,0,not_largest,86.51742553710938
+job1,B0-C10,B oracle: U4,1,0,all,91.58976745605469
+job1,B0-C10,B oracle: G,1,1,area_small,35.306880950927734
+job1,B0-C10,B oracle: G,1,1,area_medium,66.89090728759766
+job1,B0-C10,B oracle: G,1,1,area_large,76.09474182128906
+job1,B0-C10,B oracle: G,1,1,not_largest,70.45281219482422
+job1,B0-C10,B oracle: G,1,1,all,83.64016723632812
+job1,B0-C10,B oracle: L,1,1,area_small,35.676212310791016
+job1,B0-C10,B oracle: L,1,1,area_medium,72.02306365966797
+job1,B0-C10,B oracle: L,1,1,area_large,73.45250701904297
+job1,B0-C10,B oracle: L,1,1,not_largest,73.21926879882812
+job1,B0-C10,B oracle: L,1,1,all,84.23703002929688
+job1,B0-C10,B oracle: U4,1,1,area_small,36.24834060668945
+job1,B0-C10,B oracle: U4,1,1,area_medium,72.45645141601562
+job1,B0-C10,B oracle: U4,1,1,area_large,77.66766357421875
+job1,B0-C10,B oracle: U4,1,1,not_largest,75.1276626586914
+job1,B0-C10,B oracle: U4,1,1,all,85.55323791503906
+job1,B0-C10,B oracle: G,1,2,area_small,29.343595504760742
+job1,B0-C10,B oracle: G,1,2,area_medium,61.558021545410156
+job1,B0-C10,B oracle: G,1,2,area_large,77.97350311279297
+job1,B0-C10,B oracle: G,1,2,not_largest,65.80852508544922
+job1,B0-C10,B oracle: G,1,2,all,80.66914367675781
+job1,B0-C10,B oracle: L,1,2,area_small,29.613204956054688
+job1,B0-C10,B oracle: L,1,2,area_medium,66.36393737792969
+job1,B0-C10,B oracle: L,1,2,area_large,75.70967102050781
+job1,B0-C10,B oracle: L,1,2,not_largest,69.20970916748047
+job1,B0-C10,B oracle: L,1,2,all,81.41410064697266
+job1,B0-C10,B oracle: U4,1,2,area_small,30.302074432373047
+job1,B0-C10,B oracle: U4,1,2,area_medium,66.970947265625
+job1,B0-C10,B oracle: U4,1,2,area_large,79.31243896484375
+job1,B0-C10,B oracle: U4,1,2,not_largest,70.77808380126953
+job1,B0-C10,B oracle: U4,1,2,all,82.86703491210938
+job1,B0-C10,B oracle: G,1,3,area_small,29.0303955078125
+job1,B0-C10,B oracle: G,1,3,area_medium,60.40959930419922
+job1,B0-C10,B oracle: G,1,3,area_large,74.45467376708984
+job1,B0-C10,B oracle: G,1,3,not_largest,63.998008728027344
+job1,B0-C10,B oracle: G,1,3,all,78.49564361572266
+job1,B0-C10,B oracle: L,1,3,area_small,29.07542610168457
+job1,B0-C10,B oracle: L,1,3,area_medium,64.24454498291016
+job1,B0-C10,B oracle: L,1,3,area_large,71.65487670898438
+job1,B0-C10,B oracle: L,1,3,not_largest,66.59296417236328
+job1,B0-C10,B oracle: L,1,3,all,78.80847930908203
+job1,B0-C10,B oracle: U4,1,3,area_small,29.989072799682617
+job1,B0-C10,B oracle: U4,1,3,area_medium,65.36267852783203
+job1,B0-C10,B oracle: U4,1,3,area_large,75.15805053710938
+job1,B0-C10,B oracle: U4,1,3,not_largest,68.1422119140625
+job1,B0-C10,B oracle: U4,1,3,all,80.51725769042969
+job1,B0-C10,B oracle: G,1,4,area_small,28.15403938293457
+job1,B0-C10,B oracle: G,1,4,area_medium,58.968997955322266
+job1,B0-C10,B oracle: G,1,4,area_large,73.53184509277344
+job1,B0-C10,B oracle: G,1,4,not_largest,63.28414535522461
+job1,B0-C10,B oracle: G,1,4,all,77.3297348022461
+job1,B0-C10,B oracle: L,1,4,area_small,27.819419860839844
+job1,B0-C10,B oracle: L,1,4,area_medium,62.30886459350586
+job1,B0-C10,B oracle: L,1,4,area_large,69.268798828125
+job1,B0-C10,B oracle: L,1,4,not_largest,65.1401138305664
+job1,B0-C10,B oracle: L,1,4,all,77.00823211669922
+job1,B0-C10,B oracle: U4,1,4,area_small,28.98381996154785
+job1,B0-C10,B oracle: U4,1,4,area_medium,63.316368103027344
+job1,B0-C10,B oracle: U4,1,4,area_large,73.83626556396484
+job1,B0-C10,B oracle: U4,1,4,not_largest,67.01988983154297
+job1,B0-C10,B oracle: U4,1,4,all,79.1021499633789
+job1,B0-C10,B oracle: G,1,5,area_small,28.87346649169922
+job1,B0-C10,B oracle: G,1,5,area_medium,58.306968688964844
+job1,B0-C10,B oracle: G,1,5,area_large,71.95769500732422
+job1,B0-C10,B oracle: G,1,5,not_largest,63.68663787841797
+job1,B0-C10,B oracle: G,1,5,all,77.06529235839844
+job1,B0-C10,B oracle: L,1,5,area_small,27.93755531311035
+job1,B0-C10,B oracle: L,1,5,area_medium,60.52935028076172
+job1,B0-C10,B oracle: L,1,5,area_large,67.52298736572266
+job1,B0-C10,B oracle: L,1,5,not_largest,64.71607971191406
+job1,B0-C10,B oracle: L,1,5,all,76.1607437133789
+job1,B0-C10,B oracle: U4,1,5,area_small,29.879573822021484
+job1,B0-C10,B oracle: U4,1,5,area_medium,62.09528350830078
+job1,B0-C10,B oracle: U4,1,5,area_large,72.36448669433594
+job1,B0-C10,B oracle: U4,1,5,not_largest,67.00523376464844
+job1,B0-C10,B oracle: U4,1,5,all,78.87934112548828
+job1,B0-C10,B oracle: G,1,6,area_small,29.97434425354004
+job1,B0-C10,B oracle: G,1,6,area_medium,57.136390686035156
+job1,B0-C10,B oracle: G,1,6,area_large,70.61727142333984
+job1,B0-C10,B oracle: G,1,6,not_largest,62.86964416503906
+job1,B0-C10,B oracle: G,1,6,all,75.68881225585938
+job1,B0-C10,B oracle: L,1,6,area_small,28.817665100097656
+job1,B0-C10,B oracle: L,1,6,area_medium,58.703304290771484
+job1,B0-C10,B oracle: L,1,6,area_large,65.012939453125
+job1,B0-C10,B oracle: L,1,6,not_largest,63.30126953125
+job1,B0-C10,B oracle: L,1,6,all,74.21385192871094
+job1,B0-C10,B oracle: U4,1,6,area_small,30.61322593688965
+job1,B0-C10,B oracle: U4,1,6,area_medium,60.77771759033203
+job1,B0-C10,B oracle: U4,1,6,area_large,70.60459899902344
+job1,B0-C10,B oracle: U4,1,6,not_largest,65.81112670898438
+job1,B0-C10,B oracle: U4,1,6,all,77.22901153564453
+job1,B0-C10,B oracle: G,1,7,area_small,28.906280517578125
+job1,B0-C10,B oracle: G,1,7,area_medium,57.58605194091797
+job1,B0-C10,B oracle: G,1,7,area_large,71.71501922607422
+job1,B0-C10,B oracle: G,1,7,not_largest,62.551517486572266
+job1,B0-C10,B oracle: G,1,7,all,75.71884155273438
+job1,B0-C10,B oracle: L,1,7,area_small,28.01983070373535
+job1,B0-C10,B oracle: L,1,7,area_medium,58.95525360107422
+job1,B0-C10,B oracle: L,1,7,area_large,65.86266326904297
+job1,B0-C10,B oracle: L,1,7,not_largest,63.185428619384766
+job1,B0-C10,B oracle: L,1,7,all,74.3228759765625
+job1,B0-C10,B oracle: U4,1,7,area_small,29.899002075195312
+job1,B0-C10,B oracle: U4,1,7,area_medium,61.19584274291992
+job1,B0-C10,B oracle: U4,1,7,area_large,71.40003204345703
+job1,B0-C10,B oracle: U4,1,7,not_largest,65.78296661376953
+job1,B0-C10,B oracle: U4,1,7,all,77.39289855957031
+job1,B0-C10,A one-shot: G,2,0,area_small,44.1779899597168
+job1,B0-C10,A one-shot: G,2,0,area_medium,72.12860870361328
+job1,B0-C10,A one-shot: G,2,0,area_large,73.51658630371094
+job1,B0-C10,A one-shot: G,2,0,not_largest,79.85808563232422
+job1,B0-C10,A one-shot: G,2,0,all,87.6290054321289
+job1,B0-C10,A one-shot: L,2,0,area_small,44.51045227050781
+job1,B0-C10,A one-shot: L,2,0,area_medium,77.04154205322266
+job1,B0-C10,A one-shot: L,2,0,area_large,74.6172103881836
+job1,B0-C10,A one-shot: L,2,0,not_largest,83.638427734375
+job1,B0-C10,A one-shot: L,2,0,all,88.7252426147461
+job1,B0-C10,A one-shot: U4,2,0,area_small,44.761966705322266
+job1,B0-C10,A one-shot: U4,2,0,area_medium,78.700439453125
+job1,B0-C10,A one-shot: U4,2,0,area_large,75.21331787109375
+job1,B0-C10,A one-shot: U4,2,0,not_largest,83.86845397949219
+job1,B0-C10,A one-shot: U4,2,0,all,89.37442016601562
+job1,B0-C10,A one-shot: G,2,1,area_small,32.573978424072266
+job1,B0-C10,A one-shot: G,2,1,area_medium,65.36597442626953
+job1,B0-C10,A one-shot: G,2,1,area_large,75.36871337890625
+job1,B0-C10,A one-shot: G,2,1,not_largest,68.43424987792969
+job1,B0-C10,A one-shot: G,2,1,all,82.42085266113281
+job1,B0-C10,A one-shot: L,2,1,area_small,35.540977478027344
+job1,B0-C10,A one-shot: L,2,1,area_medium,72.31253051757812
+job1,B0-C10,A one-shot: L,2,1,area_large,74.23278045654297
+job1,B0-C10,A one-shot: L,2,1,not_largest,72.81542205810547
+job1,B0-C10,A one-shot: L,2,1,all,83.80609893798828
+job1,B0-C10,A one-shot: U4,2,1,area_small,35.10205078125
+job1,B0-C10,A one-shot: U4,2,1,area_medium,72.87200927734375
+job1,B0-C10,A one-shot: U4,2,1,area_large,77.26699829101562
+job1,B0-C10,A one-shot: U4,2,1,not_largest,74.10663604736328
+job1,B0-C10,A one-shot: U4,2,1,all,85.06339263916016
+job1,B0-C10,A one-shot: G,2,2,area_small,27.295827865600586
+job1,B0-C10,A one-shot: G,2,2,area_medium,60.713558197021484
+job1,B0-C10,A one-shot: G,2,2,area_large,77.81103515625
+job1,B0-C10,A one-shot: G,2,2,not_largest,64.84235382080078
+job1,B0-C10,A one-shot: G,2,2,all,80.01351928710938
+job1,B0-C10,A one-shot: L,2,2,area_small,28.354745864868164
+job1,B0-C10,A one-shot: L,2,2,area_medium,66.17367553710938
+job1,B0-C10,A one-shot: L,2,2,area_large,75.8060073852539
+job1,B0-C10,A one-shot: L,2,2,not_largest,68.67257690429688
+job1,B0-C10,A one-shot: L,2,2,all,80.90618133544922
+job1,B0-C10,A one-shot: U4,2,2,area_small,28.870141983032227
+job1,B0-C10,A one-shot: U4,2,2,area_medium,66.54402160644531
+job1,B0-C10,A one-shot: U4,2,2,area_large,79.3466567993164
+job1,B0-C10,A one-shot: U4,2,2,not_largest,69.94169616699219
+job1,B0-C10,A one-shot: U4,2,2,all,82.40725708007812
+job1,B0-C10,A one-shot: G,2,3,area_small,28.436681747436523
+job1,B0-C10,A one-shot: G,2,3,area_medium,60.106510162353516
+job1,B0-C10,A one-shot: G,2,3,area_large,74.5668716430664
+job1,B0-C10,A one-shot: G,2,3,not_largest,63.53827667236328
+job1,B0-C10,A one-shot: G,2,3,all,78.24549102783203
+job1,B0-C10,A one-shot: L,2,3,area_small,28.306610107421875
+job1,B0-C10,A one-shot: L,2,3,area_medium,64.52111053466797
+job1,B0-C10,A one-shot: L,2,3,area_large,71.89381408691406
+job1,B0-C10,A one-shot: L,2,3,not_largest,66.58010864257812
+job1,B0-C10,A one-shot: L,2,3,all,78.54558563232422
+job1,B0-C10,A one-shot: U4,2,3,area_small,29.282018661499023
+job1,B0-C10,A one-shot: U4,2,3,area_medium,65.28960418701172
+job1,B0-C10,A one-shot: U4,2,3,area_large,75.59799194335938
+job1,B0-C10,A one-shot: U4,2,3,not_largest,68.16426849365234
+job1,B0-C10,A one-shot: U4,2,3,all,80.37928009033203
+job1,B0-C10,A one-shot: G,2,4,area_small,28.425682067871094
+job1,B0-C10,A one-shot: G,2,4,area_medium,58.95106887817383
+job1,B0-C10,A one-shot: G,2,4,area_large,73.28194427490234
+job1,B0-C10,A one-shot: G,2,4,not_largest,63.38273239135742
+job1,B0-C10,A one-shot: G,2,4,all,77.36771392822266
+job1,B0-C10,A one-shot: L,2,4,area_small,27.812454223632812
+job1,B0-C10,A one-shot: L,2,4,area_medium,62.94304275512695
+job1,B0-C10,A one-shot: L,2,4,area_large,69.53170776367188
+job1,B0-C10,A one-shot: L,2,4,not_largest,65.77527618408203
+job1,B0-C10,A one-shot: L,2,4,all,77.19757843017578
+job1,B0-C10,A one-shot: U4,2,4,area_small,28.997289657592773
+job1,B0-C10,A one-shot: U4,2,4,area_medium,63.45317459106445
+job1,B0-C10,A one-shot: U4,2,4,area_large,73.9090347290039
+job1,B0-C10,A one-shot: U4,2,4,not_largest,67.39680480957031
+job1,B0-C10,A one-shot: U4,2,4,all,79.23776245117188
+job1,B0-C10,A one-shot: G,2,5,area_small,29.418373107910156
+job1,B0-C10,A one-shot: G,2,5,area_medium,58.31549835205078
+job1,B0-C10,A one-shot: G,2,5,area_large,71.7958755493164
+job1,B0-C10,A one-shot: G,2,5,not_largest,63.78281021118164
+job1,B0-C10,A one-shot: G,2,5,all,77.11331939697266
+job1,B0-C10,A one-shot: L,2,5,area_small,28.178483963012695
+job1,B0-C10,A one-shot: L,2,5,area_medium,61.34078598022461
+job1,B0-C10,A one-shot: L,2,5,area_large,67.82324981689453
+job1,B0-C10,A one-shot: L,2,5,not_largest,65.37989044189453
+job1,B0-C10,A one-shot: L,2,5,all,76.451171875
+job1,B0-C10,A one-shot: U4,2,5,area_small,29.850149154663086
+job1,B0-C10,A one-shot: U4,2,5,area_medium,62.36162185668945
+job1,B0-C10,A one-shot: U4,2,5,area_large,72.31171417236328
+job1,B0-C10,A one-shot: U4,2,5,not_largest,67.3612060546875
+job1,B0-C10,A one-shot: U4,2,5,all,78.90719604492188
+job1,B0-C10,A one-shot: G,2,6,area_small,30.348447799682617
+job1,B0-C10,A one-shot: G,2,6,area_medium,57.44689178466797
+job1,B0-C10,A one-shot: G,2,6,area_large,70.64913177490234
+job1,B0-C10,A one-shot: G,2,6,not_largest,63.0419807434082
+job1,B0-C10,A one-shot: G,2,6,all,75.8140640258789
+job1,B0-C10,A one-shot: L,2,6,area_small,28.87713623046875
+job1,B0-C10,A one-shot: L,2,6,area_medium,59.52129364013672
+job1,B0-C10,A one-shot: L,2,6,area_large,65.4841079711914
+job1,B0-C10,A one-shot: L,2,6,not_largest,63.90264129638672
+job1,B0-C10,A one-shot: L,2,6,all,74.51304626464844
+job1,B0-C10,A one-shot: U4,2,6,area_small,30.69782829284668
+job1,B0-C10,A one-shot: U4,2,6,area_medium,61.122535705566406
+job1,B0-C10,A one-shot: U4,2,6,area_large,70.89971160888672
+job1,B0-C10,A one-shot: U4,2,6,not_largest,66.22089385986328
+job1,B0-C10,A one-shot: U4,2,6,all,77.41616821289062
+job1,B0-C10,A one-shot: G,2,7,area_small,29.535064697265625
+job1,B0-C10,A one-shot: G,2,7,area_medium,57.96343231201172
+job1,B0-C10,A one-shot: G,2,7,area_large,72.12541961669922
+job1,B0-C10,A one-shot: G,2,7,not_largest,62.838409423828125
+job1,B0-C10,A one-shot: G,2,7,all,75.95752716064453
+job1,B0-C10,A one-shot: L,2,7,area_small,28.28620719909668
+job1,B0-C10,A one-shot: L,2,7,area_medium,60.00544357299805
+job1,B0-C10,A one-shot: L,2,7,area_large,66.77931213378906
+job1,B0-C10,A one-shot: L,2,7,not_largest,64.01172637939453
+job1,B0-C10,A one-shot: L,2,7,all,74.91497039794922
+job1,B0-C10,A one-shot: U4,2,7,area_small,30.12746238708496
+job1,B0-C10,A one-shot: U4,2,7,area_medium,61.838443756103516
+job1,B0-C10,A one-shot: U4,2,7,area_large,72.56475830078125
+job1,B0-C10,A one-shot: U4,2,7,not_largest,66.37076568603516
+job1,B0-C10,A one-shot: U4,2,7,all,77.81011199951172
+job1,B0-C10,B oracle: G,2,0,area_small,46.815948486328125
+job1,B0-C10,B oracle: G,2,0,area_medium,76.8083724975586
+job1,B0-C10,B oracle: G,2,0,area_large,75.72174072265625
+job1,B0-C10,B oracle: G,2,0,not_largest,83.89779663085938
+job1,B0-C10,B oracle: G,2,0,all,90.47309875488281
+job1,B0-C10,B oracle: L,2,0,area_small,46.254730224609375
+job1,B0-C10,B oracle: L,2,0,area_medium,77.26082611083984
+job1,B0-C10,B oracle: L,2,0,area_large,76.3391342163086
+job1,B0-C10,B oracle: L,2,0,not_largest,85.24400329589844
+job1,B0-C10,B oracle: L,2,0,all,90.68984985351562
+job1,B0-C10,B oracle: U4,2,0,area_small,46.96576690673828
+job1,B0-C10,B oracle: U4,2,0,area_medium,79.40664672851562
+job1,B0-C10,B oracle: U4,2,0,area_large,77.92349243164062
+job1,B0-C10,B oracle: U4,2,0,not_largest,86.4728775024414
+job1,B0-C10,B oracle: U4,2,0,all,91.57168579101562
+job1,B0-C10,B oracle: G,2,1,area_small,35.322540283203125
+job1,B0-C10,B oracle: G,2,1,area_medium,66.9000244140625
+job1,B0-C10,B oracle: G,2,1,area_large,76.08304595947266
+job1,B0-C10,B oracle: G,2,1,not_largest,70.44725036621094
+job1,B0-C10,B oracle: G,2,1,all,83.64224243164062
+job1,B0-C10,B oracle: L,2,1,area_small,35.676212310791016
+job1,B0-C10,B oracle: L,2,1,area_medium,72.0230712890625
+job1,B0-C10,B oracle: L,2,1,area_large,73.45250701904297
+job1,B0-C10,B oracle: L,2,1,not_largest,73.21928405761719
+job1,B0-C10,B oracle: L,2,1,all,84.2370376586914
+job1,B0-C10,B oracle: U4,2,1,area_small,36.33763122558594
+job1,B0-C10,B oracle: U4,2,1,area_medium,72.85099792480469
+job1,B0-C10,B oracle: U4,2,1,area_large,77.24940490722656
+job1,B0-C10,B oracle: U4,2,1,not_largest,75.2374267578125
+job1,B0-C10,B oracle: U4,2,1,all,85.66844177246094
+job1,B0-C10,B oracle: G,2,2,area_small,29.329574584960938
+job1,B0-C10,B oracle: G,2,2,area_medium,61.56389617919922
+job1,B0-C10,B oracle: G,2,2,area_large,77.97757720947266
+job1,B0-C10,B oracle: G,2,2,not_largest,65.80570983886719
+job1,B0-C10,B oracle: G,2,2,all,80.66814422607422
+job1,B0-C10,B oracle: L,2,2,area_small,29.61321449279785
+job1,B0-C10,B oracle: L,2,2,area_medium,66.36394500732422
+job1,B0-C10,B oracle: L,2,2,area_large,75.70965576171875
+job1,B0-C10,B oracle: L,2,2,not_largest,69.20970916748047
+job1,B0-C10,B oracle: L,2,2,all,81.41410827636719
+job1,B0-C10,B oracle: U4,2,2,area_small,30.295143127441406
+job1,B0-C10,B oracle: U4,2,2,area_medium,66.93383026123047
+job1,B0-C10,B oracle: U4,2,2,area_large,79.27487182617188
+job1,B0-C10,B oracle: U4,2,2,not_largest,70.77872467041016
+job1,B0-C10,B oracle: U4,2,2,all,82.86824798583984
+job1,B0-C10,B oracle: G,2,3,area_small,29.028181076049805
+job1,B0-C10,B oracle: G,2,3,area_medium,60.39875793457031
+job1,B0-C10,B oracle: G,2,3,area_large,74.45653533935547
+job1,B0-C10,B oracle: G,2,3,not_largest,63.994903564453125
+job1,B0-C10,B oracle: G,2,3,all,78.49300384521484
+job1,B0-C10,B oracle: L,2,3,area_small,29.07542610168457
+job1,B0-C10,B oracle: L,2,3,area_medium,64.24478149414062
+job1,B0-C10,B oracle: L,2,3,area_large,71.65487670898438
+job1,B0-C10,B oracle: L,2,3,not_largest,66.593017578125
+job1,B0-C10,B oracle: L,2,3,all,78.80850219726562
+job1,B0-C10,B oracle: U4,2,3,area_small,30.04065704345703
+job1,B0-C10,B oracle: U4,2,3,area_medium,65.39511108398438
+job1,B0-C10,B oracle: U4,2,3,area_large,75.20359802246094
+job1,B0-C10,B oracle: U4,2,3,not_largest,68.14893341064453
+job1,B0-C10,B oracle: U4,2,3,all,80.53086853027344
+job1,B0-C10,B oracle: G,2,4,area_small,28.14560317993164
+job1,B0-C10,B oracle: G,2,4,area_medium,58.9526252746582
+job1,B0-C10,B oracle: G,2,4,area_large,73.53532409667969
+job1,B0-C10,B oracle: G,2,4,not_largest,63.251461029052734
+job1,B0-C10,B oracle: G,2,4,all,77.32682800292969
+job1,B0-C10,B oracle: L,2,4,area_small,27.819438934326172
+job1,B0-C10,B oracle: L,2,4,area_medium,62.30890655517578
+job1,B0-C10,B oracle: L,2,4,area_large,69.26879119873047
+job1,B0-C10,B oracle: L,2,4,not_largest,65.14012908935547
+job1,B0-C10,B oracle: L,2,4,all,77.00823211669922
+job1,B0-C10,B oracle: U4,2,4,area_small,28.88065528869629
+job1,B0-C10,B oracle: U4,2,4,area_medium,63.2214469909668
+job1,B0-C10,B oracle: U4,2,4,area_large,73.82670593261719
+job1,B0-C10,B oracle: U4,2,4,not_largest,66.98065948486328
+job1,B0-C10,B oracle: U4,2,4,all,79.04226684570312
+job1,B0-C10,B oracle: G,2,5,area_small,28.873580932617188
+job1,B0-C10,B oracle: G,2,5,area_medium,58.29454803466797
+job1,B0-C10,B oracle: G,2,5,area_large,71.96241760253906
+job1,B0-C10,B oracle: G,2,5,not_largest,63.67985153198242
+job1,B0-C10,B oracle: G,2,5,all,77.06243896484375
+job1,B0-C10,B oracle: L,2,5,area_small,27.93753433227539
+job1,B0-C10,B oracle: L,2,5,area_medium,60.52934646606445
+job1,B0-C10,B oracle: L,2,5,area_large,67.52301025390625
+job1,B0-C10,B oracle: L,2,5,not_largest,64.71607208251953
+job1,B0-C10,B oracle: L,2,5,all,76.16072845458984
+job1,B0-C10,B oracle: U4,2,5,area_small,29.823923110961914
+job1,B0-C10,B oracle: U4,2,5,area_medium,62.06216049194336
+job1,B0-C10,B oracle: U4,2,5,area_large,72.33070373535156
+job1,B0-C10,B oracle: U4,2,5,not_largest,66.9862060546875
+job1,B0-C10,B oracle: U4,2,5,all,78.86556243896484
+job1,B0-C10,B oracle: G,2,6,area_small,29.97075843811035
+job1,B0-C10,B oracle: G,2,6,area_medium,57.131431579589844
+job1,B0-C10,B oracle: G,2,6,area_large,70.62838745117188
+job1,B0-C10,B oracle: G,2,6,not_largest,62.86763000488281
+job1,B0-C10,B oracle: G,2,6,all,75.6880111694336
+job1,B0-C10,B oracle: L,2,6,area_small,28.81765365600586
+job1,B0-C10,B oracle: L,2,6,area_medium,58.70301055908203
+job1,B0-C10,B oracle: L,2,6,area_large,65.01293182373047
+job1,B0-C10,B oracle: L,2,6,not_largest,63.3012580871582
+job1,B0-C10,B oracle: L,2,6,all,74.21378326416016
+job1,B0-C10,B oracle: U4,2,6,area_small,30.70331573486328
+job1,B0-C10,B oracle: U4,2,6,area_medium,60.9187126159668
+job1,B0-C10,B oracle: U4,2,6,area_large,70.61970520019531
+job1,B0-C10,B oracle: U4,2,6,not_largest,65.91177368164062
+job1,B0-C10,B oracle: U4,2,6,all,77.26376342773438
+job1,B0-C10,B oracle: G,2,7,area_small,28.91280746459961
+job1,B0-C10,B oracle: G,2,7,area_medium,57.58732604980469
+job1,B0-C10,B oracle: G,2,7,area_large,71.7169189453125
+job1,B0-C10,B oracle: G,2,7,not_largest,62.548160552978516
+job1,B0-C10,B oracle: G,2,7,all,75.71825408935547
+job1,B0-C10,B oracle: L,2,7,area_small,28.019845962524414
+job1,B0-C10,B oracle: L,2,7,area_medium,58.955204010009766
+job1,B0-C10,B oracle: L,2,7,area_large,65.86264038085938
+job1,B0-C10,B oracle: L,2,7,not_largest,63.18539810180664
+job1,B0-C10,B oracle: L,2,7,all,74.3228530883789
+job1,B0-C10,B oracle: U4,2,7,area_small,30.0262451171875
+job1,B0-C10,B oracle: U4,2,7,area_medium,61.26509475708008
+job1,B0-C10,B oracle: U4,2,7,area_large,71.81665802001953
+job1,B0-C10,B oracle: U4,2,7,not_largest,65.8132553100586
+job1,B0-C10,B oracle: U4,2,7,all,77.37626647949219
+job1,B40-C10,B oracle: G,0,0,area_small,29.41266632080078
+job1,B40-C10,B oracle: G,0,0,area_medium,60.94256591796875
+job1,B40-C10,B oracle: G,0,0,area_large,74.85785675048828
+job1,B40-C10,B oracle: G,0,0,not_largest,64.34505462646484
+job1,B40-C10,B oracle: G,0,0,all,78.73412322998047
+job1,B40-C10,B oracle: L,0,0,area_small,28.861921310424805
+job1,B40-C10,B oracle: L,0,0,area_medium,64.6935806274414
+job1,B40-C10,B oracle: L,0,0,area_large,71.78569793701172
+job1,B40-C10,B oracle: L,0,0,not_largest,66.82049560546875
+job1,B40-C10,B oracle: L,0,0,all,79.01222229003906
+job1,B40-C10,B oracle: U4,0,0,area_small,29.902681350708008
+job1,B40-C10,B oracle: U4,0,0,area_medium,65.92046356201172
+job1,B40-C10,B oracle: U4,0,0,area_large,75.46795654296875
+job1,B40-C10,B oracle: U4,0,0,not_largest,68.63700103759766
+job1,B40-C10,B oracle: U4,0,0,all,80.75731658935547
+job1,B40-C10,B oracle: G,0,1,area_small,27.998424530029297
+job1,B40-C10,B oracle: G,0,1,area_medium,59.15447616577149
+job1,B40-C10,B oracle: G,0,1,area_large,73.55746459960938
+job1,B40-C10,B oracle: G,0,1,not_largest,63.36211013793945
+job1,B40-C10,B oracle: G,0,1,all,77.37364196777344
+job1,B40-C10,B oracle: L,0,1,area_small,27.48775100708008
+job1,B40-C10,B oracle: L,0,1,area_medium,62.59669494628906
+job1,B40-C10,B oracle: L,0,1,area_large,69.31307983398438
+job1,B40-C10,B oracle: L,0,1,not_largest,65.2127914428711
+job1,B40-C10,B oracle: L,0,1,all,77.06822967529297
+job1,B40-C10,B oracle: U4,0,1,area_small,28.728103637695312
+job1,B40-C10,B oracle: U4,0,1,area_medium,63.4854850769043
+job1,B40-C10,B oracle: U4,0,1,area_large,73.97703552246094
+job1,B40-C10,B oracle: U4,0,1,not_largest,67.07804107666016
+job1,B40-C10,B oracle: U4,0,1,all,79.15972900390625
+job1,B40-C10,B oracle: G,0,2,area_small,28.843027114868164
+job1,B40-C10,B oracle: G,0,2,area_medium,58.42240524291992
+job1,B40-C10,B oracle: G,0,2,area_large,71.90357208251953
+job1,B40-C10,B oracle: G,0,2,not_largest,63.733036041259766
+job1,B40-C10,B oracle: G,0,2,all,77.08731079101562
+job1,B40-C10,B oracle: L,0,2,area_small,27.732892990112305
+job1,B40-C10,B oracle: L,0,2,area_medium,60.72091293334961
+job1,B40-C10,B oracle: L,0,2,area_large,67.58369445800781
+job1,B40-C10,B oracle: L,0,2,not_largest,64.81620788574219
+job1,B40-C10,B oracle: L,0,2,all,76.21891784667969
+job1,B40-C10,B oracle: U4,0,2,area_small,29.80400657653809
+job1,B40-C10,B oracle: U4,0,2,area_medium,62.18782043457031
+job1,B40-C10,B oracle: U4,0,2,area_large,72.32483673095703
+job1,B40-C10,B oracle: U4,0,2,not_largest,67.09039306640625
+job1,B40-C10,B oracle: U4,0,2,all,78.89138793945312
+job1,B40-C10,B oracle: G,0,3,area_small,30.01956367492676
+job1,B40-C10,B oracle: G,0,3,area_medium,57.30702209472656
+job1,B40-C10,B oracle: G,0,3,area_large,70.68960571289062
+job1,B40-C10,B oracle: G,0,3,not_largest,62.96136474609375
+job1,B40-C10,B oracle: G,0,3,all,75.75365447998047
+job1,B40-C10,B oracle: L,0,3,area_small,28.625164031982425
+job1,B40-C10,B oracle: L,0,3,area_medium,58.932010650634766
+job1,B40-C10,B oracle: L,0,3,area_large,65.10873413085938
+job1,B40-C10,B oracle: L,0,3,not_largest,63.41020584106445
+job1,B40-C10,B oracle: L,0,3,all,74.28987121582031
+job1,B40-C10,B oracle: U4,0,3,area_small,30.5633487701416
+job1,B40-C10,B oracle: U4,0,3,area_medium,61.01229095458984
+job1,B40-C10,B oracle: U4,0,3,area_large,70.8119125366211
+job1,B40-C10,B oracle: U4,0,3,not_largest,65.92579650878906
+job1,B40-C10,B oracle: U4,0,3,all,77.32599639892578
+job1,B40-C10,B oracle: G,0,4,area_small,29.23153686523437
+job1,B40-C10,B oracle: G,0,4,area_medium,57.71036148071289
+job1,B40-C10,B oracle: G,0,4,area_large,71.72374725341797
+job1,B40-C10,B oracle: G,0,4,not_largest,62.59878921508789
+job1,B40-C10,B oracle: G,0,4,all,75.76872253417969
+job1,B40-C10,B oracle: L,0,4,area_small,27.901145935058597
+job1,B40-C10,B oracle: L,0,4,area_medium,59.16565704345703
+job1,B40-C10,B oracle: L,0,4,area_large,65.88017272949219
+job1,B40-C10,B oracle: L,0,4,not_largest,63.32086181640625
+job1,B40-C10,B oracle: L,0,4,all,74.3975830078125
+job1,B40-C10,B oracle: U4,0,4,area_small,30.07880210876465
+job1,B40-C10,B oracle: U4,0,4,area_medium,61.255645751953125
+job1,B40-C10,B oracle: U4,0,4,area_large,71.73844909667969
+job1,B40-C10,B oracle: U4,0,4,not_largest,65.83987426757812
+job1,B40-C10,B oracle: U4,0,4,all,77.36473846435547
+job1,B40-C10,B oracle: G,1,0,area_small,29.41166114807129
+job1,B40-C10,B oracle: G,1,0,area_medium,60.9431037902832
+job1,B40-C10,B oracle: G,1,0,area_large,74.8541030883789
+job1,B40-C10,B oracle: G,1,0,not_largest,64.34554290771484
+job1,B40-C10,B oracle: G,1,0,all,78.73373413085938
+job1,B40-C10,B oracle: L,1,0,area_small,28.861724853515625
+job1,B40-C10,B oracle: L,1,0,area_medium,64.69334411621094
+job1,B40-C10,B oracle: L,1,0,area_large,71.78594207763672
+job1,B40-C10,B oracle: L,1,0,not_largest,66.81979370117188
+job1,B40-C10,B oracle: L,1,0,all,79.01203155517578
+job1,B40-C10,B oracle: U4,1,0,area_small,29.62888526916504
+job1,B40-C10,B oracle: U4,1,0,area_medium,66.06703186035156
+job1,B40-C10,B oracle: U4,1,0,area_large,75.11814880371094
+job1,B40-C10,B oracle: U4,1,0,not_largest,68.52740478515625
+job1,B40-C10,B oracle: U4,1,0,all,80.57758331298828
+job1,B40-C10,B oracle: G,1,1,area_small,27.997833251953125
+job1,B40-C10,B oracle: G,1,1,area_medium,59.15338516235352
+job1,B40-C10,B oracle: G,1,1,area_large,73.5583724975586
+job1,B40-C10,B oracle: G,1,1,not_largest,63.36492919921875
+job1,B40-C10,B oracle: G,1,1,all,77.3727035522461
+job1,B40-C10,B oracle: L,1,1,area_small,27.489545822143555
+job1,B40-C10,B oracle: L,1,1,area_medium,62.5976676940918
+job1,B40-C10,B oracle: L,1,1,area_large,69.31365203857422
+job1,B40-C10,B oracle: L,1,1,not_largest,65.21333312988281
+job1,B40-C10,B oracle: L,1,1,all,77.0691909790039
+job1,B40-C10,B oracle: U4,1,1,area_small,28.593650817871094
+job1,B40-C10,B oracle: U4,1,1,area_medium,63.690914154052734
+job1,B40-C10,B oracle: U4,1,1,area_large,73.61358642578125
+job1,B40-C10,B oracle: U4,1,1,not_largest,67.05390167236328
+job1,B40-C10,B oracle: U4,1,1,all,79.05236053466797
+job1,B40-C10,B oracle: G,1,2,area_small,28.84143829345703
+job1,B40-C10,B oracle: G,1,2,area_medium,58.42414474487305
+job1,B40-C10,B oracle: G,1,2,area_large,71.90790557861328
+job1,B40-C10,B oracle: G,1,2,not_largest,63.73550415039063
+job1,B40-C10,B oracle: G,1,2,all,77.08836364746094
+job1,B40-C10,B oracle: L,1,2,area_small,27.733421325683597
+job1,B40-C10,B oracle: L,1,2,area_medium,60.72088623046875
+job1,B40-C10,B oracle: L,1,2,area_large,67.58463287353516
+job1,B40-C10,B oracle: L,1,2,not_largest,64.81635284423828
+job1,B40-C10,B oracle: L,1,2,all,76.21904754638672
+job1,B40-C10,B oracle: U4,1,2,area_small,29.563295364379883
+job1,B40-C10,B oracle: U4,1,2,area_medium,62.35009002685547
+job1,B40-C10,B oracle: U4,1,2,area_large,72.05464172363281
+job1,B40-C10,B oracle: U4,1,2,not_largest,67.06136322021484
+job1,B40-C10,B oracle: U4,1,2,all,78.74991607666016
+job1,B40-C10,B oracle: G,1,3,area_small,29.997787475585938
+job1,B40-C10,B oracle: G,1,3,area_medium,57.30702209472656
+job1,B40-C10,B oracle: G,1,3,area_large,70.69296264648438
+job1,B40-C10,B oracle: G,1,3,not_largest,62.9595947265625
+job1,B40-C10,B oracle: G,1,3,all,75.75361633300781
+job1,B40-C10,B oracle: L,1,3,area_small,28.63934898376465
+job1,B40-C10,B oracle: L,1,3,area_medium,58.93157577514648
+job1,B40-C10,B oracle: L,1,3,area_large,65.10890197753906
+job1,B40-C10,B oracle: L,1,3,not_largest,63.41087341308594
+job1,B40-C10,B oracle: L,1,3,all,74.28945922851562
+job1,B40-C10,B oracle: U4,1,3,area_small,30.172569274902344
+job1,B40-C10,B oracle: U4,1,3,area_medium,60.80148315429688
+job1,B40-C10,B oracle: U4,1,3,area_large,70.187744140625
+job1,B40-C10,B oracle: U4,1,3,not_largest,65.67005157470703
+job1,B40-C10,B oracle: U4,1,3,all,76.99948120117188
+job1,B40-C10,B oracle: G,1,4,area_small,29.23530960083008
+job1,B40-C10,B oracle: G,1,4,area_medium,57.71218490600586
+job1,B40-C10,B oracle: G,1,4,area_large,71.72685241699219
+job1,B40-C10,B oracle: G,1,4,not_largest,62.59673690795898
+job1,B40-C10,B oracle: G,1,4,all,75.76886749267578
+job1,B40-C10,B oracle: L,1,4,area_small,27.90114021301269
+job1,B40-C10,B oracle: L,1,4,area_medium,59.16534805297852
+job1,B40-C10,B oracle: L,1,4,area_large,65.88021850585938
+job1,B40-C10,B oracle: L,1,4,not_largest,63.32080459594727
+job1,B40-C10,B oracle: L,1,4,all,74.3974838256836
+job1,B40-C10,B oracle: U4,1,4,area_small,30.017221450805664
+job1,B40-C10,B oracle: U4,1,4,area_medium,61.56605529785156
+job1,B40-C10,B oracle: U4,1,4,area_large,71.3843994140625
+job1,B40-C10,B oracle: U4,1,4,not_largest,65.94355010986328
+job1,B40-C10,B oracle: U4,1,4,all,77.3873519897461
+job1,B40-C10,B oracle: G,2,0,area_small,29.407501220703125
+job1,B40-C10,B oracle: G,2,0,area_medium,60.9445915222168
+job1,B40-C10,B oracle: G,2,0,area_large,74.85893249511719
+job1,B40-C10,B oracle: G,2,0,not_largest,64.34724426269531
+job1,B40-C10,B oracle: G,2,0,all,78.7348861694336
+job1,B40-C10,B oracle: L,2,0,area_small,28.861713409423828
+job1,B40-C10,B oracle: L,2,0,area_medium,64.69335174560547
+job1,B40-C10,B oracle: L,2,0,area_large,71.78594970703125
+job1,B40-C10,B oracle: L,2,0,not_largest,66.81979370117188
+job1,B40-C10,B oracle: L,2,0,all,79.01202392578125
+job1,B40-C10,B oracle: U4,2,0,area_small,29.772165298461918
+job1,B40-C10,B oracle: U4,2,0,area_medium,65.85530853271484
+job1,B40-C10,B oracle: U4,2,0,area_large,75.43162536621094
+job1,B40-C10,B oracle: U4,2,0,not_largest,68.56311798095703
+job1,B40-C10,B oracle: U4,2,0,all,80.72665405273438
+job1,B40-C10,B oracle: G,2,1,area_small,27.99921989440918
+job1,B40-C10,B oracle: G,2,1,area_medium,59.15683364868164
+job1,B40-C10,B oracle: G,2,1,area_large,73.54696655273438
+job1,B40-C10,B oracle: G,2,1,not_largest,63.36467361450195
+job1,B40-C10,B oracle: G,2,1,all,77.3719482421875
+job1,B40-C10,B oracle: L,2,1,area_small,27.489761352539062
+job1,B40-C10,B oracle: L,2,1,area_medium,62.5976448059082
+job1,B40-C10,B oracle: L,2,1,area_large,69.31378936767578
+job1,B40-C10,B oracle: L,2,1,not_largest,65.2134017944336
+job1,B40-C10,B oracle: L,2,1,all,77.06926727294922
+job1,B40-C10,B oracle: U4,2,1,area_small,28.583919525146484
+job1,B40-C10,B oracle: U4,2,1,area_medium,63.37487030029297
+job1,B40-C10,B oracle: U4,2,1,area_large,73.84387969970703
+job1,B40-C10,B oracle: U4,2,1,not_largest,67.00061798095703
+job1,B40-C10,B oracle: U4,2,1,all,79.09789276123047
+job1,B40-C10,B oracle: G,2,2,area_small,28.832239151000977
+job1,B40-C10,B oracle: G,2,2,area_medium,58.421016693115234
+job1,B40-C10,B oracle: G,2,2,area_large,71.90565490722656
+job1,B40-C10,B oracle: G,2,2,not_largest,63.73574066162109
+job1,B40-C10,B oracle: G,2,2,all,77.0877685546875
+job1,B40-C10,B oracle: L,2,2,area_small,27.7331657409668
+job1,B40-C10,B oracle: L,2,2,area_medium,60.72086715698242
+job1,B40-C10,B oracle: L,2,2,area_large,67.58476257324219
+job1,B40-C10,B oracle: L,2,2,not_largest,64.81635284423828
+job1,B40-C10,B oracle: L,2,2,all,76.21904754638672
+job1,B40-C10,B oracle: U4,2,2,area_small,29.76787376403809
+job1,B40-C10,B oracle: U4,2,2,area_medium,62.37094879150391
+job1,B40-C10,B oracle: U4,2,2,area_large,72.3823013305664
+job1,B40-C10,B oracle: U4,2,2,not_largest,67.20037078857422
+job1,B40-C10,B oracle: U4,2,2,all,78.95240020751953
+job1,B40-C10,B oracle: G,2,3,area_small,29.997154235839844
+job1,B40-C10,B oracle: G,2,3,area_medium,57.30509185791016
+job1,B40-C10,B oracle: G,2,3,area_large,70.69271087646484
+job1,B40-C10,B oracle: G,2,3,not_largest,62.960182189941406
+job1,B40-C10,B oracle: G,2,3,all,75.7528305053711
+job1,B40-C10,B oracle: L,2,3,area_small,28.639232635498047
+job1,B40-C10,B oracle: L,2,3,area_medium,58.93160629272461
+job1,B40-C10,B oracle: L,2,3,area_large,65.10890197753906
+job1,B40-C10,B oracle: L,2,3,not_largest,63.41087341308594
+job1,B40-C10,B oracle: L,2,3,all,74.28945922851562
+job1,B40-C10,B oracle: U4,2,3,area_small,30.622774124145508
+job1,B40-C10,B oracle: U4,2,3,area_medium,60.93708801269531
+job1,B40-C10,B oracle: U4,2,3,area_large,70.77154541015625
+job1,B40-C10,B oracle: U4,2,3,not_largest,65.93585205078125
+job1,B40-C10,B oracle: U4,2,3,all,77.27659606933594
+job1,B40-C10,B oracle: G,2,4,area_small,29.27173614501953
+job1,B40-C10,B oracle: G,2,4,area_medium,57.7138671875
+job1,B40-C10,B oracle: G,2,4,area_large,71.73692321777344
+job1,B40-C10,B oracle: G,2,4,not_largest,62.599700927734375
+job1,B40-C10,B oracle: G,2,4,all,75.76972198486328
+job1,B40-C10,B oracle: L,2,4,area_small,27.901121139526367
+job1,B40-C10,B oracle: L,2,4,area_medium,59.16537094116211
+job1,B40-C10,B oracle: L,2,4,area_large,65.88021850585938
+job1,B40-C10,B oracle: L,2,4,not_largest,63.32081604003906
+job1,B40-C10,B oracle: L,2,4,all,74.39749145507812
+job1,B40-C10,B oracle: U4,2,4,area_small,29.960023880004883
+job1,B40-C10,B oracle: U4,2,4,area_medium,61.05961608886719
+job1,B40-C10,B oracle: U4,2,4,area_large,71.30184173583984
+job1,B40-C10,B oracle: U4,2,4,not_largest,65.6650390625
+job1,B40-C10,B oracle: U4,2,4,all,77.24335479736328
+job1,B40-C10,A one-shot: G,0,0,area_small,28.432205200195312
+job1,B40-C10,A one-shot: G,0,0,area_medium,60.10848236083984
+job1,B40-C10,A one-shot: G,0,0,area_large,74.57002258300781
+job1,B40-C10,A one-shot: G,0,0,not_largest,63.53963470458984
+job1,B40-C10,A one-shot: G,0,0,all,78.24813079833984
+job1,B40-C10,A one-shot: L,0,0,area_small,28.305322647094727
+job1,B40-C10,A one-shot: L,0,0,area_medium,64.54080200195312
+job1,B40-C10,A one-shot: L,0,0,area_large,71.90472412109375
+job1,B40-C10,A one-shot: L,0,0,not_largest,66.58333587646484
+job1,B40-C10,A one-shot: L,0,0,all,78.54923248291016
+job1,B40-C10,A one-shot: U4,0,0,area_small,29.321855545043945
+job1,B40-C10,A one-shot: U4,0,0,area_medium,65.51869201660156
+job1,B40-C10,A one-shot: U4,0,0,area_large,75.61872863769531
+job1,B40-C10,A one-shot: U4,0,0,not_largest,68.36964416503906
+job1,B40-C10,A one-shot: U4,0,0,all,80.44709014892578
+job1,B40-C10,A one-shot: G,1,0,area_small,28.427528381347656
+job1,B40-C10,A one-shot: G,1,0,area_medium,60.10442352294922
+job1,B40-C10,A one-shot: G,1,0,area_large,74.57421112060547
+job1,B40-C10,A one-shot: G,1,0,not_largest,63.53741836547852
+job1,B40-C10,A one-shot: G,1,0,all,78.246337890625
+job1,B40-C10,A one-shot: L,1,0,area_small,28.30513381958008
+job1,B40-C10,A one-shot: L,1,0,area_medium,64.54168701171875
+job1,B40-C10,A one-shot: L,1,0,area_large,71.90501403808594
+job1,B40-C10,A one-shot: L,1,0,not_largest,66.5838851928711
+job1,B40-C10,A one-shot: L,1,0,all,78.54962921142578
+job1,B40-C10,A one-shot: U4,1,0,area_small,29.24272918701172
+job1,B40-C10,A one-shot: U4,1,0,area_medium,65.3018569946289
+job1,B40-C10,A one-shot: U4,1,0,area_large,75.58434295654297
+job1,B40-C10,A one-shot: U4,1,0,not_largest,68.15105438232422
+job1,B40-C10,A one-shot: U4,1,0,all,80.37059020996094
+job1,B40-C10,A one-shot: G,2,0,area_small,28.435495376586918
+job1,B40-C10,A one-shot: G,2,0,area_medium,60.10532379150391
+job1,B40-C10,A one-shot: G,2,0,area_large,74.56559753417969
+job1,B40-C10,A one-shot: G,2,0,not_largest,63.53689956665039
+job1,B40-C10,A one-shot: G,2,0,all,78.24552917480469
+job1,B40-C10,A one-shot: L,2,0,area_small,28.30509757995605
+job1,B40-C10,A one-shot: L,2,0,area_medium,64.54173278808594
+job1,B40-C10,A one-shot: L,2,0,area_large,71.90498352050781
+job1,B40-C10,A one-shot: L,2,0,not_largest,66.58390808105469
+job1,B40-C10,A one-shot: L,2,0,all,78.54961395263672
+job1,B40-C10,A one-shot: U4,2,0,area_small,29.281190872192383
+job1,B40-C10,A one-shot: U4,2,0,area_medium,65.29289245605469
+job1,B40-C10,A one-shot: U4,2,0,area_large,75.59562683105469
+job1,B40-C10,A one-shot: U4,2,0,not_largest,68.16337585449219
+job1,B40-C10,A one-shot: U4,2,0,all,80.37925720214844
+job1,B40-C10,A one-shot: G,0,1,area_small,28.421062469482425
+job1,B40-C10,A one-shot: G,0,1,area_medium,58.95413589477539
+job1,B40-C10,A one-shot: G,0,1,area_large,73.28390502929688
+job1,B40-C10,A one-shot: G,0,1,not_largest,63.38232803344727
+job1,B40-C10,A one-shot: G,0,1,all,77.36892700195312
+job1,B40-C10,A one-shot: L,0,1,area_small,27.81110382080078
+job1,B40-C10,A one-shot: L,0,1,area_medium,62.961463928222656
+job1,B40-C10,A one-shot: L,0,1,area_large,69.54193115234375
+job1,B40-C10,A one-shot: L,0,1,not_largest,65.7781982421875
+job1,B40-C10,A one-shot: L,0,1,all,77.20124816894531
+job1,B40-C10,A one-shot: U4,0,1,area_small,29.01817321777344
+job1,B40-C10,A one-shot: U4,0,1,area_medium,63.63346099853516
+job1,B40-C10,A one-shot: U4,0,1,area_large,73.83523559570312
+job1,B40-C10,A one-shot: U4,0,1,not_largest,67.54852294921875
+job1,B40-C10,A one-shot: U4,0,1,all,79.283935546875
+job1,B40-C10,A one-shot: G,1,1,area_small,28.41852569580078
+job1,B40-C10,A one-shot: G,1,1,area_medium,58.94834899902344
+job1,B40-C10,A one-shot: G,1,1,area_large,73.28668975830078
+job1,B40-C10,A one-shot: G,1,1,not_largest,63.37895965576172
+job1,B40-C10,A one-shot: G,1,1,all,77.36746215820312
+job1,B40-C10,A one-shot: L,1,1,area_small,27.8110294342041
+job1,B40-C10,A one-shot: L,1,1,area_medium,62.9620246887207
+job1,B40-C10,A one-shot: L,1,1,area_large,69.54212951660156
+job1,B40-C10,A one-shot: L,1,1,not_largest,65.77854919433594
+job1,B40-C10,A one-shot: L,1,1,all,77.20149230957031
+job1,B40-C10,A one-shot: U4,1,1,area_small,28.98166275024414
+job1,B40-C10,A one-shot: U4,1,1,area_medium,63.509708404541016
+job1,B40-C10,A one-shot: U4,1,1,area_large,73.85725402832031
+job1,B40-C10,A one-shot: U4,1,1,not_largest,67.38912200927734
+job1,B40-C10,A one-shot: U4,1,1,all,79.22733306884766
+job1,B40-C10,A one-shot: G,2,1,area_small,28.42450714111328
+job1,B40-C10,A one-shot: G,2,1,area_medium,58.94878387451172
+job1,B40-C10,A one-shot: G,2,1,area_large,73.2806396484375
+job1,B40-C10,A one-shot: G,2,1,not_largest,63.381229400634766
+job1,B40-C10,A one-shot: G,2,1,all,77.36749267578125
+job1,B40-C10,A one-shot: L,2,1,area_small,27.81100273132324
+job1,B40-C10,A one-shot: L,2,1,area_medium,62.96210479736328
+job1,B40-C10,A one-shot: L,2,1,area_large,69.54210662841797
+job1,B40-C10,A one-shot: L,2,1,not_largest,65.7785873413086
+job1,B40-C10,A one-shot: L,2,1,all,77.20150756835938
+job1,B40-C10,A one-shot: U4,2,1,area_small,28.99555206298828
+job1,B40-C10,A one-shot: U4,2,1,area_medium,63.45521926879883
+job1,B40-C10,A one-shot: U4,2,1,area_large,73.9081802368164
+job1,B40-C10,A one-shot: U4,2,1,not_largest,67.39569854736328
+job1,B40-C10,A one-shot: U4,2,1,all,79.23780822753906
+job1,B40-C10,A one-shot: G,0,2,area_small,29.41488075256348
+job1,B40-C10,A one-shot: G,0,2,area_medium,58.32589721679688
+job1,B40-C10,A one-shot: G,0,2,area_large,71.7997817993164
+job1,B40-C10,A one-shot: G,0,2,not_largest,63.78467559814453
+job1,B40-C10,A one-shot: G,0,2,all,77.11534118652344
+job1,B40-C10,A one-shot: L,0,2,area_small,28.175064086914062
+job1,B40-C10,A one-shot: L,0,2,area_medium,61.35144805908203
+job1,B40-C10,A one-shot: L,0,2,area_large,67.83440399169922
+job1,B40-C10,A one-shot: L,0,2,not_largest,65.37948608398438
+job1,B40-C10,A one-shot: L,0,2,all,76.45167541503906
+job1,B40-C10,A one-shot: U4,0,2,area_small,29.854293823242188
+job1,B40-C10,A one-shot: U4,0,2,area_medium,62.50164031982422
+job1,B40-C10,A one-shot: U4,0,2,area_large,72.26902770996094
+job1,B40-C10,A one-shot: U4,0,2,not_largest,67.48336791992188
+job1,B40-C10,A one-shot: U4,0,2,all,78.94476318359375
+job1,B40-C10,A one-shot: G,1,2,area_small,29.41258811950684
+job1,B40-C10,A one-shot: G,1,2,area_medium,58.3221549987793
+job1,B40-C10,A one-shot: G,1,2,area_large,71.8038330078125
+job1,B40-C10,A one-shot: G,1,2,not_largest,63.782318115234375
+job1,B40-C10,A one-shot: G,1,2,all,77.1143569946289
+job1,B40-C10,A one-shot: L,1,2,area_small,28.175037384033203
+job1,B40-C10,A one-shot: L,1,2,area_medium,61.35192489624024
+job1,B40-C10,A one-shot: L,1,2,area_large,67.8345947265625
+job1,B40-C10,A one-shot: L,1,2,not_largest,65.37975311279297
+job1,B40-C10,A one-shot: L,1,2,all,76.45184326171875
+job1,B40-C10,A one-shot: U4,1,2,area_small,29.822933197021484
+job1,B40-C10,A one-shot: U4,1,2,area_medium,62.410491943359375
+job1,B40-C10,A one-shot: U4,1,2,area_large,72.28557586669922
+job1,B40-C10,A one-shot: U4,1,2,not_largest,67.36124420166016
+job1,B40-C10,A one-shot: U4,1,2,all,78.90999603271484
+job1,B40-C10,A one-shot: G,2,2,area_small,29.42040634155273
+job1,B40-C10,A one-shot: G,2,2,area_medium,58.3175048828125
+job1,B40-C10,A one-shot: G,2,2,area_large,71.79724884033203
+job1,B40-C10,A one-shot: G,2,2,not_largest,63.78291702270508
+job1,B40-C10,A one-shot: G,2,2,all,77.11345672607422
+job1,B40-C10,A one-shot: L,2,2,area_small,28.17501640319824
+job1,B40-C10,A one-shot: L,2,2,area_medium,61.35198974609375
+job1,B40-C10,A one-shot: L,2,2,area_large,67.83451080322266
+job1,B40-C10,A one-shot: L,2,2,not_largest,65.37972259521484
+job1,B40-C10,A one-shot: L,2,2,all,76.45178985595703
+job1,B40-C10,A one-shot: U4,2,2,area_small,29.851547241210938
+job1,B40-C10,A one-shot: U4,2,2,area_medium,62.36534118652344
+job1,B40-C10,A one-shot: U4,2,2,area_large,72.31289672851562
+job1,B40-C10,A one-shot: U4,2,2,not_largest,67.36119079589844
+job1,B40-C10,A one-shot: U4,2,2,all,78.90727996826172
+job1,B40-C10,A one-shot: G,0,3,area_small,30.34530258178711
+job1,B40-C10,A one-shot: G,0,3,area_medium,57.45554733276367
+job1,B40-C10,A one-shot: G,0,3,area_large,70.65180969238281
+job1,B40-C10,A one-shot: G,0,3,not_largest,63.04378509521485
+job1,B40-C10,A one-shot: G,0,3,all,75.81661987304688
+job1,B40-C10,A one-shot: L,0,3,area_small,28.87432861328125
+job1,B40-C10,A one-shot: L,0,3,area_medium,59.5323371887207
+job1,B40-C10,A one-shot: L,0,3,area_large,65.49430084228516
+job1,B40-C10,A one-shot: L,0,3,not_largest,63.90316009521485
+job1,B40-C10,A one-shot: L,0,3,all,74.51432800292969
+job1,B40-C10,A one-shot: U4,0,3,area_small,30.75831794738769
+job1,B40-C10,A one-shot: U4,0,3,area_medium,61.33355331420898
+job1,B40-C10,A one-shot: U4,0,3,area_large,70.92587280273438
+job1,B40-C10,A one-shot: U4,0,3,not_largest,66.3957290649414
+job1,B40-C10,A one-shot: U4,0,3,all,77.52117156982422
+job1,B40-C10,A one-shot: G,1,3,area_small,30.343469619750977
+job1,B40-C10,A one-shot: G,1,3,area_medium,57.45200347900391
+job1,B40-C10,A one-shot: G,1,3,area_large,70.65428161621094
+job1,B40-C10,A one-shot: G,1,3,not_largest,63.041465759277344
+job1,B40-C10,A one-shot: G,1,3,all,75.815185546875
+job1,B40-C10,A one-shot: L,1,3,area_small,28.87423324584961
+job1,B40-C10,A one-shot: L,1,3,area_medium,59.53291702270508
+job1,B40-C10,A one-shot: L,1,3,area_large,65.49443817138672
+job1,B40-C10,A one-shot: L,1,3,not_largest,63.903438568115234
+job1,B40-C10,A one-shot: L,1,3,all,74.51451110839844
+job1,B40-C10,A one-shot: U4,1,3,area_small,30.708017349243164
+job1,B40-C10,A one-shot: U4,1,3,area_medium,61.236106872558594
+job1,B40-C10,A one-shot: U4,1,3,area_large,70.90048217773438
+job1,B40-C10,A one-shot: U4,1,3,not_largest,66.26900482177734
+job1,B40-C10,A one-shot: U4,1,3,all,77.46209716796875
+job1,B40-C10,A one-shot: G,2,3,area_small,30.34992790222168
+job1,B40-C10,A one-shot: G,2,3,area_medium,57.44847106933594
+job1,B40-C10,A one-shot: G,2,3,area_large,70.65048217773438
+job1,B40-C10,A one-shot: G,2,3,not_largest,63.04200744628906
+job1,B40-C10,A one-shot: G,2,3,all,75.81396484375
+job1,B40-C10,A one-shot: L,2,3,area_small,28.874223709106445
+job1,B40-C10,A one-shot: L,2,3,area_medium,59.5329704284668
+job1,B40-C10,A one-shot: L,2,3,area_large,65.4943618774414
+job1,B40-C10,A one-shot: L,2,3,not_largest,63.90341567993164
+job1,B40-C10,A one-shot: L,2,3,all,74.51447296142578
+job1,B40-C10,A one-shot: U4,2,3,area_small,30.698875427246094
+job1,B40-C10,A one-shot: U4,2,3,area_medium,61.1264762878418
+job1,B40-C10,A one-shot: U4,2,3,area_large,70.90132141113281
+job1,B40-C10,A one-shot: U4,2,3,not_largest,66.22095489501953
+job1,B40-C10,A one-shot: U4,2,3,all,77.41632080078125
+job1,B40-C10,A one-shot: G,0,4,area_small,29.531436920166016
+job1,B40-C10,A one-shot: G,0,4,area_medium,57.97141647338867
+job1,B40-C10,A one-shot: G,0,4,area_large,72.12785339355469
+job1,B40-C10,A one-shot: G,0,4,not_largest,62.838661193847656
+job1,B40-C10,A one-shot: G,0,4,all,75.959228515625
+job1,B40-C10,A one-shot: L,0,4,area_small,28.283315658569336
+job1,B40-C10,A one-shot: L,0,4,area_medium,60.01549911499024
+job1,B40-C10,A one-shot: L,0,4,area_large,66.79259490966797
+job1,B40-C10,A one-shot: L,0,4,not_largest,64.0123519897461
+job1,B40-C10,A one-shot: L,0,4,all,74.91641998291016
+job1,B40-C10,A one-shot: U4,0,4,area_small,30.174266815185547
+job1,B40-C10,A one-shot: U4,0,4,area_medium,62.01938247680664
+job1,B40-C10,A one-shot: U4,0,4,area_large,72.58860778808594
+job1,B40-C10,A one-shot: U4,0,4,not_largest,66.52613067626953
+job1,B40-C10,A one-shot: U4,0,4,all,77.9019546508789
+job1,B40-C10,A one-shot: G,1,4,area_small,29.530668258666992
+job1,B40-C10,A one-shot: G,1,4,area_medium,57.96913528442383
+job1,B40-C10,A one-shot: G,1,4,area_large,72.12948608398438
+job1,B40-C10,A one-shot: G,1,4,not_largest,62.83727264404297
+job1,B40-C10,A one-shot: G,1,4,all,75.95826721191406
+job1,B40-C10,A one-shot: L,1,4,area_small,28.283700942993164
+job1,B40-C10,A one-shot: L,1,4,area_medium,60.0158805847168
+job1,B40-C10,A one-shot: L,1,4,area_large,66.79273986816406
+job1,B40-C10,A one-shot: L,1,4,not_largest,64.01277923583984
+job1,B40-C10,A one-shot: L,1,4,all,74.91677856445312
+job1,B40-C10,A one-shot: U4,1,4,area_small,30.15121841430664
+job1,B40-C10,A one-shot: U4,1,4,area_medium,61.98251724243164
+job1,B40-C10,A one-shot: U4,1,4,area_large,72.5645980834961
+job1,B40-C10,A one-shot: U4,1,4,not_largest,66.44337463378906
+job1,B40-C10,A one-shot: U4,1,4,all,77.86835479736328
+job1,B40-C10,A one-shot: G,2,4,area_small,29.536231994628903
+job1,B40-C10,A one-shot: G,2,4,area_medium,57.96497344970703
+job1,B40-C10,A one-shot: G,2,4,area_large,72.12642669677734
+job1,B40-C10,A one-shot: G,2,4,not_largest,62.8387451171875
+job1,B40-C10,A one-shot: G,2,4,all,75.95735931396484
+job1,B40-C10,A one-shot: L,2,4,area_small,28.2836971282959
+job1,B40-C10,A one-shot: L,2,4,area_medium,60.01593017578125
+job1,B40-C10,A one-shot: L,2,4,area_large,66.79266357421875
+job1,B40-C10,A one-shot: L,2,4,not_largest,64.01275634765625
+job1,B40-C10,A one-shot: L,2,4,all,74.91675567626953
+job1,B40-C10,A one-shot: U4,2,4,area_small,30.129119873046875
+job1,B40-C10,A one-shot: U4,2,4,area_medium,61.84185791015625
+job1,B40-C10,A one-shot: U4,2,4,area_large,72.56727600097656
+job1,B40-C10,A one-shot: U4,2,4,not_largest,66.37140655517578
+job1,B40-C10,A one-shot: U4,2,4,all,77.81065368652344

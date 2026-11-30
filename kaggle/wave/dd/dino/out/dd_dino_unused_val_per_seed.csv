@@ -1,0 +1,271 @@
+protocol,method,seed,group,mAP
+B40-C10,G-naive,0,area_small,29.91044807434082
+B40-C10,G-naive,0,area_medium,64.0342788696289
+B40-C10,G-naive,0,area_large,83.31018829345703
+B40-C10,G-naive,0,not_largest,66.84550476074219
+B40-C10,G-naive,0,all,79.83380889892578
+B40-C10,G-dedup,0,area_small,33.23003387451172
+B40-C10,G-dedup,0,area_medium,67.13148498535156
+B40-C10,G-dedup,0,area_large,81.58203887939453
+B40-C10,G-dedup,0,not_largest,69.67133331298828
+B40-C10,G-dedup,0,all,81.13710021972656
+B40-C10,L-cl,0,area_small,32.027164459228516
+B40-C10,L-cl,0,area_medium,65.16455078125
+B40-C10,L-cl,0,area_large,69.33538055419922
+B40-C10,L-cl,0,not_largest,67.9757308959961
+B40-C10,L-cl,0,all,77.55587768554688
+B40-C10,U4-cl[G-naive],0,area_small,33.25138854980469
+B40-C10,U4-cl[G-naive],0,area_medium,69.32161712646484
+B40-C10,U4-cl[G-naive],0,area_large,82.74591827392578
+B40-C10,U4-cl[G-naive],0,not_largest,71.58349609375
+B40-C10,U4-cl[G-naive],0,all,82.29724884033203
+B40-C10,U4-cl[G-dedup],0,area_small,35.31203842163086
+B40-C10,U4-cl[G-dedup],0,area_medium,71.08235168457031
+B40-C10,U4-cl[G-dedup],0,area_large,80.9614028930664
+B40-C10,U4-cl[G-dedup],0,not_largest,73.06866455078125
+B40-C10,U4-cl[G-dedup],0,all,82.86239624023438
+B40-C10,G-naive,1,area_small,29.91044807434082
+B40-C10,G-naive,1,area_medium,64.0342788696289
+B40-C10,G-naive,1,area_large,83.31018829345703
+B40-C10,G-naive,1,not_largest,66.84550476074219
+B40-C10,G-naive,1,all,79.83380889892578
+B40-C10,G-dedup,1,area_small,33.23003387451172
+B40-C10,G-dedup,1,area_medium,67.13148498535156
+B40-C10,G-dedup,1,area_large,81.58203887939453
+B40-C10,G-dedup,1,not_largest,69.67133331298828
+B40-C10,G-dedup,1,all,81.13710021972656
+B40-C10,L-cl,1,area_small,32.72788619995117
+B40-C10,L-cl,1,area_medium,65.25090026855469
+B40-C10,L-cl,1,area_large,68.98294830322266
+B40-C10,L-cl,1,not_largest,68.22754669189453
+B40-C10,L-cl,1,all,77.67117309570312
+B40-C10,U4-cl[G-naive],1,area_small,33.892494201660156
+B40-C10,U4-cl[G-naive],1,area_medium,69.55182647705078
+B40-C10,U4-cl[G-naive],1,area_large,82.8456039428711
+B40-C10,U4-cl[G-naive],1,not_largest,71.9295654296875
+B40-C10,U4-cl[G-naive],1,all,82.5545654296875
+B40-C10,U4-cl[G-dedup],1,area_small,35.81231689453125
+B40-C10,U4-cl[G-dedup],1,area_medium,71.29548645019531
+B40-C10,U4-cl[G-dedup],1,area_large,81.09162139892578
+B40-C10,U4-cl[G-dedup],1,not_largest,73.39427947998047
+B40-C10,U4-cl[G-dedup],1,all,83.08885955810547
+B40-C10,G-naive,2,area_small,29.898771286010742
+B40-C10,G-naive,2,area_medium,64.02052307128906
+B40-C10,G-naive,2,area_large,83.34449005126953
+B40-C10,G-naive,2,not_largest,66.83151245117188
+B40-C10,G-naive,2,all,79.82139587402344
+B40-C10,G-dedup,2,area_small,33.226898193359375
+B40-C10,G-dedup,2,area_medium,67.13719177246094
+B40-C10,G-dedup,2,area_large,81.61647033691406
+B40-C10,G-dedup,2,not_largest,69.67845916748047
+B40-C10,G-dedup,2,all,81.13715362548828
+B40-C10,L-cl,2,area_small,32.72788619995117
+B40-C10,L-cl,2,area_medium,65.25090789794922
+B40-C10,L-cl,2,area_large,68.98295593261719
+B40-C10,L-cl,2,not_largest,68.22754669189453
+B40-C10,L-cl,2,all,77.67117309570312
+B40-C10,U4-cl[G-naive],2,area_small,33.67228698730469
+B40-C10,U4-cl[G-naive],2,area_medium,69.40674591064453
+B40-C10,U4-cl[G-naive],2,area_large,82.89464569091797
+B40-C10,U4-cl[G-naive],2,not_largest,71.80455780029297
+B40-C10,U4-cl[G-naive],2,all,82.43848419189453
+B40-C10,U4-cl[G-dedup],2,area_small,35.61738204956055
+B40-C10,U4-cl[G-dedup],2,area_medium,71.04447174072266
+B40-C10,U4-cl[G-dedup],2,area_large,81.08386993408203
+B40-C10,U4-cl[G-dedup],2,not_largest,73.25469970703125
+B40-C10,U4-cl[G-dedup],2,all,82.96659851074219
+B0-C10,G-naive,0,area_small,29.300052642822266
+B0-C10,G-naive,0,area_medium,62.99945831298828
+B0-C10,G-naive,0,area_large,83.16154479980469
+B0-C10,G-naive,0,not_largest,65.89080810546875
+B0-C10,G-naive,0,all,79.306396484375
+B0-C10,G-dedup,0,area_small,33.23003387451172
+B0-C10,G-dedup,0,area_medium,67.13148498535156
+B0-C10,G-dedup,0,area_large,81.58203887939453
+B0-C10,G-dedup,0,not_largest,69.67133331298828
+B0-C10,G-dedup,0,all,81.13710021972656
+B0-C10,L-cl,0,area_small,31.873065948486328
+B0-C10,L-cl,0,area_medium,64.79537963867188
+B0-C10,L-cl,0,area_large,69.44169616699219
+B0-C10,L-cl,0,not_largest,67.70587921142578
+B0-C10,L-cl,0,all,77.44967651367188
+B0-C10,U4-cl[G-naive],0,area_small,33.818904876708984
+B0-C10,U4-cl[G-naive],0,area_medium,69.4399642944336
+B0-C10,U4-cl[G-naive],0,area_large,81.59025573730469
+B0-C10,U4-cl[G-naive],0,not_largest,71.49079895019531
+B0-C10,U4-cl[G-naive],0,all,82.1385269165039
+B0-C10,U4-cl[G-dedup],0,area_small,35.27486801147461
+B0-C10,U4-cl[G-dedup],0,area_medium,70.98945617675781
+B0-C10,U4-cl[G-dedup],0,area_large,79.8700942993164
+B0-C10,U4-cl[G-dedup],0,not_largest,72.76716613769531
+B0-C10,U4-cl[G-dedup],0,all,82.57466888427734
+B0-C10,G-naive,1,area_small,29.300052642822266
+B0-C10,G-naive,1,area_medium,62.99945831298828
+B0-C10,G-naive,1,area_large,83.16154479980469
+B0-C10,G-naive,1,not_largest,65.89080810546875
+B0-C10,G-naive,1,all,79.306396484375
+B0-C10,G-dedup,1,area_small,33.23003387451172
+B0-C10,G-dedup,1,area_medium,67.13148498535156
+B0-C10,G-dedup,1,area_large,81.58203887939453
+B0-C10,G-dedup,1,not_largest,69.67133331298828
+B0-C10,G-dedup,1,all,81.13710021972656
+B0-C10,L-cl,1,area_small,32.573829650878906
+B0-C10,L-cl,1,area_medium,64.9212646484375
+B0-C10,L-cl,1,area_large,69.13749694824219
+B0-C10,L-cl,1,not_largest,67.95201110839844
+B0-C10,L-cl,1,all,77.57383728027344
+B0-C10,U4-cl[G-naive],1,area_small,34.181060791015625
+B0-C10,U4-cl[G-naive],1,area_medium,69.0221939086914
+B0-C10,U4-cl[G-naive],1,area_large,81.69088745117188
+B0-C10,U4-cl[G-naive],1,not_largest,71.56694793701172
+B0-C10,U4-cl[G-naive],1,all,82.19731903076172
+B0-C10,U4-cl[G-dedup],1,area_small,35.714908599853516
+B0-C10,U4-cl[G-dedup],1,area_medium,70.6385726928711
+B0-C10,U4-cl[G-dedup],1,area_large,79.81532287597656
+B0-C10,U4-cl[G-dedup],1,not_largest,72.8357162475586
+B0-C10,U4-cl[G-dedup],1,all,82.60269165039062
+B0-C10,G-naive,2,area_small,29.275672912597656
+B0-C10,G-naive,2,area_medium,62.97632598876953
+B0-C10,G-naive,2,area_large,83.1815414428711
+B0-C10,G-naive,2,not_largest,65.86612701416016
+B0-C10,G-naive,2,all,79.28849029541016
+B0-C10,G-dedup,2,area_small,33.226898193359375
+B0-C10,G-dedup,2,area_medium,67.13719177246094
+B0-C10,G-dedup,2,area_large,81.61647033691406
+B0-C10,G-dedup,2,not_largest,69.67845916748047
+B0-C10,G-dedup,2,all,81.13715362548828
+B0-C10,L-cl,2,area_small,32.57382583618164
+B0-C10,L-cl,2,area_medium,64.9212646484375
+B0-C10,L-cl,2,area_large,69.13749694824219
+B0-C10,L-cl,2,not_largest,67.95201110839844
+B0-C10,L-cl,2,all,77.57383728027344
+B0-C10,U4-cl[G-naive],2,area_small,34.167083740234375
+B0-C10,U4-cl[G-naive],2,area_medium,69.32904815673828
+B0-C10,U4-cl[G-naive],2,area_large,81.52538299560547
+B0-C10,U4-cl[G-naive],2,not_largest,71.67433166503906
+B0-C10,U4-cl[G-naive],2,all,82.210205078125
+B0-C10,U4-cl[G-dedup],2,area_small,35.65361404418945
+B0-C10,U4-cl[G-dedup],2,area_medium,70.91204071044922
+B0-C10,U4-cl[G-dedup],2,area_large,79.68782043457031
+B0-C10,U4-cl[G-dedup],2,not_largest,72.865966796875
+B0-C10,U4-cl[G-dedup],2,all,82.58619689941406
+B40-C10,B oracle: G,0,area_small,33.015517750786735
+B40-C10,B oracle: G,0,area_medium,66.56485837035008
+B40-C10,B oracle: G,0,area_large,81.09643038197676
+B40-C10,B oracle: G,0,not_largest,69.30868861751138
+B40-C10,B oracle: G,0,all,80.81103454786994
+B40-C10,B oracle: G,1,area_small,33.015517750786735
+B40-C10,B oracle: G,1,area_medium,66.56485837035008
+B40-C10,B oracle: G,1,area_large,81.09643038197676
+B40-C10,B oracle: G,1,not_largest,69.30868861751138
+B40-C10,B oracle: G,1,all,80.81103454786994
+B40-C10,B oracle: G,2,area_small,32.99345710913459
+B40-C10,B oracle: G,2,area_medium,66.57186996498919
+B40-C10,B oracle: G,2,area_large,81.13933646370172
+B40-C10,B oracle: G,2,not_largest,69.30584354907319
+B40-C10,B oracle: G,2,all,80.80487642217541
+B40-C10,B oracle: U4,0,area_small,35.80715696713279
+B40-C10,B oracle: U4,0,area_medium,70.67157209072101
+B40-C10,B oracle: U4,0,area_large,80.10121052965226
+B40-C10,B oracle: U4,0,not_largest,72.95634460176274
+B40-C10,B oracle: U4,0,all,82.63472321014979
+B40-C10,B oracle: U4,1,area_small,36.31841046487082
+B40-C10,B oracle: U4,1,area_medium,70.84968939555063
+B40-C10,B oracle: U4,1,area_large,80.2661351294006
+B40-C10,B oracle: U4,1,not_largest,73.22515867132398
+B40-C10,B oracle: U4,1,all,82.84256206083491
+B40-C10,B oracle: U4,2,area_small,36.123325291750064
+B40-C10,B oracle: U4,2,area_medium,70.66627069718433
+B40-C10,B oracle: U4,2,area_large,80.29441363687188
+B40-C10,B oracle: U4,2,not_largest,73.11846769499746
+B40-C10,B oracle: U4,2,all,82.73440103178767
+B0-C10,B oracle: G,0,area_small,32.95587588121059
+B0-C10,B oracle: G,0,area_medium,66.33656993249397
+B0-C10,B oracle: G,0,area_large,80.97924910630616
+B0-C10,B oracle: G,0,not_largest,69.12009991610677
+B0-C10,B oracle: G,0,all,80.6404517712854
+B0-C10,B oracle: G,1,area_small,32.95587588121059
+B0-C10,B oracle: G,1,area_medium,66.33656993249397
+B0-C10,B oracle: G,1,area_large,80.97924910630616
+B0-C10,B oracle: G,1,not_largest,69.12009991610677
+B0-C10,B oracle: G,1,all,80.6404517712854
+B0-C10,B oracle: G,2,area_small,32.94586804302403
+B0-C10,B oracle: G,2,area_medium,66.3304563770024
+B0-C10,B oracle: G,2,area_large,81.0105401886268
+B0-C10,B oracle: G,2,not_largest,69.1184439804504
+B0-C10,B oracle: G,2,all,80.6270767206773
+B0-C10,B oracle: U4,0,area_small,35.766268281678535
+B0-C10,B oracle: U4,0,area_medium,70.44765156606357
+B0-C10,B oracle: U4,0,area_large,78.54584651036983
+B0-C10,B oracle: U4,0,not_largest,72.57988404692323
+B0-C10,B oracle: U4,0,all,82.18708770733907
+B0-C10,B oracle: U4,1,area_small,36.156182825740366
+B0-C10,B oracle: U4,1,area_medium,70.12614386870123
+B0-C10,B oracle: U4,1,area_large,78.46919193679987
+B0-C10,B oracle: U4,1,not_largest,72.65420779851259
+B0-C10,B oracle: U4,1,all,82.20276969332613
+B0-C10,B oracle: U4,2,area_small,36.11047455401619
+B0-C10,B oracle: U4,2,area_medium,70.31117975773624
+B0-C10,B oracle: U4,2,area_large,78.350741570889
+B0-C10,B oracle: U4,2,not_largest,72.6441510429811
+B0-C10,B oracle: U4,2,all,82.15570312720463
+B40-C10,A one-shot: G,0,area_small,33.230033109288684
+B40-C10,A one-shot: G,0,area_medium,67.1314859767962
+B40-C10,A one-shot: G,0,area_large,81.58203795355853
+B40-C10,A one-shot: G,0,not_largest,69.67133423029914
+B40-C10,A one-shot: G,0,all,81.13710639081148
+B40-C10,A one-shot: G,1,area_small,33.230033109288684
+B40-C10,A one-shot: G,1,area_medium,67.1314859767962
+B40-C10,A one-shot: G,1,area_large,81.58203795355853
+B40-C10,A one-shot: G,1,not_largest,69.67133423029914
+B40-C10,A one-shot: G,1,all,81.13710639081148
+B40-C10,A one-shot: G,2,area_small,33.22689610755699
+B40-C10,A one-shot: G,2,area_medium,67.13718878386851
+B40-C10,A one-shot: G,2,area_large,81.61646654016563
+B40-C10,A one-shot: G,2,not_largest,69.67845479391599
+B40-C10,A one-shot: G,2,all,81.13715464847452
+B40-C10,A one-shot: U4,0,area_small,36.02070873770033
+B40-C10,A one-shot: U4,0,area_medium,71.7207606291453
+B40-C10,A one-shot: U4,0,area_large,81.15318972089109
+B40-C10,A one-shot: U4,0,not_largest,73.69300431804083
+B40-C10,A one-shot: U4,0,all,83.15453029067737
+B40-C10,A one-shot: U4,1,area_small,36.43788180429165
+B40-C10,A one-shot: U4,1,area_medium,71.76819978950698
+B40-C10,A one-shot: U4,1,area_large,81.0688663565173
+B40-C10,A one-shot: U4,1,not_largest,73.92522614375137
+B40-C10,A one-shot: U4,1,all,83.25327519509116
+B40-C10,A one-shot: U4,2,area_small,36.383696237238645
+B40-C10,A one-shot: U4,2,area_medium,71.46763741652286
+B40-C10,A one-shot: U4,2,area_large,81.392440255213
+B40-C10,A one-shot: U4,2,not_largest,73.70038039232438
+B40-C10,A one-shot: U4,2,all,83.14878129180997
+B0-C10,A one-shot: G,0,area_small,33.230033109288684
+B0-C10,A one-shot: G,0,area_medium,67.1314859767962
+B0-C10,A one-shot: G,0,area_large,81.58203795355853
+B0-C10,A one-shot: G,0,not_largest,69.67133423029914
+B0-C10,A one-shot: G,0,all,81.13710639081148
+B0-C10,A one-shot: G,1,area_small,33.230033109288684
+B0-C10,A one-shot: G,1,area_medium,67.1314859767962
+B0-C10,A one-shot: G,1,area_large,81.58203795355853
+B0-C10,A one-shot: G,1,not_largest,69.67133423029914
+B0-C10,A one-shot: G,1,all,81.13710639081148
+B0-C10,A one-shot: G,2,area_small,33.22689610755699
+B0-C10,A one-shot: G,2,area_medium,67.13718878386851
+B0-C10,A one-shot: G,2,area_large,81.61646654016563
+B0-C10,A one-shot: G,2,not_largest,69.67845479391599
+B0-C10,A one-shot: G,2,all,81.13715464847452
+B0-C10,A one-shot: U4,0,area_small,36.02070873770033
+B0-C10,A one-shot: U4,0,area_medium,71.7207606291453
+B0-C10,A one-shot: U4,0,area_large,81.15318972089109
+B0-C10,A one-shot: U4,0,not_largest,73.69300431804083
+B0-C10,A one-shot: U4,0,all,83.15453029067737
+B0-C10,A one-shot: U4,1,area_small,36.43788180429165
+B0-C10,A one-shot: U4,1,area_medium,71.76819978950698
+B0-C10,A one-shot: U4,1,area_large,81.0688663565173
+B0-C10,A one-shot: U4,1,not_largest,73.92522614375137
+B0-C10,A one-shot: U4,1,all,83.25327519509116
+B0-C10,A one-shot: U4,2,area_small,36.383696237238645
+B0-C10,A one-shot: U4,2,area_medium,71.46763741652286
+B0-C10,A one-shot: U4,2,area_large,81.392440255213
+B0-C10,A one-shot: U4,2,not_largest,73.70038039232438
+B0-C10,A one-shot: U4,2,all,83.14878129180997
