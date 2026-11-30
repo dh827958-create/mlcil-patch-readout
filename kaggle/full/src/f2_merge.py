@@ -18,7 +18,7 @@ class guard:
         save_res(); return et is not None and et is not KeyboardInterrupt
 exec(open(f"{WORK}/f0_common.py").read())
 C = 80; GR = ["area_small", "area_medium", "area_large", "not_largest", "all"]
-R_LAM = [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0]; R_EPS = R_LAM; TOPK = [1, 3, 5, 10]; RP_DIMS = [2048, 10000] if not DRYRUN else [64, 128]
+R_LAM = [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0]; R_EPS = R_LAM; TOPK = [1, 3, 5, 10]; RP_DIMS = [2048, 10000] if not DRYRUN else [64, 256]
 B_GRID = [round(-5 + 0.25 * i, 2) for i in range(41)]; A_GRID = [0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0, 20.0]
 # ============ 1. parts: inventory checks, block statistics, features ============
 with guard("parts"):
@@ -235,7 +235,7 @@ def run_cl(prot, rule, prm):
                 A("rep", blk(rb_)); XY("naive", rb_, cls); XY("oracle", rb_, allc); CL("own", rb_, cls); CL("all", rb_, allc)
                 if dn: A("ded", blk(dn if which == "non" else dh))
             M = {"G-naive": ridge_sums(a["rep"], *x["naive"], r_l), "B: G": ridge_sums(a["rep"], *x["oracle"], r_l)}
-            L_ = {"L-cl": lweights(a["rep"], *c_["own"], learned, r_e), "B: L": lweights(a["rep"], *c_["all"], allc, r_e)}
+            L_ = {"L-cl": lweights(a["rep"], *c_["own"], learned, r_e), "B: L": lweights(a["rep"], *c_["all"], learned, r_e)}
             if dn: M["G-dedup"] = ridge_sums(a["ded"], *x["naive"], r_l); L_["L-dedup"] = lweights(a["ded"], *c_["own"], learned, r_e)
             return M, L_, (a, x, c_)
         M1, L1, _ = models(["non"])                                                # pass 1: holdout of task t unseen
@@ -252,9 +252,11 @@ def run_cl(prot, rule, prm):
         acc, xy, cl = state
         V = {m: gpred(g, VF["val_old"]) for m, g in M2.items()}; lk2 = list(L2); sv = PSET["val_old"].score([(L2[m], k) for m in lk2])
         V.update({m: s for m, s in zip(lk2, sv)})
-        for u, (g, l) in pairs.items(): V[u] = np.maximum(z(V[g], zs[g]), z(V[l], zs[l]) + b0[u])
+        V16 = {m: v.astype(np.float16).astype(np.float32) for m, v in V.items()}   # NB6 stored per-task val scores in fp16 (used only to compare with NB6)
+        for u, (g, l) in pairs.items():
+            V[u] = np.maximum(z(V[g], zs[g]), z(V[l], zs[l]) + b0[u]); V16[u] = np.maximum(z(V16[g], zs[g]), z(V16[l], zs[l]) + b0[u])
         if dn: V["U4-cl[G-dedup,L-dedup|seen]"] = np.maximum(z(V["G-dedup"], zsg), z(V["L-dedup"], zsl) + bseen)
-        T.append({"t": t, "classes": list(cls), "learned": list(learned), "n_hold": int(len(H)), "b": bt, "val_old": V, "zs": zs, "zs_seen": (zsg, zsl, bseen) if dn else None})
+        T.append({"t": t, "classes": list(cls), "learned": list(learned), "n_hold": int(len(H)), "b": bt, "val_old": V, "val_old16": V16, "zs": zs, "zs_seen": (zsg, zsl, bseen) if dn else None})
         print(f"[{rule}|{prot}] task {t}: hold {len(H)}, b={bt}", flush=True)
     return {"tasks": T, "final": {"G": M2, "L": L2}, "b0": b0, "k": k}
 def run_oneshot(non_b, hold_b, prm):
@@ -278,10 +280,10 @@ def score_final(R, setname):
 def score_A(A, setname):
     g = gpred(A["G"], VF[setname]); l = PSET[setname].score([(A["L"], A["k"])])[0]
     return {"A: G": g, "A: L": l, "A: U4": np.maximum(z(g, A["zg"]), z(l, A["zl"]) + A["b"])}
-def per_task_rows(R, prot, extra=None):
+def per_task_rows(R, prot, extra=None, key="val_old"):
     rows = []
     for rec in R["tasks"]:
-        lr = rec["learned"]; krt = EV["val_old"]["Y"][:, lr].any(1); V = dict(rec["val_old"])
+        lr = rec["learned"]; krt = EV["val_old"]["Y"][:, lr].any(1); V = dict(rec[key])
         if extra: V.update(extra)
         for m, s in V.items():
             for g, (ap, auc, nc) in evaluate(s, EV["val_old"], lr, krt).items(): rows.append({"protocol": prot, "method": m, "task": rec["t"], "group": g, "mAP": ap, "AUROC": auc, "n_classes": nc})
@@ -313,13 +315,16 @@ if MODE == "gate":
         for prot in PROT:
             if prot not in set(N6.protocol): RES["notes"].append(f"NB6 has no {prot} for this backbone: gate (a) continual compared on B40-C10 only");
             Ra = run_cl(prot, "nb6", PRM); Rb = run_cl(prot, "new", PRM)
-            ra = per_task_rows(Ra, prot, score_A(A_old, "val_old")); rb = per_task_rows(Rb, prot, score_A(A_new, "val_old"))
+            sA16 = {m: v.astype(np.float16).astype(np.float32) for m, v in score_A(A_old, "val_old").items() if m != "A: U4"}
+            sA16["A: U4"] = np.maximum(z(sA16["A: G"], A_old["zg"]), z(sA16["A: L"], A_old["zl"]) + A_old["b"])
+            r16 = per_task_rows(Ra, prot, sA16, key="val_old16"); ra = per_task_rows(Ra, prot, score_A(A_old, "val_old")); rb = per_task_rows(Rb, prot, score_A(A_new, "val_old"))
+            for r in r16: r["rule"] = "a_nb6_fp16"
             for r in ra: r["rule"] = "a_nb6"
             for r in rb: r["rule"] = "b_new"
-            ROWS += ra + rb
+            ROWS += r16 + ra + rb
         D = pd.DataFrame(ROWS); D.to_csv(f"{WORK}/gate_{BACKBONE}_per_task.csv", index=False)
         nm = {"A: G": "A one-shot: G", "A: L": "A one-shot: L", "A: U4": "A one-shot: U4", "B: G": "B oracle: G", "B: L": "B oracle: L", "B: U4": "B oracle: U4"}
-        da = D[D.rule == "a_nb6"].assign(method=lambda x: x.method.replace(nm)).merge(N6[["protocol", "method", "task", "group", "mAP"]], on=["protocol", "method", "task", "group"], suffixes=("", "_nb6"))
+        da = D[D.rule == "a_nb6_fp16"].assign(method=lambda x: x.method.replace(nm)).merge(N6[["protocol", "method", "task", "group", "mAP"]], on=["protocol", "method", "task", "group"], suffixes=("", "_nb6"))
         da["diff"] = da["mAP"] - da["mAP_nb6"]; RES["gate_a_cl_vs_NB6"] = {"rows": int(len(da)), "max_abs_diff": float(da["diff"].abs().max()),
                                                                          "by_method": da.groupby("method")["diff"].apply(lambda x: float(x.abs().max())).to_dict()}
         print("gate (a) continual vs NB6 seed 0 (old val, KRT, per task):", RES["gate_a_cl_vs_NB6"])
