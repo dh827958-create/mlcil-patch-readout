@@ -1,7 +1,7 @@
 """Build wave-1 extraction notebooks (one per new backbone): pilot 300 images -> gate -> full run, 448 px, both GPUs."""
 import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); S1 = f"{H}/../../nb1/src"
-JOBS = {"dinov2s": ("pmaiiiii", 14), "dinov3b": ("pmaiiiii", 16), "ibotb": ("nlnk1607", 16), "dino1b": ("dyhngg", 16), "siglip2b": ("emmdua", 16), "dino": ("emmdua", 14)}   # dino: re-extract DINOv2-B reg (account 1 busy)
+JOBS = {"dinov2s": ("pmaiiiii", 14), "dinov3b": ("pmaiiiii", 16), "ibotb": ("nlnk1607", 16), "dino1b": ("dyhngg", 16), "siglip2b": ("emmdua", 16), "dino": ("emmdua", 14), "sup": ("nlnk1607", 16)}   # sup: ViT-sup 448 for M1-M4 (account 2 busy); dino: re-extract DINOv2-B reg (account 1 busy)
 cell = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s}
 rd = lambda p: open(p).read()
 for bk, (own, ps) in JOBS.items():

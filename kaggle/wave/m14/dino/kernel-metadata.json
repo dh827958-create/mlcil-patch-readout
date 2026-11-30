@@ -1,0 +1,18 @@
+{
+ "id": "emmdua/mlcil-m14-dino",
+ "title": "mlcil-m14-dino",
+ "code_file": "mlcil-m14-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "emmdua/mlcil-w1-extract-dino-448"
+ ]
+}
