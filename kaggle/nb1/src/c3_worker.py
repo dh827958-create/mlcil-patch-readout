@@ -12,7 +12,21 @@ files = json.load(open(job["files"]))
 log = lambda *a: print(f"[{job['tag']}]", *a, flush=True)
 
 def make_model(fp32=False):
-    m = timm.create_model(job["model"], pretrained=not job["dryrun"], num_classes=0, **job["kw"]).eval().to(dev)
+    name = job["model"]
+    if name.startswith("ibot:"):                      # official iBOT teacher weights into the timm ViT (all keys must match)
+        import os, urllib.request
+        from timm.models.vision_transformer import checkpoint_filter_fn
+        m = timm.create_model(name[5:], pretrained=False, num_classes=0, **job["kw"])
+        if not job["dryrun"]:
+            ck = "/kaggle/working/_ibot_teacher.pth"
+            if not os.path.exists(ck): urllib.request.urlretrieve(job["ibot_url"], ck)
+            sd = torch.load(ck, map_location="cpu"); sd = sd.get("state_dict", sd)
+            sd = {k.replace("backbone.", "").replace("module.", ""): v for k, v in sd.items() if not k.startswith("head")}
+            r = m.load_state_dict(checkpoint_filter_fn(sd, m), strict=False); assert not r.missing_keys and not r.unexpected_keys, r
+        m.pretrained_cfg = dict(m.pretrained_cfg, mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))   # iBOT uses ImageNet normalisation
+        m = m.eval().to(dev)
+    else:
+        m = timm.create_model(name, pretrained=not job["dryrun"], num_classes=0, **job["kw"]).eval().to(dev)
     return m if (fp32 or not HALF) else m.half()
 
 model = make_model()
@@ -46,9 +60,10 @@ def preprocess(imgs):
 
 @torch.no_grad()
 def tokens(x, m=None):
-    t = (m or model).forward_features(x).float()           # timm applies the final norm here
+    m = m or model; tr = m.forward_features(x); t = tr.float()   # timm applies the final norm here
     assert t.shape[1] == PREFIX + (S // model.patch_embed.patch_size[0]) ** 2, t.shape
-    return t[:, 0], t[:, PREFIX:]                          # CLS, patch tokens (registers removed)
+    g = t[:, 0] if PREFIX > 0 else m.forward_head(tr, pre_logits=True).float()   # no CLS (SigLIP 2): attention-pool output
+    return g, t[:, PREFIX:]                                # global (CLS), patch tokens (registers removed)
 
 def batches():
     q = queue.Queue(maxsize=3); B = job["batch"]

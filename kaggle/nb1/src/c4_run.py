@@ -1,7 +1,9 @@
 WORKER = os.path.join(WORK, "worker_nb1.py")
 NAME, KW = BACKBONES[BACKBONE]
 if DRYRUN:  # tiny random models of the same family on CPU
-    NAME, KW = ("vit_small_patch14_reg4_dinov2", {"img_size": IMG_SIZE}) if BACKBONE == "dino" else ("vit_tiny_patch16_224", {"img_size": IMG_SIZE})
+    NAME, KW = {"dino": ("vit_small_patch14_reg4_dinov2", {"img_size": IMG_SIZE}), "dinov2s": ("vit_small_patch14_reg4_dinov2", {"img_size": IMG_SIZE}),
+                "siglip2b": ("vit_tiny_patch16_224", {"img_size": IMG_SIZE, "class_token": False, "global_pool": "map"})}.get(
+                BACKBONE, ("vit_tiny_patch16_224", {"img_size": IMG_SIZE}))
 
 def run_workers(mode, files, tag, extra=None, ngpu=N_GPU):
     """Split files in contiguous halves, one worker per GPU. Raises if any worker fails."""
@@ -9,11 +11,11 @@ def run_workers(mode, files, tag, extra=None, ngpu=N_GPU):
     for g, idx in enumerate(parts):
         if len(idx) == 0: continue
         fl = f"{WORK}/_files_{tag}_{g}.json"; json.dump([str(files[i]) for i in idx], open(fl, "w"))
-        job = dict(mode=mode, model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, files=fl,
+        job = dict(mode=mode, model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, files=fl, ibot_url=globals().get("IBOT_URL"),
                    tag=f"{tag}:g{g}", out=f"{WORK}/_out_{tag}_{g}" + (".npz" if mode == "pcafit" else ".json"),
                    row0=int(idx[0]), **(extra or {}))
         jf = f"{WORK}/_job_{tag}_{g}.json"; json.dump(job, open(jf, "w")); jobs.append(job)
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(GPU_IDS[g]), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
         p = subprocess.Popen([sys.executable, WORKER, jf], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         threading.Thread(target=lambda p=p: [print(l, end="", flush=True) for l in p.stdout], daemon=True).start()
         procs.append(p)

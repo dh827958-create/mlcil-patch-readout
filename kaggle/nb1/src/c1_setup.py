@@ -16,10 +16,18 @@ BACKBONES = {
     "dino": ("vit_base_patch14_reg4_dinov2.lvd142m", {"img_size": IMG_SIZE}),
     "sup": ("vit_base_patch16_224.augreg_in21k", {"img_size": IMG_SIZE} if IMG_SIZE != 224 else {}),
     "mae": ("vit_base_patch16_224.mae", {"img_size": IMG_SIZE} if IMG_SIZE != 224 else {}),
+    # wave 1 backbones. "global" token: CLS when the model has one (registers dropped); SigLIP 2 has no CLS -> MAP attention-pool output.
+    "dinov2s": ("vit_small_patch14_reg4_dinov2.lvd142m", {"img_size": IMG_SIZE}),
+    "dinov2l": ("vit_large_patch14_reg4_dinov2.lvd142m", {"img_size": IMG_SIZE}),
+    "dinov3b": ("vit_base_patch16_dinov3.lvd1689m", {"img_size": IMG_SIZE}),
+    "dino1b": ("vit_base_patch16_224.dino", {"img_size": IMG_SIZE}),
+    "ibotb": ("ibot:vit_base_patch16_224", {"img_size": IMG_SIZE}),          # official iBOT ViT-B/16 teacher checkpoint
+    "siglip2b": ("vit_base_patch16_siglip_224.v2_webli", {"img_size": IMG_SIZE}),
 }
-N_GPU = 2
+IBOT_URL = "https://lf3-nlp-opensource.bytetos.com/obj/nlp-opensource/archive/2022/ibot/vitb_16/checkpoint_teacher.pth"
+N_GPU = len(GPU_IDS)
 if not DRYRUN:
-    assert torch.cuda.device_count() >= 2, "need 2 GPUs (T4 x2)"
+    assert torch.cuda.device_count() >= max(GPU_IDS) + 1, f"need GPUs {GPU_IDS}"
 OUT = f"{WORK}/feats_{BACKBONE}"
 os.makedirs(OUT, exist_ok=True)
 RES = {"backbone": BACKBONE, "model": BACKBONES[BACKBONE][0], "dryrun": DRYRUN,

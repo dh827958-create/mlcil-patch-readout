@@ -1,0 +1,16 @@
+{
+ "id": "dyhngg/mlcil-w1-extract-dino1b-448",
+ "title": "mlcil-w1-extract-dino1b-448",
+ "code_file": "mlcil-w1-extract-dino1b-448.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}

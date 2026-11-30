@@ -1,0 +1,18 @@
+{
+ "id": "nlnk1607/mlcil-wave-probe",
+ "title": "mlcil-wave-probe",
+ "code_file": "wave_probe.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3",
+  "zaraks/pascal-voc-2007",
+  "jacoubreacher/obj365val",
+  "sinaaaa52608398/object365annotations"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}
