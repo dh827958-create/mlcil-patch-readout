@@ -1,0 +1,13 @@
+# never commit credentials or large binaries
+KAGGLE_ACCESS.md
+*.safetensors
+*.bin
+*.whl
+__pycache__/
+.DS_Store
+# per-image score files (~80 MB each) and features stay on Kaggle
+*val_scores.npz
+*_patch_pca.npy
+*_cls.npy
+*_meanpatch.npy
+*_lscore.npy

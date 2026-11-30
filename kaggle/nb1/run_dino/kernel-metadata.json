@@ -1,0 +1,16 @@
+{
+ "id": "anbnhphan/mlcil-nb1-feat-dino",
+ "title": "mlcil-nb1-feat-dino",
+ "code_file": "mlcil-nb1-feat-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}

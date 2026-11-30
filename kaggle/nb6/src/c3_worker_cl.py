@@ -1,0 +1,135 @@
+# Continual worker: one protocol on one GPU. usage: python worker_cl.py job.json
+# Statistics only (no image is stored or revisited):
+#   G (ridge on [CLS, mean patch]): n, sum f, sum f f^T, and per G-variant sum y, sum f y^T (centred ridge solved from sums)
+#   L (positive-only patch readout): number of patches, sum p, sum p p^T over ALL patches of every task image (global),
+#     and per class the patch sum of its positive images, accumulated only at the task that introduces the class.
+# Two passes per task (as NB4): pass 1 = previous stats + 80% of the task -> z statistics and b on the 20% holdout;
+# pass 2 = add the holdout -> final models of the task, scored on the old val.
+import sys, json, time, numpy as np, torch
+from lib_nb2 import mAP
+job = json.load(open(sys.argv[1])); cfg = job["cfg"]
+dev = torch.device("cuda" if torch.cuda.is_available() and not job["dryrun"] else "cpu")
+log = lambda *a: print(f"[{job['protocol']}{'|' + job['tag'] if job.get('tag') else ''}]", *a, flush=True)
+F = job["feats"]; M = np.load(f"{F}/meta.npz"); t0 = time.time()
+Y = M["train_labels"].astype(np.float64); N, C = Y.shape
+Ftr = torch.tensor(np.concatenate([np.load(f"{F}/train_cls.npy"), np.load(f"{F}/train_meanpatch.npy")], 1), dtype=torch.float64, device=dev)
+Fv = torch.tensor(np.concatenate([np.load(f"{F}/val_cls.npy"), np.load(f"{F}/val_meanpatch.npy")], 1), dtype=torch.float64, device=dev)
+Pm = np.load(f"{F}/train_patch_pca.npy", mmap_mode="r"); _, NP_, D = Pm.shape
+DF = Ftr.shape[1]; KMAX = max(cfg["TOPK"]); BCH = max(8, int(2 ** 27 // (NP_ * D * 4)))
+# per-image patch Gram (CPU, fp32) and patch sums: task statistics are then sums over task images
+GI = torch.zeros(N, D, D, dtype=torch.float32); PS = torch.zeros(N, D, dtype=torch.float64)
+for a in range(0, N, BCH):
+    x = torch.from_numpy(np.ascontiguousarray(Pm[a:a + BCH])).to(dev).float()
+    GI[a:a + len(x)] = torch.bmm(x.transpose(1, 2), x).cpu(); PS[a:a + len(x)] = x.sum(1).double().cpu()
+Pv = torch.from_numpy(np.ascontiguousarray(np.load(f"{F}/val_patch_pca.npy", mmap_mode="r")[:])).to(dev)   # old val patches (fp16) on GPU
+log(f"per-image Gram + val patches ready ({time.time() - t0:.0f}s), N={N}, patches/img={NP_}, D={D}")
+
+def pooled(P, W, ks):
+    """image scores for several k at once: mean of top-k of patch scores p @ W (W: D x C)."""
+    out = {k: [] for k in ks}
+    for a in range(0, P.shape[0], 256):
+        x = P[a:a + 256].to(dev).float() if P.device != dev or P.dtype != torch.float32 else P[a:a + 256]
+        top = (x @ W).topk(max(ks), dim=1).values
+        for k in ks: out[k].append(top[:, :k].mean(1))
+    return {k: torch.cat(v).cpu().numpy() for k, v in out.items()}
+def train_patches(idx):
+    return torch.from_numpy(np.ascontiguousarray(Pm[np.sort(idx)])).to(dev), np.sort(idx)
+
+class Stats:
+    def __init__(s, gvars):
+        s.n = 0; s.sf = torch.zeros(DF, dtype=torch.float64, device=dev); s.sff = torch.zeros(DF, DF, dtype=torch.float64, device=dev)
+        s.sy = {v: torch.zeros(C, dtype=torch.float64, device=dev) for v in gvars}; s.sfy = {v: torch.zeros(DF, C, dtype=torch.float64, device=dev) for v in gvars}
+        s.nP = 0; s.sp = torch.zeros(D, dtype=torch.float64); s.spp = torch.zeros(D, D, dtype=torch.float64)
+        s.cps = torch.zeros(C, D, dtype=torch.float64); s.cn = torch.zeros(C, dtype=torch.float64)
+    def copy(s):
+        o = Stats([]); o.n, o.nP = s.n, s.nP
+        for k in ["sf", "sff", "sp", "spp", "cps", "cn"]: setattr(o, k, getattr(s, k).clone())
+        o.sy = {v: t.clone() for v, t in s.sy.items()}; o.sfy = {v: t.clone() for v, t in s.sfy.items()}; return o
+    def add(s, idx, ylab, pos_classes):
+        """idx: images of this task part; ylab: {gvar: (len(idx) x C) targets}; pos_classes: classes whose positive patch sums are added."""
+        ii = torch.as_tensor(idx, device=dev); f = Ftr[ii]
+        s.n += len(idx); s.sf += f.sum(0); s.sff += f.T @ f
+        for v, yv in ylab.items():
+            yt = torch.tensor(yv, dtype=torch.float64, device=dev); s.sy[v] += yt.sum(0); s.sfy[v] += f.T @ yt
+        s.nP += len(idx) * NP_; s.sp += PS[idx].sum(0)
+        for a in range(0, len(idx), 1000): s.spp += GI[idx[a:a + 1000]].sum(0).double()
+        yc = torch.tensor(Y[idx][:, pos_classes], dtype=torch.float64)          # true labels of the task's own classes
+        s.cps[pos_classes] += yc.T @ PS[idx]; s.cn[pos_classes] += yc.sum(0)
+    def merge(s, o):
+        s.n += o.n; s.nP += o.nP
+        for k in ["sf", "sff", "sp", "spp", "cps", "cn"]: setattr(s, k, getattr(s, k) + getattr(o, k))
+        for v in s.sy: s.sy[v] = s.sy[v] + o.sy[v]; s.sfy[v] = s.sfy[v] + o.sfy[v]
+        return s
+    def G(s, v, r):
+        mu = s.sf / s.n; Gc = s.sff - s.n * torch.outer(mu, mu); yb = s.sy[v] / s.n; XtY = s.sfy[v] - s.n * torch.outer(mu, yb)
+        W = torch.linalg.solve(Gc + r * torch.trace(Gc) / DF * torch.eye(DF, dtype=Gc.dtype, device=dev), XtY)
+        return lambda f: ((f - mu) @ W + yb).cpu().numpy()
+    def L(s, r, classes):
+        mu = s.sp / s.nP; S = s.spp / s.nP - torch.outer(mu, mu); W = torch.zeros(D, C, dtype=torch.float64)
+        muc = s.cps[classes] / (NP_ * s.cn[classes].clamp(min=1))[:, None]
+        W[:, classes] = torch.linalg.solve(S + r * torch.trace(S) / D * torch.eye(D, dtype=S.dtype), (muc - mu).T)
+        return W.float().to(dev)
+
+def run(tasks, seed, prm, oracle=False, order_tag=""):
+    """one seed, one task order. oracle=True: every task image carries ALL its labels (reference, no missing labels)."""
+    GV = ["naive"] + [f"pl{t}" for t in cfg["PL_THRESHOLDS"]] if not oracle else ["oracle"]
+    st = Stats(GV); learned = []; out = {"tasks": []}; prevG = {}
+    rs = np.random.RandomState(5000 + seed)
+    for t, cls in enumerate(tasks):
+        tidx = np.where(Y[:, cls].any(1))[0]                                    # KRT: image in task if it has any label of the task
+        perm = rs.permutation(len(tidx)); nh = int(round(cfg["HOLDOUT_FRAC"] * len(tidx)))
+        hold, fit = np.sort(tidx[perm[:nh]]), np.sort(tidx[perm[nh:]])
+        old = list(learned); learned = learned + list(cls)
+        def targets(idx):
+            ylab = {}
+            base = np.zeros((len(idx), C)); base[:, cls] = Y[idx][:, cls]       # only the task's own labels
+            for v in GV:
+                yv = base.copy()
+                if v == "oracle": yv[:, learned] = Y[idx][:, learned]
+                elif v.startswith("pl") and old:                                 # L3A-style pseudo labels for old classes
+                    thr = float(v[2:]); pr = prevG[v](Ftr[torch.as_tensor(idx, device=dev)])
+                    yv[:, old] = np.maximum(yv[:, old], (pr[:, old] > thr).astype(np.float64))
+                ylab[v] = yv
+            return ylab
+        pos_cls = learned if oracle else list(cls)
+        # ---- pass 1: previous tasks + 80% of this task -> holdout statistics ----
+        dfit = Stats(GV); dfit.add(fit, targets(fit), pos_cls); dhold = Stats(GV); dhold.add(hold, targets(hold), pos_cls)
+        s1 = st.copy().merge(dfit)
+        Ph, hs = train_patches(hold)
+        hz = {}
+        for v in GV: hz[v] = s1.G(v, prm["G_lam"])(Ftr[torch.as_tensor(hs, device=dev)])
+        hzL = pooled(Ph, s1.L(prm["L_eps"], learned), [prm["L_k"]])[prm["L_k"]]; del Ph
+        zst = {v: (hz[v].mean(0), hz[v].std(0) + 1e-8) for v in GV}; zst["L"] = (hzL.mean(0), hzL.std(0) + 1e-8)   # label-free
+        # b chosen on the holdout with the labels of THIS task's classes only
+        yh = Y[hs][:, cls]; bsel = {}
+        for v in GV:
+            zg = (hz[v] - zst[v][0]) / zst[v][1]; zl = (hzL - zst["L"][0]) / zst["L"][1]
+            g = {b: mAP(np.maximum(zg[:, cls], zl[:, cls] + b), yh) for b in cfg["B_GRID"]}; bsel[v] = max(g, key=g.get)
+        # ---- pass 2: add the holdout -> final models of task t ----
+        st.merge(dfit).merge(dhold); del dfit, dhold
+        for v in GV: prevG[v] = st.G(v, prm["G_lam"])
+        WL = st.L(prm["L_eps"], learned)
+        rec = {"t": t, "classes": cls, "n_task": int(len(tidx)), "n_hold": int(nh), "zstats": {k: [a.tolist(), b.tolist()] for k, (a, b) in zst.items()},
+               "b": bsel, "val": {v: prevG[v](Fv).astype(np.float16) for v in GV}}
+        rec["val"]["L"] = pooled(Pv, WL, [prm["L_k"]])[prm["L_k"]].astype(np.float16)
+        out["tasks"].append(rec)
+        log(f"{order_tag} seed {seed} task {t}: {len(cls)} classes, {len(tidx)} imgs (hold {nh}), b={bsel} ({time.time() - t0:.0f}s)")
+    out["final_WL"] = WL.cpu().numpy(); out["final_G"] = {}
+    for v in GV:   # final G weights for the unused-val scoring
+        mu = st.sf / st.n; Gc = st.sff - st.n * torch.outer(mu, mu); yb = st.sy[v] / st.n; XtY = st.sfy[v] - st.n * torch.outer(mu, yb)
+        W = torch.linalg.solve(Gc + prm["G_lam"] * torch.trace(Gc) / DF * torch.eye(DF, dtype=Gc.dtype, device=dev), XtY)
+        out["final_G"][v] = {"W": W.cpu().numpy(), "mu": mu.cpu().numpy(), "yb": yb.cpu().numpy()}
+    return out
+
+import pickle
+tasks = cfg["PROTOCOLS"][job["protocol"]]
+for seed in cfg["SEEDS"]:
+    prm = job["params"][str(seed)]
+    res = {"main": run(tasks, seed, prm)}
+    if job.get("oracle"): res["oracle"] = run(tasks, seed, prm, oracle=True, order_tag="oracle")
+    if seed == cfg["SEEDS"][0]:      # order-invariance check of L-cl: reversed task order -> final L weights must match
+        rv = run(tasks[::-1], seed, prm, order_tag="reversed")
+        a, b = res["main"]["final_WL"], rv["final_WL"]; res["order_check_rel_err"] = float(np.abs(a - b).max() / (np.abs(a).max() + 1e-12))
+        log("order invariance of L-cl: max rel. error", res["order_check_rel_err"])
+    pickle.dump(res, open(f"{job['out']}_seed{seed}.pkl", "wb"))
+log("done", round(time.time() - t0, 1), "s")

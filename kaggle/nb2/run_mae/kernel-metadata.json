@@ -1,0 +1,16 @@
+{
+ "id": "testing36/mlcil-nb2-gonogo-mae",
+ "title": "mlcil-nb2-gonogo-mae",
+ "code_file": "mlcil-nb2-gonogo-mae.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "kernel_sources": [
+  "testing36/mlcil-nb1-feat-mae"
+ ],
+ "competition_sources": []
+}

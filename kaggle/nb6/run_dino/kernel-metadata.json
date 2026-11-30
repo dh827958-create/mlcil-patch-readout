@@ -1,0 +1,17 @@
+{
+ "id": "anbnhphan/mlcil-nb6-continual-dino-448",
+ "title": "mlcil-nb6-continual-dino-448",
+ "code_file": "mlcil-nb6-continual-dino-448.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "kernel_sources": [
+  "anbnhphan/mlcil-nb1-feat-dino-448",
+  "anbnhphan/mlcil-nb4-union-dino-448"
+ ],
+ "competition_sources": []
+}

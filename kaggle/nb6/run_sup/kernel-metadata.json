@@ -1,0 +1,17 @@
+{
+ "id": "nguyentphan/mlcil-nb6-continual-sup-448",
+ "title": "mlcil-nb6-continual-sup-448",
+ "code_file": "mlcil-nb6-continual-sup-448.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "kernel_sources": [
+  "nguyentphan/mlcil-nb1-feat-sup-448",
+  "nguyentphan/mlcil-nb4-union-sup-448"
+ ],
+ "competition_sources": []
+}

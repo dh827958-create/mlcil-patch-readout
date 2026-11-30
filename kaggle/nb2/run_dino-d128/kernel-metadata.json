@@ -1,0 +1,16 @@
+{
+ "id": "anbnhphan/mlcil-nb2-gonogo-dino-d128",
+ "title": "mlcil-nb2-gonogo-dino-d128",
+ "code_file": "mlcil-nb2-gonogo-dino-d128.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "kernel_sources": [
+  "anbnhphan/mlcil-nb1-feat-dino"
+ ],
+ "competition_sources": []
+}

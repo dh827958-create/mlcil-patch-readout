@@ -1,0 +1,15 @@
+{
+ "id": "anbnhphan/mlcil-coco-probe",
+ "title": "mlcil-coco-probe",
+ "code_file": "mlcil_probe.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}

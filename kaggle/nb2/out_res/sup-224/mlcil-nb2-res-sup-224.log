@@ -1,0 +1,98 @@
+[{"stream_name":"stderr","time":6.23394122,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.233980515,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.010287376,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.010323631,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.010329168,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.010333438,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.564985374,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.565030162,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.565035606,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.565039403,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.623718391,"data":"torch 2.11.0+cu130 gpus 2\n"}
+,{"stream_name":"stdout","time":13.871418781,"data":"features: /kaggle/input/notebooks/nguyentphan/mlcil-nb1-feat-sup/feats_sup ['meta.npz', 'pca.npz', 'train_cls.npy', 'train_meanpatch.npy', 'train_patch_pca.npy', 'val_cls.npy', 'val_meanpatch.npy', 'val_patch_pca.npy']\n"}
+,{"stream_name":"stdout","time":14.437829684,"data":"train (20000, 80) val (10000, 80) PCA dim 256 patch dims [256]\n"}
+,{"stream_name":"stdout","time":14.449750849,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":14.462301241,"data":"Writing worker_nb2.py\n"}
+,{"stream_name":"stdout","time":15.613846732,"data":"\n"}
+,{"stream_name":"stdout","time":15.613870597,"data":"=== workers\n"}
+,{"stream_name":"stdout","time":18.739998024,"data":"/kaggle/working/worker_nb2.py:53: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":18.742018372,"data":"  yield a, torch.from_numpy(np.ascontiguousarray(arr)).to(dev).float()\n"}
+,{"stream_name":"stdout","time":20.523178251,"data":"[cls] seed 0 1_cls: dim 768 r=0.01 hold mAP 75.60  (2s)\n"}
+,{"stream_name":"stdout","time":22.972368788,"data":"[cls] seed 0 1_rp2048: dim 2048 r=0.1 hold mAP 74.81  (4s)\n"}
+,{"stream_name":"stdout","time":24.035522921,"data":"[patch] train Gram done (6s), chunk 1337, patches/img 196\n"}
+,{"stream_name":"stdout","time":25.457144456,"data":"[patch] seed 0 4_pos_topk|d256: eps=0.0001 k=3 hold mAP 73.29 (7s)\n"}
+,{"stream_name":"stdout","time":25.574789615,"data":"[patch] seed 0 4_pos_mean|d256: eps=1e-05 k=mean hold mAP 68.46 (7s)\n"}
+,{"stream_name":"stdout","time":32.802310196,"data":"[patch] seed 1 4_pos_topk|d256: eps=1e-05 k=3 hold mAP 74.18 (14s)\n"}
+,{"stream_name":"stdout","time":32.922918025,"data":"[patch] seed 1 4_pos_mean|d256: eps=1e-05 k=mean hold mAP 68.65 (14s)\n"}
+,{"stream_name":"stdout","time":34.442118893,"data":"[patch] seed 2 4_pos_topk|d256: eps=1e-07 k=3 hold mAP 72.96 (16s)\n"}
+,{"stream_name":"stdout","time":34.561588015,"data":"[patch] seed 2 4_pos_mean|d256: eps=1e-06 k=mean hold mAP 66.98 (16s)\n"}
+,{"stream_name":"stdout","time":35.061758544,"data":"[patch] done 16.6 s {}\n"}
+,{"stream_name":"stdout","time":37.555596907,"data":"[cls] seed 0 1_rp10000: dim 10000 r=1.0 hold mAP 76.22  (19s)\n"}
+,{"stream_name":"stdout","time":39.105103653,"data":"[cls] seed 0 2_cls+meanpatch: dim 1536 r=0.01 hold mAP 77.14  (21s)\n"}
+,{"stream_name":"stdout","time":39.575756118,"data":"[cls] seed 0 2b_meanpatch: dim 768 r=1e-05 hold mAP 75.66  (21s)\n"}
+,{"stream_name":"stdout","time":40.044774428,"data":"[cls] seed 1 1_cls: dim 768 r=0.001 hold mAP 75.94  (22s)\n"}
+,{"stream_name":"stdout","time":42.365594558,"data":"[cls] seed 1 1_rp2048: dim 2048 r=0.1 hold mAP 75.18  (24s)\n"}
+,{"stream_name":"stdout","time":57.249184233,"data":"[cls] seed 1 1_rp10000: dim 10000 r=1.0 hold mAP 76.60  (39s)\n"}
+,{"stream_name":"stdout","time":58.802650396,"data":"[cls] seed 1 2_cls+meanpatch: dim 1536 r=0.001 hold mAP 77.22  (40s)\n"}
+,{"stream_name":"stdout","time":59.274673096,"data":"[cls] seed 1 2b_meanpatch: dim 768 r=1e-05 hold mAP 75.75  (41s)\n"}
+,{"stream_name":"stdout","time":59.747107666,"data":"[cls] seed 2 1_cls: dim 768 r=0.001 hold mAP 74.60  (41s)\n"}
+,{"stream_name":"stdout","time":62.064582768,"data":"[cls] seed 2 1_rp2048: dim 2048 r=0.1 hold mAP 73.39  (44s)\n"}
+,{"stream_name":"stdout","time":77.797824415,"data":"[cls] seed 2 1_rp10000: dim 10000 r=1.0 hold mAP 75.30  (59s)\n"}
+,{"stream_name":"stdout","time":79.340106316,"data":"[cls] seed 2 2_cls+meanpatch: dim 1536 r=0.01 hold mAP 76.16  (61s)\n"}
+,{"stream_name":"stdout","time":79.812871178,"data":"[cls] seed 2 2b_meanpatch: dim 768 r=1e-07 hold mAP 74.67  (61s)\n"}
+,{"stream_name":"stdout","time":79.834298166,"data":"[cls] done 61.3 s {}\n"}
+,{"stream_name":"stdout","time":81.353333248,"data":"\n"}
+,{"stream_name":"stdout","time":81.353360329,"data":"=== fusion\n"}
+,{"stream_name":"stdout","time":81.768707525,"data":"seed 0 6_fuse4 d256: cls=1_rp10000 alpha=0.5 hold mAP 77.13\n"}
+,{"stream_name":"stdout","time":83.876653952,"data":"seed 0 8a d256: w_meanpatch=0.75 w_topk=0.75 hold mAP 77.16\n"}
+,{"stream_name":"stdout","time":84.077698382,"data":"seed 1 6_fuse4 d256: cls=1_rp10000 alpha=0.75 hold mAP 77.88\n"}
+,{"stream_name":"stdout","time":86.188369517,"data":"seed 1 8a d256: w_meanpatch=0.5 w_topk=1.0 hold mAP 77.65\n"}
+,{"stream_name":"stdout","time":86.396758394,"data":"seed 2 6_fuse4 d256: cls=1_rp10000 alpha=0.75 hold mAP 76.43\n"}
+,{"stream_name":"stdout","time":88.337153814,"data":"seed 2 8a d256: w_meanpatch=1.0 w_topk=0.75 hold mAP 76.29\n"}
+,{"stream_name":"stdout","time":88.337178872,"data":"\n"}
+,{"stream_name":"stdout","time":88.337183899,"data":"=== stack7\n"}
+,{"stream_name":"stdout","time":88.344351776,"data":"\n"}
+,{"stream_name":"stdout","time":88.344379771,"data":"=== evaluate\n"}
+,{"stream_name":"stdout","time":121.47978115,"data":"classes per group: {'all': 80, 'nobj_1': 65, 'nobj_2-3': 80, 'nobj_4+': 80, 'area_small': 79, 'area_medium': 80, 'area_large': 80, 'not_largest': 80}\n"}
+,{"stream_name":"stdout","time":121.479832754,"data":"group sizes: {'images': {'nobj_1': 1215, 'nobj_2-3': 3083, 'nobj_4+': 5702}, 'positive_pairs': {'area_small': 6148, 'area_medium': 9801, 'area_large': 13038, 'not_largest': 18987}}\n"}
+,{"stream_name":"stdout","time":123.247143443,"data":"\n"}
+,{"stream_name":"stdout","time":123.247166937,"data":"method                                 mAP         AUROC gain vs 2_cls+meanpatch\n"}
+,{"stream_name":"stdout","time":123.247182092,"data":"1_cls                         75.00±0.00   95.80±0.01     -1.30±0.02\n"}
+,{"stream_name":"stdout","time":123.247186591,"data":"1_rp10000                     75.53±0.04   96.07±0.03     -0.77±0.07\n"}
+,{"stream_name":"stdout","time":123.247190681,"data":"1_rp2048                      74.09±0.07   95.49±0.03     -2.22±0.07\n"}
+,{"stream_name":"stdout","time":123.247194295,"data":"2_cls+meanpatch               76.31±0.02   96.12±0.06     +0.00±0.00\n"}
+,{"stream_name":"stdout","time":123.247198065,"data":"2b_meanpatch                  74.80±0.00   96.23±0.00     -1.51±0.02\n"}
+,{"stream_name":"stdout","time":123.247201636,"data":"4_pos_mean|d256               67.18±0.00   96.31±0.00     -9.12±0.02\n"}
+,{"stream_name":"stdout","time":123.247205254,"data":"4_pos_topk|d256               72.48±0.00   96.93±0.00     -3.82±0.02\n"}
+,{"stream_name":"stdout","time":123.247208852,"data":"6_fuse4|d256                  76.45±0.06   97.13±0.07     +0.14±0.08\n"}
+,{"stream_name":"stdout","time":123.247212449,"data":"8a_three_heads|d256           76.37±0.03   97.09±0.05     +0.07±0.00\n"}
+,{"stream_name":"stdout","time":123.24721632,"data":"\n"}
+,{"stream_name":"stdout","time":123.24722013,"data":"Gain of (6) over best baseline per group (mAP / AUROC points):\n"}
+,{"stream_name":"stdout","time":123.247223783,"data":"  d256 all          mAP  +0.14±0.08  AUROC  +1.01  classes 80\n"}
+,{"stream_name":"stdout","time":123.247227718,"data":"  d256 nobj_1       mAP  -2.26±0.57  AUROC  +0.51  classes 65\n"}
+,{"stream_name":"stdout","time":123.247231716,"data":"  d256 nobj_2-3     mAP  -1.12±0.13  AUROC  +0.71  classes 80\n"}
+,{"stream_name":"stdout","time":123.247235781,"data":"  d256 nobj_4+      mAP  +0.52±0.08  AUROC  +1.16  classes 80\n"}
+,{"stream_name":"stdout","time":123.247239828,"data":"  d256 area_small   mAP  +0.88±0.19  AUROC  +2.07  classes 79\n"}
+,{"stream_name":"stdout","time":123.247244147,"data":"  d256 area_medium  mAP  +0.79±0.09  AUROC  +1.52  classes 80\n"}
+,{"stream_name":"stdout","time":123.247248208,"data":"  d256 area_large   mAP  -2.71±0.13  AUROC  +0.25  classes 80\n"}
+,{"stream_name":"stdout","time":123.24725204800001,"data":"  d256 not_largest  mAP  +1.24±0.16  AUROC  +1.48  classes 80\n"}
+,{"stream_name":"stdout","time":123.247256041,"data":"\n"}
+,{"stream_name":"stdout","time":123.247259744,"data":"=== decision\n"}
+,{"stream_name":"stdout","time":123.255726826,"data":"\n"}
+,{"stream_name":"stdout","time":123.25574867,"data":"======================================================================\n"}
+,{"stream_name":"stdout","time":123.255753532,"data":"KẾT LUẬN [sup, patch d256 (chính)]: DỪNG\n"}
+,{"stream_name":"stdout","time":123.255757553,"data":"  (6)=76.45  best of (1)(2)(3)=2_cls+meanpatch 76.31  gain +0.14 (per seed ['0.09', '0.24', '0.09'], SD used 0.08)\n"}
+,{"stream_name":"stdout","time":123.25576123,"data":"  gap (6)-(2)/(3): {'2_cls+meanpatch': 0.14}\n"}
+,{"stream_name":"stdout","time":123.255766239,"data":"  gain by #objects: {'nobj_1': -2.26, 'nobj_2-3': -1.12, 'nobj_4+': 0.52}  4+\u003e1: True  monotone: True\n"}
+,{"stream_name":"stdout","time":123.255785528,"data":"  gain by area:     {'area_small': 0.88, 'area_medium': 0.79, 'area_large': -2.71}  small\u003elarge: True  monotone: True\n"}
+,{"stream_name":"stdout","time":123.25578973,"data":"  gain not-largest: +1.24   reason: [\"(2)/(3) within 1 point of (6): {'2_cls+meanpatch': 0.14} -\u003e locality not needed\"]\n"}
+,{"stream_name":"stdout","time":123.255793942,"data":"status OK\n"}
+,{"stream_name":"stderr","time":126.147703093,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":126.147729651,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":126.287890528,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":126.287914265,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":127.040203945,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":127.119857029,"data":"[NbConvertApp] Writing 43484 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":129.601782993,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":130.22786088,"data":"[NbConvertApp] Writing 482563 bytes to __results__.html\n"}
+]
