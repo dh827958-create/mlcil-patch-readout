@@ -1,0 +1,28 @@
+[{"stream_name":"stderr","time":9.676473031,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.676551128,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.15158422,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.151624851,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.151630489,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.151634726,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.027291196,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.027342385,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.027347472,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.027351787,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.292996632,"data":"roots ['/kaggle/input/datasets/jacoubreacher/obj365val']\n"}
+,{"stream_name":"stdout","time":19.622066443,"data":"extensions {'.json': 3, '.tar': 1, '.jpg': 80000}\n"}
+,{"stream_name":"stdout","time":19.62210119,"data":"non-image files ['/kaggle/input/datasets/sinaaaa52608398/object365annotations/zhiyuan_objv2_train.json', '/kaggle/input/datasets/jacoubreacher/obj365val/patch18-0338eb54.tar', '/kaggle/input/datasets/jacoubreacher/obj365val/zhiyuan_objv2_val.json', '/kaggle/input/datasets/jacoubreacher/obj365val/zhiyuan_objv2_train/zhiyuan_objv2_train.json']\n"}
+,{"stream_name":"stdout","time":22.14171724,"data":"n jpg 80000 ['/kaggle/input/datasets/jacoubreacher/obj365val/patch0/patch0/objects365_v1_00000016.jpg', '/kaggle/input/datasets/jacoubreacher/obj365val/patch0/patch0/objects365_v1_00000021.jpg', '/kaggle/input/datasets/jacoubreacher/obj365val/patch0/patch0/objects365_v1_00000061.jpg']\n"}
+,{"stream_name":"stdout","time":22.1417594,"data":"name prefixes {'v1': 30310, 'v2': 49690}\n"}
+,{"stream_name":"stdout","time":23.517701911,"data":"HEAD https://dorc.ks3-cn-beijing.ksyun.com/data-set/2020Objects365%E6%95%B0%E6%8D%AE%E9%9B%86/val/zhiyuan_objv2_val.json 200 269422006\n"}
+,{"stream_name":"stdout","time":53.545124188,"data":"val json images 80000 annotations 1240587 categories 365 {'height': 727, 'id': 900010, 'license': 5, 'width': 1024, 'file_name': 'images/v2/patch16/objects365_v2_00900010.jpg', 'url': ''}\n"}
+,{"stream_name":"stdout","time":53.545161015,"data":"json images present on disk 80000\n"}
+,{"stream_name":"stdout","time":53.545167409,"data":"seconds 40.05092740058899\n"}
+,{"stream_name":"stderr","time":57.921221147,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":57.921263062,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":58.139149661,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":58.139187131,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":59.094469982,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":59.186731624,"data":"[NbConvertApp] Writing 4903 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":62.543509296,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":63.192802414,"data":"[NbConvertApp] Writing 286513 bytes to __results__.html\n"}
+]

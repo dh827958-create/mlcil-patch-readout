@@ -1,0 +1,16 @@
+{
+ "id": "nlnk1607/mlcil-run3-o365-probe",
+ "title": "mlcil-run3-o365-probe",
+ "code_file": "o365_probe.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jacoubreacher/obj365val",
+  "sinaaaa52608398/object365annotations"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}
