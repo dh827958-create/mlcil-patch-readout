@@ -1,7 +1,7 @@
 """RUN 3 notebooks (one per backbone, 2 GPUs). usage: python make_r3.py <backbone> <owner> [lists.npz]"""
 import json, os, sys, base64, hashlib, subprocess
 bk, own = sys.argv[1:3]; H = os.path.dirname(os.path.abspath(__file__)); K = f"{H}/.."; R = f"{K}/.."
-LF = sys.argv[3] if len(sys.argv) > 3 else f"{R}/data/o365_run3_lists.npz"; LB = open(LF, "rb").read()
+LF = sys.argv[3] if len(sys.argv) > 3 else f"{R}/data/o365_run3_lists_ids.npz"; LB = open(LF, "rb").read()
 COMMIT = subprocess.run(["git", "-C", R, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 SPEC = {"dino": ("vit_base_patch14_reg4_dinov2.lvd142m", 14, False), "dinov3b": ("vit_base_patch16_dinov3.lvd1689m", 16, True)}; MODEL, PATCH, FP32 = SPEC[bk]
 PRED = """# PREDICTIONS (fixed before running), each backbone, Objects365 evaluation set, U4 - G:

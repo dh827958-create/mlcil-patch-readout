@@ -28,5 +28,6 @@ for k, ids in [("learn", learn), ("eval", ev)]:
     Y, R, big, nobj = meta(ids); O[f"{k}_labels_packed"] = np.packbits(Y, axis=1); r_, c_ = np.nonzero(Y); O[f"{k}_ratio_rc"] = np.stack([r_, c_]).astype(np.int32); O[f"{k}_ratio_v"] = R[r_, c_]
     O[f"{k}_largest"] = big; O[f"{k}_nobj"] = nobj
 np.savez_compressed(out, **O); h = hashlib.sha256(open(out, "rb").read()).hexdigest()
+slim = out.replace(".npz", "_ids.npz"); np.savez_compressed(slim, **{k: O[k] for k in ["learn_ids", "eval_ids", "hold_ids"]}); print("slim (ids only, embedded in the notebooks)", slim, hashlib.sha256(open(slim, "rb").read()).hexdigest())
 for k in ["learn_ids", "eval_ids", "hold_ids"]: print(k, len(O[k]), hashlib.sha256(np.ascontiguousarray(O[k]).tobytes()).hexdigest())
 print("file sha256", h)

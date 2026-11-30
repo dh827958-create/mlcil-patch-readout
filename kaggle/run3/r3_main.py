@@ -24,7 +24,26 @@ class guard:
         save_res(); return et is not None and et is not KeyboardInterrupt
 # ---------- lists ----------
 LB = base64.b64decode(LISTS_B64); RES["lists_sha256"] = hashlib.sha256(LB).hexdigest(); print("LISTS sha256", RES["lists_sha256"]); assert RES["lists_sha256"] == LISTS_SHA256
-L = dict(np.load(io.BytesIO(LB))); C = len(L["class_names"])
+L = dict(np.load(io.BytesIO(LB)))
+if "file_learn" not in L:   # slim lists (ids only): labels, box-area ratios, largest class and file names rebuilt from the dataset json (same code as make_lists_o365.py)
+    JF = sorted(glob.glob(f"{INPUT}/**/zhiyuan_objv2_val.json", recursive=True) or glob.glob(f"{INPUT}/**/instances_train2014.json", recursive=True))[0]
+    J = json.load(open(JF)); cats = sorted(J["categories"], key=lambda c: c["id"]); cid = {c["id"]: i for i, c in enumerate(cats)}; Cc = len(cats)
+    ims = {im["id"]: im for im in J["images"]}; boxes = {}
+    for a in J["annotations"]:
+        if a.get("iscrowd", 0): continue
+        boxes.setdefault(a["image_id"], []).append((cid[a["category_id"]], float(a["bbox"][2]) * float(a["bbox"][3])))
+    L["class_names"] = np.array([c["name"] for c in cats])
+    for k, ids in [("learn", L["learn_ids"]), ("eval", L["eval_ids"])]:
+        n = len(ids); Y = np.zeros((n, Cc), bool); R = np.zeros((n, Cc), np.float32); big = np.full(n, -1, np.int16); nobj = np.zeros(n, np.int16)
+        for r, i in enumerate(ids):
+            im = ims[int(i)]; area = float(im["width"]) * float(im["height"]); best = -1
+            for c, a in boxes[int(i)]:
+                Y[r, c] = True; R[r, c] = max(R[r, c], a / area); nobj[r] += 1
+                if a > best: best = a; big[r] = c
+        L[f"{k}_labels_packed"] = np.packbits(Y, axis=1); r_, c_ = np.nonzero(Y); L[f"{k}_ratio_rc"] = np.stack([r_, c_]).astype(np.int32); L[f"{k}_ratio_v"] = R[r_, c_]
+        L[f"{k}_largest"] = big; L[f"{k}_nobj"] = nobj; L[f"file_{k}"] = np.array([ims[int(i)]["file_name"].split("/")[-1] for i in ids])
+    print("metadata rebuilt from", JF); del J, ims, boxes
+C = len(L["class_names"])
 for k in ["learn_ids", "eval_ids", "hold_ids"]: RES[f"{k}_sha256"] = hashlib.sha256(np.ascontiguousarray(L[k]).tobytes()).hexdigest(); print(k, len(L[k]), RES[f"{k}_sha256"])
 def lab(k): return np.unpackbits(L[f"{k}_labels_packed"], axis=1)[:, :C].astype(bool)
 def ratio(k, n):
