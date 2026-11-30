@@ -13,6 +13,7 @@
  ],
  "competition_sources": [],
  "kernel_sources": [
-  "emmdua/mlcil-w1-extract-dino-448"
+  "emmdua/mlcil-w1-extract-dino-448",
+  "emmdua/mlcil-w2-nb4-dino"
  ]
 }
