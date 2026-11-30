@@ -6,7 +6,11 @@ PROTOCOLS = {                # class index = alphabetical order of names (KRT/L3
     "B40-C10": [list(range(0, 40))] + [list(range(40 + 10 * i, 50 + 10 * i)) for i in range(4)],
     "B0-C10": [list(range(10 * i, 10 * i + 10)) for i in range(8)],
 }
-PL_THRESHOLDS = [0.7]        # G-pl pseudo-label thresholds on the previous G's ridge output (L3A: 0.7). More can be added.
+# G-pl ("L3A-style": no weighted analytic classifier): pseudo label for old class c = 1 if previous G output > threshold
+#   "0.7"  : fixed 0.7 for every class (L3A code)
+#   "tuned": per-class threshold, chosen ONCE on the 20% holdout of the task that introduces c (max F1, grid below),
+#            from the model that has not seen that holdout; then frozen for all later tasks
+PL_GRID = [round(0.1 + 0.05 * i, 2) for i in range(17)]
 B_GRID = [round(-5 + 0.25 * i, 2) for i in range(41)]
 TOPK = [1, 3, 5, 10]
 # k, eps (relative r), lambda (relative r) per seed are read from NB4's frozen.json and kept fixed over all tasks.

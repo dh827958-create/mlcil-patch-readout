@@ -13,7 +13,7 @@ Toàn bộ chạy trên Kaggle (2 × T4). Quy trình làm việc: `docs/KAGGLE_W
 | `kaggle/nb2` | phép thử đi-hay-dừng (các phương pháp 1–8a), phép thử độ phân giải 224 so với 448; mã dùng chung (`src/c2_lib.py`, worker) |
 | `kaggle/nb4` | phép hợp "mỗi head tự quyết" (U1–U4), phần A |
 | `kaggle/nb5` | xác nhận trên val chưa dùng (30.137 ảnh), phần B |
-| `kaggle/nb6` | bản continual của U4 (MLCIL B40-C10, B0-C10), đang làm |
+| `kaggle/nb6` | bản continual của U4 (MLCIL B40-C10, B0-C10): NB6 (quỹ đạo, mốc A và B) và NB7 (`run7_*`, chấm một lần trên val chưa dùng) |
 | `results/` | các file kết quả `KET_QUA_*.md` và CSV |
 | `data/meta_subset20k10k_seed0.npz` | nhãn và metadata của tập con (20k train, 10k val, seed 0), giống nhau ở mọi backbone và độ phân giải |
 | `tools/` | `requeue.sh` (xoá và đẩy lại khi kẹt hàng đợi), `wait_kernel.sh` |
