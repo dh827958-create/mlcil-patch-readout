@@ -1,0 +1,302 @@
+[{"stream_name":"stderr","time":6.58469548,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.584778283,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.462497612,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.462525332,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.462530859,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.462535449,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.041539209,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.041577421,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.041583204,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.041587402,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.217615054,"data":"torch 2.11.0+cu130 gpus 2\n"}
+,{"stream_name":"stdout","time":16.904524983,"data":"features: /kaggle/input/notebooks/pmaiiiii/mlcil-w1-extract-dinov3b-448/feats_dinov3b ['meta.npz', 'pca.npz', 'train_cls.npy', 'train_meanpatch.npy', 'train_patch_pca.npy', 'val_cls.npy', 'val_meanpatch.npy', 'val_patch_pca.npy']\n"}
+,{"stream_name":"stdout","time":17.327569566,"data":"train (20000, 80) val (10000, 80) PCA dim 256 patch dims [256, 128]\n"}
+,{"stream_name":"stdout","time":17.34058639,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":17.3591833,"data":"Writing worker_cl.py\n"}
+,{"stream_name":"stdout","time":18.575263961,"data":"\n"}
+,{"stream_name":"stdout","time":18.575306452,"data":"=== job1_workers\n"}
+,{"stream_name":"stdout","time":26.125632242000002,"data":"/kaggle/working/worker_cl.py:22: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":26.127582789,"data":"  x = torch.from_numpy(np.ascontiguousarray(Pm[a:a + BCH])).to(dev).float()\n"}
+,{"stream_name":"stdout","time":26.141578791,"data":"/kaggle/working/worker_cl.py:22: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stdout","time":26.142604344,"data":"  x = torch.from_numpy(np.ascontiguousarray(Pm[a:a + BCH])).to(dev).float()\n"}
+,{"stream_name":"stdout","time":645.997321189,"data":"[B0-C10|dd] per-image Gram + val patches ready (624s), N=20000, patches/img=784, D=256\n"}
+,{"stream_name":"stdout","time":646.256589251,"data":"[B40-C10|dd] per-image Gram + val patches ready (624s), N=20000, patches/img=784, D=256\n"}
+,{"stream_name":"stdout","time":649.894358981,"data":"[B0-C10|dd] seed 0 task 0: G-dedup vs once-trained ridge on seen images: W max abs 1.295e-13 rel 1.582e-13 | G-naive vs it rel 1.582e-13 | L-dedup vs L-cl rel 0.000e+00\n"}
+,{"stream_name":"stdout","time":651.040521234,"data":"[B0-C10|dd]  seed 0 task 0: 10 classes, 4520 imgs (hold 904), b={'naive': 0.25, 'dedup': 0.25, 'dedup|Ld': 0.25} (629s)\n"}
+,{"stream_name":"stdout","time":654.925813557,"data":"[B0-C10|dd] seed 0 task 1: G-dedup vs once-trained ridge on seen images: W max abs 6.933e-14 rel 1.247e-13 | G-naive vs it rel 3.525e-01 | L-dedup vs L-cl rel 7.229e-02\n"}
+,{"stream_name":"stdout","time":656.055879673,"data":"[B40-C10|dd] seed 0 task 0: G-dedup vs once-trained ridge on seen images: W max abs 6.888e-14 rel 1.783e-13 | G-naive vs it rel 1.783e-13 | L-dedup vs L-cl rel 0.000e+00\n"}
+,{"stream_name":"stdout","time":656.11748983,"data":"[B0-C10|dd]  seed 0 task 1: 10 classes, 6864 imgs (hold 1373), b={'naive': 0.25, 'dedup': 0.0, 'dedup|Ld': 0.0} (634s)\n"}
+,{"stream_name":"stdout","time":657.336688329,"data":"[B40-C10|dd]  seed 0 task 0: 40 classes, 14785 imgs (hold 2957), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.25} (635s)\n"}
+,{"stream_name":"stdout","time":659.552381499,"data":"[B0-C10|dd] seed 0 task 2: G-dedup vs once-trained ridge on seen images: W max abs 4.875e-14 rel 1.255e-13 | G-naive vs it rel 5.172e-01 | L-dedup vs L-cl rel 1.719e-01\n"}
+,{"stream_name":"stdout","time":660.751264988,"data":"[B0-C10|dd]  seed 0 task 2: 10 classes, 6859 imgs (hold 1372), b={'naive': 0.0, 'dedup': -0.25, 'dedup|Ld': -0.25} (639s)\n"}
+,{"stream_name":"stdout","time":662.898756668,"data":"[B40-C10|dd] seed 0 task 1: G-dedup vs once-trained ridge on seen images: W max abs 6.573e-14 rel 1.659e-13 | G-naive vs it rel 4.971e-01 | L-dedup vs L-cl rel 1.705e-01\n"}
+,{"stream_name":"stdout","time":663.125523549,"data":"[B0-C10|dd] seed 0 task 3: G-dedup vs once-trained ridge on seen images: W max abs 5.944e-14 rel 1.539e-13 | G-naive vs it rel 5.851e-01 | L-dedup vs L-cl rel 2.015e-01\n"}
+,{"stream_name":"stdout","time":664.131218767,"data":"[B40-C10|dd]  seed 0 task 1: 10 classes, 12504 imgs (hold 2501), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.25} (642s)\n"}
+,{"stream_name":"stdout","time":664.271896528,"data":"[B0-C10|dd]  seed 0 task 3: 10 classes, 4168 imgs (hold 834), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (643s)\n"}
+,{"stream_name":"stdout","time":666.572790941,"data":"[B40-C10|dd] seed 0 task 2: G-dedup vs once-trained ridge on seen images: W max abs 6.696e-14 rel 1.595e-13 | G-naive vs it rel 4.439e-01 | L-dedup vs L-cl rel 2.166e-01\n"}
+,{"stream_name":"stdout","time":667.65308088,"data":"[B40-C10|dd]  seed 0 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -0.5, 'dedup': -0.5, 'dedup|Ld': -0.5} (646s)\n"}
+,{"stream_name":"stdout","time":669.658141925,"data":"[B0-C10|dd] seed 0 task 4: G-dedup vs once-trained ridge on seen images: W max abs 9.612e-14 rel 2.426e-13 | G-naive vs it rel 6.030e-01 | L-dedup vs L-cl rel 2.556e-01\n"}
+,{"stream_name":"stdout","time":669.778272159,"data":"[B40-C10|dd] seed 0 task 3: G-dedup vs once-trained ridge on seen images: W max abs 6.586e-14 rel 1.518e-13 | G-naive vs it rel 5.833e-01 | L-dedup vs L-cl rel 2.710e-01\n"}
+,{"stream_name":"stdout","time":670.842769739,"data":"[B40-C10|dd]  seed 0 task 3: 10 classes, 4170 imgs (hold 834), b={'naive': -0.25, 'dedup': -0.5, 'dedup|Ld': -0.5} (649s)\n"}
+,{"stream_name":"stdout","time":670.983967807,"data":"[B0-C10|dd]  seed 0 task 4: 10 classes, 12504 imgs (hold 2501), b={'naive': 0.0, 'dedup': -0.25, 'dedup|Ld': -0.5} (649s)\n"}
+,{"stream_name":"stdout","time":673.357149165,"data":"[B0-C10|dd] seed 0 task 5: G-dedup vs once-trained ridge on seen images: W max abs 4.910e-14 rel 1.170e-13 | G-naive vs it rel 5.504e-01 | L-dedup vs L-cl rel 2.835e-01\n"}
+,{"stream_name":"stdout","time":673.551084727,"data":"[B40-C10|dd] seed 0 task 4: G-dedup vs once-trained ridge on seen images: W max abs 7.278e-14 rel 1.469e-13 | G-naive vs it rel 5.909e-01 | L-dedup vs L-cl rel 3.127e-01\n"}
+,{"stream_name":"stdout","time":674.55570953,"data":"[B0-C10|dd]  seed 0 task 5: 10 classes, 4576 imgs (hold 915), b={'naive': -0.25, 'dedup': -0.5, 'dedup|Ld': -0.5} (653s)\n"}
+,{"stream_name":"stdout","time":674.658911624,"data":"[B40-C10|dd]  seed 0 task 4: 10 classes, 5353 imgs (hold 1071), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (653s)\n"}
+,{"stream_name":"stdout","time":675.217778107,"data":"[B40-C10|dd] check (a) G-dedup vs one-shot ridge on all N images: {'W_abs_rel': (7.277511926417901e-14, 1.4690722739860412e-13), 'mu_abs_rel': (0.0, 0.0), 'yb_abs_rel': (0.0, 0.0), 'n_train': 20000, 'n_in_some_task': 20000, 'n_dedup': 20000, 'n_without_any_label': 0}\n"}
+,{"stream_name":"stdout","time":676.581073321,"data":"[B0-C10|dd] seed 0 task 6: G-dedup vs once-trained ridge on seen images: W max abs 6.886e-14 rel 1.588e-13 | G-naive vs it rel 6.021e-01 | L-dedup vs L-cl rel 3.160e-01\n"}
+,{"stream_name":"stdout","time":677.760806935,"data":"[B0-C10|dd]  seed 0 task 6: 10 classes, 4170 imgs (hold 834), b={'naive': -0.75, 'dedup': -0.75, 'dedup|Ld': -1.0} (656s)\n"}
+,{"stream_name":"stdout","time":680.467026555,"data":"[B0-C10|dd] seed 0 task 7: G-dedup vs once-trained ridge on seen images: W max abs 3.793e-14 rel 7.656e-14 | G-naive vs it rel 5.809e-01 | L-dedup vs L-cl rel 3.370e-01\n"}
+,{"stream_name":"stdout","time":681.699965495,"data":"[B0-C10|dd]  seed 0 task 7: 10 classes, 5353 imgs (hold 1071), b={'naive': 0.0, 'dedup': -0.25, 'dedup|Ld': -0.25} (660s)\n"}
+,{"stream_name":"stdout","time":682.272205506,"data":"[B0-C10|dd] check (a) G-dedup vs one-shot ridge on all N images: {'W_abs_rel': (3.792799407875691e-14, 7.656320604126336e-14), 'mu_abs_rel': (0.0, 0.0), 'yb_abs_rel': (0.0, 0.0), 'n_train': 20000, 'n_in_some_task': 20000, 'n_dedup': 20000, 'n_without_any_label': 0}\n"}
+,{"stream_name":"stdout","time":685.126802305,"data":"[B0-C10|dd] seed 1 task 0: G-dedup vs once-trained ridge on seen images: W max abs 3.923e-14 rel 1.014e-13 | G-naive vs it rel 1.014e-13 | L-dedup vs L-cl rel 0.000e+00\n"}
+,{"stream_name":"stdout","time":685.177375778,"data":"[B40-C10|dd] seed 1 task 0: G-dedup vs once-trained ridge on seen images: W max abs 2.505e-14 rel 9.111e-14 | G-naive vs it rel 9.111e-14 | L-dedup vs L-cl rel 0.000e+00\n"}
+,{"stream_name":"stdout","time":686.328864003,"data":"[B0-C10|dd]  seed 1 task 0: 10 classes, 4520 imgs (hold 904), b={'naive': 0.25, 'dedup': 0.25, 'dedup|Ld': 0.25} (665s)\n"}
+,{"stream_name":"stdout","time":686.493460551,"data":"[B40-C10|dd]  seed 1 task 0: 40 classes, 14785 imgs (hold 2957), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.25} (665s)\n"}
+,{"stream_name":"stdout","time":690.277651433,"data":"[B0-C10|dd] seed 1 task 1: G-dedup vs once-trained ridge on seen images: W max abs 1.850e-14 rel 6.611e-14 | G-naive vs it rel 2.890e-01 | L-dedup vs L-cl rel 7.229e-02\n"}
+,{"stream_name":"stdout","time":691.539562158,"data":"[B0-C10|dd]  seed 1 task 1: 10 classes, 6864 imgs (hold 1373), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (670s)\n"}
+,{"stream_name":"stdout","time":692.004891361,"data":"[B40-C10|dd] seed 1 task 1: G-dedup vs once-trained ridge on seen images: W max abs 1.658e-14 rel 5.976e-14 | G-naive vs it rel 4.591e-01 | L-dedup vs L-cl rel 1.705e-01\n"}
+,{"stream_name":"stdout","time":693.26243937,"data":"[B40-C10|dd]  seed 1 task 1: 10 classes, 12504 imgs (hold 2501), b={'naive': -0.5, 'dedup': 0.0, 'dedup|Ld': -0.25} (671s)\n"}
+,{"stream_name":"stdout","time":695.069607181,"data":"[B0-C10|dd] seed 1 task 2: G-dedup vs once-trained ridge on seen images: W max abs 1.796e-14 rel 6.386e-14 | G-naive vs it rel 3.751e-01 | L-dedup vs L-cl rel 1.719e-01\n"}
+,{"stream_name":"stdout","time":695.554590243,"data":"[B40-C10|dd] seed 1 task 2: G-dedup vs once-trained ridge on seen images: W max abs 2.362e-14 rel 8.733e-14 | G-naive vs it rel 5.320e-01 | L-dedup vs L-cl rel 2.166e-01\n"}
+,{"stream_name":"stdout","time":696.325482186,"data":"[B0-C10|dd]  seed 1 task 2: 10 classes, 6859 imgs (hold 1372), b={'naive': 0.0, 'dedup': -0.25, 'dedup|Ld': -0.25} (675s)\n"}
+,{"stream_name":"stdout","time":696.653830839,"data":"[B40-C10|dd]  seed 1 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -0.75, 'dedup': -0.75, 'dedup|Ld': -0.75} (675s)\n"}
+,{"stream_name":"stdout","time":698.668187649,"data":"[B0-C10|dd] seed 1 task 3: G-dedup vs once-trained ridge on seen images: W max abs 2.695e-14 rel 9.803e-14 | G-naive vs it rel 4.529e-01 | L-dedup vs L-cl rel 2.015e-01\n"}
+,{"stream_name":"stdout","time":698.791770449,"data":"[B40-C10|dd] seed 1 task 3: G-dedup vs once-trained ridge on seen images: W max abs 2.124e-14 rel 7.889e-14 | G-naive vs it rel 5.824e-01 | L-dedup vs L-cl rel 2.710e-01\n"}
+,{"stream_name":"stdout","time":699.862029916,"data":"[B0-C10|dd]  seed 1 task 3: 10 classes, 4168 imgs (hold 834), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (678s)\n"}
+,{"stream_name":"stdout","time":699.873837797,"data":"[B40-C10|dd]  seed 1 task 3: 10 classes, 4170 imgs (hold 834), b={'naive': -0.75, 'dedup': -0.25, 'dedup|Ld': -0.5} (678s)\n"}
+,{"stream_name":"stdout","time":702.61440004,"data":"[B40-C10|dd] seed 1 task 4: G-dedup vs once-trained ridge on seen images: W max abs 1.883e-14 rel 7.103e-14 | G-naive vs it rel 6.189e-01 | L-dedup vs L-cl rel 3.126e-01\n"}
+,{"stream_name":"stdout","time":703.702871504,"data":"[B40-C10|dd]  seed 1 task 4: 10 classes, 5353 imgs (hold 1071), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (682s)\n"}
+,{"stream_name":"stdout","time":704.262568114,"data":"[B40-C10|dd] check (a) G-dedup vs one-shot ridge on all N images: {'W_abs_rel': (1.8832158055204218e-14, 7.103049834929316e-14), 'mu_abs_rel': (0.0, 0.0), 'yb_abs_rel': (0.0, 0.0), 'n_train': 20000, 'n_in_some_task': 20000, 'n_dedup': 20000, 'n_without_any_label': 0}\n"}
+,{"stream_name":"stdout","time":705.544922371,"data":"[B0-C10|dd] seed 1 task 4: G-dedup vs once-trained ridge on seen images: W max abs 1.715e-14 rel 6.182e-14 | G-naive vs it rel 6.274e-01 | L-dedup vs L-cl rel 2.556e-01\n"}
+,{"stream_name":"stdout","time":706.89644177,"data":"[B0-C10|dd]  seed 1 task 4: 10 classes, 12504 imgs (hold 2501), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.5} (685s)\n"}
+,{"stream_name":"stdout","time":709.238825488,"data":"[B0-C10|dd] seed 1 task 5: G-dedup vs once-trained ridge on seen images: W max abs 2.446e-14 rel 9.043e-14 | G-naive vs it rel 6.666e-01 | L-dedup vs L-cl rel 2.835e-01\n"}
+,{"stream_name":"stdout","time":710.405513342,"data":"[B0-C10|dd]  seed 1 task 5: 10 classes, 4576 imgs (hold 915), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.5} (689s)\n"}
+,{"stream_name":"stdout","time":712.753865311,"data":"[B0-C10|dd] seed 1 task 6: G-dedup vs once-trained ridge on seen images: W max abs 1.729e-14 rel 6.421e-14 | G-naive vs it rel 7.207e-01 | L-dedup vs L-cl rel 3.160e-01\n"}
+,{"stream_name":"stdout","time":713.915784787,"data":"[B0-C10|dd]  seed 1 task 6: 10 classes, 4170 imgs (hold 834), b={'naive': -1.0, 'dedup': 0.0, 'dedup|Ld': -0.25} (692s)\n"}
+,{"stream_name":"stdout","time":714.187183297,"data":"[B40-C10|dd] seed 2 task 0: G-dedup vs once-trained ridge on seen images: W max abs 2.525e-14 rel 9.184e-14 | G-naive vs it rel 9.184e-14 | L-dedup vs L-cl rel 0.000e+00\n"}
+,{"stream_name":"stdout","time":715.473293077,"data":"[B40-C10|dd]  seed 2 task 0: 40 classes, 14785 imgs (hold 2957), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (694s)\n"}
+,{"stream_name":"stdout","time":716.37311151,"data":"[B0-C10|dd] seed 1 task 7: G-dedup vs once-trained ridge on seen images: W max abs 1.696e-14 rel 6.396e-14 | G-naive vs it rel 7.218e-01 | L-dedup vs L-cl rel 3.369e-01\n"}
+,{"stream_name":"stdout","time":717.55332618,"data":"[B0-C10|dd]  seed 1 task 7: 10 classes, 5353 imgs (hold 1071), b={'naive': -0.25, 'dedup': 0.0, 'dedup|Ld': 0.0} (696s)\n"}
+,{"stream_name":"stdout","time":718.117783497,"data":"[B0-C10|dd] check (a) G-dedup vs one-shot ridge on all N images: {'W_abs_rel': (1.6958656701149266e-14, 6.396408915463245e-14), 'mu_abs_rel': (0.0, 0.0), 'yb_abs_rel': (0.0, 0.0), 'n_train': 20000, 'n_in_some_task': 20000, 'n_dedup': 20000, 'n_without_any_label': 0}\n"}
+,{"stream_name":"stdout","time":720.998758466,"data":"[B40-C10|dd] seed 2 task 1: G-dedup vs once-trained ridge on seen images: W max abs 1.978e-14 rel 7.127e-14 | G-naive vs it rel 4.591e-01 | L-dedup vs L-cl rel 1.705e-01\n"}
+,{"stream_name":"stdout","time":721.110469984,"data":"[B0-C10|dd] seed 2 task 0: G-dedup vs once-trained ridge on seen images: W max abs 6.309e-14 rel 1.630e-13 | G-naive vs it rel 1.630e-13 | L-dedup vs L-cl rel 0.000e+00\n"}
+,{"stream_name":"stdout","time":722.22068162,"data":"[B40-C10|dd]  seed 2 task 1: 10 classes, 12504 imgs (hold 2501), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (700s)\n"}
+,{"stream_name":"stdout","time":722.268499441,"data":"[B0-C10|dd]  seed 2 task 0: 10 classes, 4520 imgs (hold 904), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (701s)\n"}
+,{"stream_name":"stdout","time":724.596308991,"data":"[B40-C10|dd] seed 2 task 2: G-dedup vs once-trained ridge on seen images: W max abs 1.346e-14 rel 4.977e-14 | G-naive vs it rel 5.320e-01 | L-dedup vs L-cl rel 2.166e-01\n"}
+,{"stream_name":"stdout","time":725.658968227,"data":"[B40-C10|dd]  seed 2 task 2: 10 classes, 4576 imgs (hold 915), b={'naive': -0.5, 'dedup': -0.25, 'dedup|Ld': -0.5} (704s)\n"}
+,{"stream_name":"stdout","time":726.26438714,"data":"[B0-C10|dd] seed 2 task 1: G-dedup vs once-trained ridge on seen images: W max abs 2.741e-14 rel 9.795e-14 | G-naive vs it rel 2.890e-01 | L-dedup vs L-cl rel 7.229e-02\n"}
+,{"stream_name":"stdout","time":727.472105661,"data":"[B0-C10|dd]  seed 2 task 1: 10 classes, 6864 imgs (hold 1373), b={'naive': 0.25, 'dedup': 0.0, 'dedup|Ld': 0.25} (706s)\n"}
+,{"stream_name":"stdout","time":727.655474387,"data":"[B40-C10|dd] seed 2 task 3: G-dedup vs once-trained ridge on seen images: W max abs 2.885e-14 rel 1.071e-13 | G-naive vs it rel 5.824e-01 | L-dedup vs L-cl rel 2.710e-01\n"}
+,{"stream_name":"stdout","time":728.703997907,"data":"[B40-C10|dd]  seed 2 task 3: 10 classes, 4170 imgs (hold 834), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.5} (707s)\n"}
+,{"stream_name":"stdout","time":730.977032413,"data":"[B0-C10|dd] seed 2 task 2: G-dedup vs once-trained ridge on seen images: W max abs 2.284e-14 rel 8.120e-14 | G-naive vs it rel 3.751e-01 | L-dedup vs L-cl rel 1.719e-01\n"}
+,{"stream_name":"stdout","time":731.371851566,"data":"[B40-C10|dd] seed 2 task 4: G-dedup vs once-trained ridge on seen images: W max abs 2.923e-14 rel 1.102e-13 | G-naive vs it rel 6.189e-01 | L-dedup vs L-cl rel 3.127e-01\n"}
+,{"stream_name":"stdout","time":732.168852526,"data":"[B0-C10|dd]  seed 2 task 2: 10 classes, 6859 imgs (hold 1372), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': -0.25} (710s)\n"}
+,{"stream_name":"stdout","time":732.436125819,"data":"[B40-C10|dd]  seed 2 task 4: 10 classes, 5353 imgs (hold 1071), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (711s)\n"}
+,{"stream_name":"stdout","time":732.993921376,"data":"[B40-C10|dd] check (a) G-dedup vs one-shot ridge on all N images: {'W_abs_rel': (2.9226621123257246e-14, 1.1023598343670699e-13), 'mu_abs_rel': (0.0, 0.0), 'yb_abs_rel': (0.0, 0.0), 'n_train': 20000, 'n_in_some_task': 20000, 'n_dedup': 20000, 'n_without_any_label': 0}\n"}
+,{"stream_name":"stdout","time":733.042955647,"data":"[B40-C10|dd] done 711.2 s\n"}
+,{"stream_name":"stdout","time":734.532402775,"data":"[B0-C10|dd] seed 2 task 3: G-dedup vs once-trained ridge on seen images: W max abs 1.679e-14 rel 6.109e-14 | G-naive vs it rel 4.529e-01 | L-dedup vs L-cl rel 2.015e-01\n"}
+,{"stream_name":"stdout","time":735.669013548,"data":"[B0-C10|dd]  seed 2 task 3: 10 classes, 4168 imgs (hold 834), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': -2.5} (714s)\n"}
+,{"stream_name":"stdout","time":740.135829391,"data":"[B0-C10|dd] seed 2 task 4: G-dedup vs once-trained ridge on seen images: W max abs 1.490e-14 rel 5.371e-14 | G-naive vs it rel 6.274e-01 | L-dedup vs L-cl rel 2.556e-01\n"}
+,{"stream_name":"stdout","time":741.436612176,"data":"[B0-C10|dd]  seed 2 task 4: 10 classes, 12504 imgs (hold 2501), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': -0.25} (720s)\n"}
+,{"stream_name":"stdout","time":743.364840045,"data":"[B0-C10|dd] seed 2 task 5: G-dedup vs once-trained ridge on seen images: W max abs 1.995e-14 rel 7.375e-14 | G-naive vs it rel 6.666e-01 | L-dedup vs L-cl rel 2.835e-01\n"}
+,{"stream_name":"stdout","time":744.506665263,"data":"[B0-C10|dd]  seed 2 task 5: 10 classes, 4576 imgs (hold 915), b={'naive': -0.25, 'dedup': -0.25, 'dedup|Ld': -0.25} (723s)\n"}
+,{"stream_name":"stdout","time":746.301244004,"data":"[B0-C10|dd] seed 2 task 6: G-dedup vs once-trained ridge on seen images: W max abs 1.842e-14 rel 6.839e-14 | G-naive vs it rel 7.207e-01 | L-dedup vs L-cl rel 3.160e-01\n"}
+,{"stream_name":"stdout","time":747.444201144,"data":"[B0-C10|dd]  seed 2 task 6: 10 classes, 4170 imgs (hold 834), b={'naive': 0.0, 'dedup': 0.25, 'dedup|Ld': 0.25} (726s)\n"}
+,{"stream_name":"stdout","time":749.639842984,"data":"[B0-C10|dd] seed 2 task 7: G-dedup vs once-trained ridge on seen images: W max abs 1.829e-14 rel 6.899e-14 | G-naive vs it rel 7.218e-01 | L-dedup vs L-cl rel 3.370e-01\n"}
+,{"stream_name":"stdout","time":750.83405259,"data":"[B0-C10|dd]  seed 2 task 7: 10 classes, 5353 imgs (hold 1071), b={'naive': 0.0, 'dedup': 0.0, 'dedup|Ld': 0.0} (729s)\n"}
+,{"stream_name":"stdout","time":751.398771771,"data":"[B0-C10|dd] check (a) G-dedup vs one-shot ridge on all N images: {'W_abs_rel': (1.8290924330699454e-14, 6.898909124861339e-14), 'mu_abs_rel': (0.0, 0.0), 'yb_abs_rel': (0.0, 0.0), 'n_train': 20000, 'n_in_some_task': 20000, 'n_dedup': 20000, 'n_without_any_label': 0}\n"}
+,{"stream_name":"stdout","time":751.457114591,"data":"[B0-C10|dd] done 729.7 s\n"}
+,{"stream_name":"stdout","time":754.064065468,"data":"\n"}
+,{"stream_name":"stdout","time":754.064094593,"data":"=== job1_old_val\n"}
+,{"stream_name":"stdout","time":768.313086119,"data":"G-naive/L-cl/U4-cl[G-naive] vs NB6 (old val, max |diff| mAP): 3.552713678800501e-15 rows 225\n"}
+,{"stream_name":"stdout","time":768.313115019,"data":"\n"}
+,{"stream_name":"stdout","time":768.313119774,"data":"=== job1_checks\n"}
+,{"stream_name":"stdout","time":768.964539605,"data":"\n"}
+,{"stream_name":"stdout","time":768.964587075,"data":"=== job1_report_old_val\n"}
+,{"stream_name":"stderr","time":769.168792138,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":769.168823345,"data":"  File \"/tmp/ipykernel_23/655974286.py\", line 74, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":769.168829139,"data":"    A = FS6[f\"A|{seed}\"][\"G\"][\"oracle\"]; Gd = R[\"main\"][\"final_G\"][\"dedup\"]; Gn6 = FS6[f\"{prot}|main|{seed}\"][\"G\"][\"naive\"]\n"}
+,{"stream_name":"stderr","time":769.168834681,"data":"                                                                                   ~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":769.168839709,"data":"KeyError: 'B0-C10|main|0'\n"}
+,{"stream_name":"stderr","time":769.168861677,"data":"\n"}
+,{"stream_name":"stderr","time":769.168865462,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":769.168868795,"data":"  File \"/tmp/ipykernel_23/655974286.py\", line 74, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":769.168872452,"data":"    A = FS6[f\"A|{seed}\"][\"G\"][\"oracle\"]; Gd = R[\"main\"][\"final_G\"][\"dedup\"]; Gn6 = FS6[f\"{prot}|main|{seed}\"][\"G\"][\"naive\"]\n"}
+,{"stream_name":"stderr","time":769.168876559,"data":"                                                                                   ~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":769.168880146,"data":"KeyError: 'B0-C10|main|0'\n"}
+,{"stream_name":"stdout","time":769.170580974,"data":"\n"}
+,{"stream_name":"stdout","time":769.170605211,"data":"===== JOB 1 B40-C10: old val (KRT test set), mAP after each task, mean over seeds | final ± SD\n"}
+,{"stream_name":"stdout","time":769.17061083,"data":"-- area_small\n"}
+,{"stream_name":"stdout","time":769.170614686,"data":"   G-naive                   31.56  28.48  29.17  30.51  29.74 |  29.74±0.04\n"}
+,{"stream_name":"stdout","time":769.170618762,"data":"   G-dedup                   31.56  30.70  31.89  33.08  33.10 |  33.10±0.03\n"}
+,{"stream_name":"stdout","time":769.170622695,"data":"   L-cl                      30.88  28.82  28.99  30.03  30.20 |  30.20±0.00\n"}
+,{"stream_name":"stdout","time":769.170627279,"data":"   L-dedup                   30.88  30.21  30.65  31.59  31.98 |  31.98±0.00\n"}
+,{"stream_name":"stdout","time":769.170631204,"data":"   U4-cl[G-naive]            32.65  30.09  30.97  31.68  31.69 |  31.69±0.04\n"}
+,{"stream_name":"stdout","time":769.170635246,"data":"   U4-cl[G-dedup]            32.65  31.20  32.76  33.24  33.30 |  33.30±0.13\n"}
+,{"stream_name":"stdout","time":769.170639141,"data":"   U4-cl[G-dedup,L-dedup]    32.65  31.98  33.51  34.17  34.39 |  34.39±0.08\n"}
+,{"stream_name":"stdout","time":769.17064297,"data":"   A one-shot: G             31.40  31.40  32.46  33.61  33.10 |  33.10±0.03\n"}
+,{"stream_name":"stdout","time":769.170646855,"data":"   A one-shot: U4            32.33  32.53  33.46  34.48  34.85 |  34.85±0.11\n"}
+,{"stream_name":"stdout","time":769.170650695,"data":"   B oracle: G               31.56  30.35  31.61  32.88  32.79 |  32.79±0.01\n"}
+,{"stream_name":"stdout","time":769.170654573,"data":"   B oracle: U4              32.65  31.93  33.12  33.96  33.98 |  33.98±0.07\n"}
+,{"stream_name":"stdout","time":769.170658455,"data":"-- area_medium\n"}
+,{"stream_name":"stdout","time":769.170662115,"data":"   G-naive                   67.29  62.77  61.47  61.17  61.59 |  61.59±0.03\n"}
+,{"stream_name":"stdout","time":769.17066599,"data":"   G-dedup                   67.29  65.28  64.77  64.38  64.98 |  64.98±0.04\n"}
+,{"stream_name":"stdout","time":769.170669824,"data":"   L-cl                      69.31  67.16  65.69  64.41  64.86 |  64.86±0.00\n"}
+,{"stream_name":"stdout","time":769.170673678,"data":"   L-dedup                   69.31  68.21  66.72  65.21  65.53 |  65.53±0.00\n"}
+,{"stream_name":"stdout","time":769.1706776,"data":"   U4-cl[G-naive]            72.30  68.70  67.18  67.20  67.13 |  67.13±0.19\n"}
+,{"stream_name":"stdout","time":769.17068144,"data":"   U4-cl[G-dedup]            72.30  70.18  69.32  68.82  68.90 |  68.90±0.04\n"}
+,{"stream_name":"stdout","time":769.170685278,"data":"   U4-cl[G-dedup,L-dedup]    72.30  70.54  69.58  69.25  69.26 |  69.26±0.09\n"}
+,{"stream_name":"stdout","time":769.170689158,"data":"   A one-shot: G             66.88  65.38  64.75  64.34  64.98 |  64.98±0.04\n"}
+,{"stream_name":"stdout","time":769.170705152,"data":"   A one-shot: U4            72.21  70.85  69.76  69.16  69.73 |  69.73±0.36\n"}
+,{"stream_name":"stdout","time":769.176555047,"data":"   B oracle: G               67.29  65.18  64.49  63.93  64.45 |  64.45±0.00\n"}
+,{"stream_name":"stdout","time":769.376421608,"data":"   B oracle: U4              72.30  70.71  69.04  68.83  68.44 |  68.44±0.07\n"}
+,{"stream_name":"stdout","time":769.376461485,"data":"-- area_large\n"}
+,{"stream_name":"stdout","time":769.376467248,"data":"   G-naive                   79.49  80.46  79.93  78.85  80.68 |  80.68±0.03\n"}
+,{"stream_name":"stdout","time":769.376471632,"data":"   G-dedup                   79.49  79.69  78.49  77.19  78.41 |  78.41±0.05\n"}
+,{"stream_name":"stdout","time":769.37647565,"data":"   L-cl                      73.00  71.82  71.34  69.17  70.81 |  70.81±0.00\n"}
+,{"stream_name":"stdout","time":769.376479358,"data":"   L-dedup                   73.00  71.58  70.38  68.09  69.47 |  69.47±0.00\n"}
+,{"stream_name":"stdout","time":769.37648342,"data":"   U4-cl[G-naive]            78.90  80.07  80.28  79.01  80.53 |  80.53±0.12\n"}
+,{"stream_name":"stdout","time":769.376487355,"data":"   U4-cl[G-dedup]            78.90  79.48  78.82  77.12  78.18 |  78.18±0.13\n"}
+,{"stream_name":"stdout","time":769.376491707,"data":"   U4-cl[G-dedup,L-dedup]    78.90  79.53  78.73  77.15  78.07 |  78.07±0.15\n"}
+,{"stream_name":"stdout","time":769.376495576,"data":"   A one-shot: G             79.55  79.38  78.13  76.93  78.41 |  78.41±0.05\n"}
+,{"stream_name":"stdout","time":769.376499563,"data":"   A one-shot: U4            79.61  79.29  77.95  76.55  78.20 |  78.20±0.10\n"}
+,{"stream_name":"stdout","time":769.376503482,"data":"   B oracle: G               79.49  79.59  78.22  76.78  77.89 |  77.89±0.07\n"}
+,{"stream_name":"stdout","time":769.376507359,"data":"   B oracle: U4              78.90  79.34  78.07  76.42  77.50 |  77.50±0.18\n"}
+,{"stream_name":"stdout","time":769.376511432,"data":"-- not_largest\n"}
+,{"stream_name":"stdout","time":769.376514934,"data":"   G-naive                   69.05  66.21  66.27  65.67  65.39 |  65.39±0.04\n"}
+,{"stream_name":"stdout","time":769.376519003,"data":"   G-dedup                   69.05  68.56  69.16  68.55  68.80 |  68.80±0.00\n"}
+,{"stream_name":"stdout","time":769.37652281,"data":"   L-cl                      71.25  69.36  69.06  67.85  67.89 |  67.89±0.00\n"}
+,{"stream_name":"stdout","time":769.376526847,"data":"   L-dedup                   71.25  70.46  70.14  68.89  68.99 |  68.99±0.00\n"}
+,{"stream_name":"stdout","time":769.376530649,"data":"   U4-cl[G-naive]            73.14  71.12  71.06  70.05  69.81 |  69.81±0.19\n"}
+,{"stream_name":"stdout","time":769.376534698,"data":"   U4-cl[G-dedup]            73.14  72.15  72.69  71.43  71.55 |  71.55±0.05\n"}
+,{"stream_name":"stdout","time":769.376538524,"data":"   U4-cl[G-dedup,L-dedup]    73.14  72.68  73.04  71.98  72.13 |  72.13±0.09\n"}
+,{"stream_name":"stdout","time":769.376542384,"data":"   A one-shot: G             68.87  68.77  69.13  68.54  68.80 |  68.80±0.00\n"}
+,{"stream_name":"stdout","time":769.376546432,"data":"   A one-shot: U4            73.15  73.01  72.91  72.14  72.41 |  72.41±0.19\n"}
+,{"stream_name":"stdout","time":769.594692785,"data":"   B oracle: G               69.05  68.29  68.77  68.09  68.29 |  68.29±0.02\n"}
+,{"stream_name":"stdout","time":769.594770509,"data":"   B oracle: U4              73.14  72.55  72.56  71.56  71.42 |  71.42±0.04\n"}
+,{"stream_name":"stdout","time":769.59477715,"data":"-- all\n"}
+,{"stream_name":"stdout","time":769.594780917,"data":"   G-naive                   82.35  80.39  80.05  79.03  79.01 |  79.01±0.03\n"}
+,{"stream_name":"stdout","time":769.594816461,"data":"   G-dedup                   82.35  81.43  81.41  80.39  80.51 |  80.51±0.01\n"}
+,{"stream_name":"stdout","time":769.59482127,"data":"   L-cl                      81.62  79.96  79.42  77.84  77.94 |  77.94±0.00\n"}
+,{"stream_name":"stdout","time":769.594825726,"data":"   L-dedup                   81.62  80.53  79.77  78.12  78.22 |  78.22±0.00\n"}
+,{"stream_name":"stdout","time":769.59483024,"data":"   U4-cl[G-naive]            84.10  82.57  82.49  81.39  81.36 |  81.36±0.09\n"}
+,{"stream_name":"stdout","time":769.594835049,"data":"   U4-cl[G-dedup]            84.10  83.12  83.35  81.96  82.03 |  82.03±0.05\n"}
+,{"stream_name":"stdout","time":769.594839564,"data":"   U4-cl[G-dedup,L-dedup]    84.10  83.42  83.49  82.22  82.29 |  82.29±0.05\n"}
+,{"stream_name":"stdout","time":769.594844182,"data":"   A one-shot: G             82.27  81.59  81.35  80.35  80.51 |  80.51±0.01\n"}
+,{"stream_name":"stdout","time":769.594849112,"data":"   A one-shot: U4            84.22  83.58  83.22  82.13  82.42 |  82.42±0.09\n"}
+,{"stream_name":"stdout","time":769.594853597,"data":"   B oracle: G               82.35  81.22  81.08  79.97  80.09 |  80.09±0.01\n"}
+,{"stream_name":"stdout","time":769.594858042,"data":"   B oracle: U4              84.10  83.26  83.02  81.76  81.77 |  81.77±0.06\n"}
+,{"stream_name":"stdout","time":769.594862757,"data":"   L-dedup - L-cl (last task): area_small:+1.780 area_medium:+0.669 area_large:-1.348 not_largest:+1.095 all:+0.276\n"}
+,{"stream_name":"stdout","time":769.594867419,"data":"\n"}
+,{"stream_name":"stdout","time":769.594871547,"data":"===== JOB 1 B0-C10 (cấu hình suy ra): old val (KRT test set), mAP after each task, mean over seeds | final ± SD\n"}
+,{"stream_name":"stdout","time":769.594876526,"data":"-- area_small\n"}
+,{"stream_name":"stdout","time":769.594880907,"data":"   G-naive                   44.51  35.82  30.20  29.82  27.59  28.40  29.82  29.17 |  29.17±0.04\n"}
+,{"stream_name":"stdout","time":769.594885528,"data":"   G-dedup                   44.51  36.74  31.62  31.56  30.70  31.89  33.08  33.10 |  33.10±0.03\n"}
+,{"stream_name":"stdout","time":769.594890557,"data":"   L-cl                      48.70  38.30  30.74  30.04  28.50  28.63  29.73  29.96 |  29.96±0.00\n"}
+,{"stream_name":"stdout","time":769.594895345,"data":"   L-dedup                   48.70  39.20  31.53  30.88  30.21  30.65  31.59  31.98 |  31.98±0.00\n"}
+,{"stream_name":"stdout","time":769.601527702,"data":"   U4-cl[G-naive]            48.87  38.94  32.05  31.76  29.79  30.70  31.44  31.66 |  31.66±0.10\n"}
+,{"stream_name":"stdout","time":769.806386271,"data":"   U4-cl[G-dedup]            48.87  39.26  32.18  31.76  30.67  32.34  32.94  33.21 |  33.21±0.13\n"}
+,{"stream_name":"stdout","time":769.806416443,"data":"   U4-cl[G-dedup,L-dedup]    48.87  39.91  33.18  32.70  31.77  33.56  34.20  34.64 |  34.64±0.08\n"}
+,{"stream_name":"stdout","time":769.806443923,"data":"   A one-shot: G               nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":769.806448786,"data":"   A one-shot: U4              nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":769.806452864,"data":"   B oracle: G                 nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":769.806456969,"data":"   B oracle: U4                nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":769.806460769,"data":"-- area_medium\n"}
+,{"stream_name":"stdout","time":769.806464486,"data":"   G-naive                   77.51  70.61  64.73  63.93  60.84  59.83  59.66  60.24 |  60.24±0.05\n"}
+,{"stream_name":"stdout","time":769.806484187,"data":"   G-dedup                   77.51  72.04  67.61  67.29  65.28  64.77  64.38  64.98 |  64.98±0.04\n"}
+,{"stream_name":"stdout","time":769.806488389,"data":"   L-cl                      80.20  76.69  70.53  67.52  66.35  65.14  63.96  64.43 |  64.43±0.00\n"}
+,{"stream_name":"stdout","time":769.806492087,"data":"   L-dedup                   80.20  77.81  72.23  69.31  68.21  66.72  65.21  65.53 |  65.53±0.00\n"}
+,{"stream_name":"stdout","time":769.806495662,"data":"   U4-cl[G-naive]            82.76  76.81  71.57  69.64  67.73  66.63  66.81  66.70 |  66.70±0.15\n"}
+,{"stream_name":"stdout","time":769.806499574,"data":"   U4-cl[G-dedup]            82.76  77.19  72.33  70.85  69.60  69.07  68.69  68.78 |  68.78±0.22\n"}
+,{"stream_name":"stdout","time":769.806503214,"data":"   U4-cl[G-dedup,L-dedup]    82.76  77.98  73.80  72.35  70.59  69.83  69.50  69.51 |  69.51±0.15\n"}
+,{"stream_name":"stdout","time":769.806506931,"data":"   A one-shot: G               nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stderr","time":769.845283675,"data":"/tmp/ipykernel_23/655974286.py:101: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":769.845306177,"data":"  tr = [ps(DF, \"job1\", prot, m, g, t).mean() for t in range(lastT[prot] + 1)]; f_ = ps(DF, \"job1\", prot, m, g)\n"}
+,{"stream_name":"stderr","time":769.845311708,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":769.845316533,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stderr","time":769.845320396,"data":"/tmp/ipykernel_23/655974286.py:102: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":769.845324519,"data":"  print(f\"   {m:24s} \" + \" \".join(f\"{x:6.2f}\" for x in tr) + f\" | {f_.mean():6.2f}±{f_.std(ddof=1):.2f}\")\n"}
+,{"stream_name":"stderr","time":769.845329585,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:227: RuntimeWarning: Degrees of freedom \u003c= 0 for slice\n"}
+,{"stream_name":"stderr","time":769.845333833,"data":"  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,\n"}
+,{"stream_name":"stderr","time":769.845337543,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:184: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":769.845341844,"data":"  arrmean = um.true_divide(arrmean, div, out=arrmean,\n"}
+,{"stream_name":"stderr","time":769.845345735,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:219: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":769.845349909,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stderr","time":769.845353641,"data":"\n"}
+,{"stream_name":"stderr","time":769.845357275,"data":"/tmp/ipykernel_23/655974286.py:101: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":769.845361253,"data":"  tr = [ps(DF, \"job1\", prot, m, g, t).mean() for t in range(lastT[prot] + 1)]; f_ = ps(DF, \"job1\", prot, m, g)\n"}
+,{"stream_name":"stderr","time":769.845366025,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":769.845369782,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stderr","time":769.845374057,"data":"/tmp/ipykernel_23/655974286.py:102: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":769.845378646,"data":"  print(f\"   {m:24s} \" + \" \".join(f\"{x:6.2f}\" for x in tr) + f\" | {f_.mean():6.2f}±{f_.std(ddof=1):.2f}\")\n"}
+,{"stream_name":"stderr","time":769.845394454,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:227: RuntimeWarning: Degrees of freedom \u003c= 0 for slice\n"}
+,{"stream_name":"stderr","time":769.845398768,"data":"  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,\n"}
+,{"stream_name":"stderr","time":769.845402514,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:184: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":769.845406467,"data":"  arrmean = um.true_divide(arrmean, div, out=arrmean,\n"}
+,{"stream_name":"stderr","time":769.845411104,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:219: RuntimeWarning: invalid value encountered in scalar divide\n"}
+,{"stream_name":"stderr","time":769.84541506,"data":"  ret = ret.dtype.type(ret / rcount)\n"}
+,{"stream_name":"stdout","time":770.022786187,"data":"   A one-shot: U4              nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022829742,"data":"   B oracle: G                 nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022835235,"data":"   B oracle: U4                nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022839685,"data":"-- area_large\n"}
+,{"stream_name":"stdout","time":770.022843752,"data":"   G-naive                   76.81  78.91  81.00  78.24  80.25  79.80  78.66  80.25 |  80.25±0.01\n"}
+,{"stream_name":"stdout","time":770.022848299,"data":"   G-dedup                   76.81  79.89  82.41  79.49  79.69  78.49  77.19  78.41 |  78.41±0.05\n"}
+,{"stream_name":"stdout","time":770.02285279,"data":"   L-cl                      75.16  75.66  77.37  72.51  71.89  71.29  69.10  70.79 |  70.79±0.00\n"}
+,{"stream_name":"stdout","time":770.022856832,"data":"   L-dedup                   75.16  76.53  78.16  73.00  71.58  70.38  68.09  69.47 |  69.47±0.00\n"}
+,{"stream_name":"stdout","time":770.022860761,"data":"   U4-cl[G-naive]            76.50  78.76  80.65  77.35  79.42  80.01  78.60  79.77 |  79.77±0.27\n"}
+,{"stream_name":"stdout","time":770.022864916,"data":"   U4-cl[G-dedup]            76.50  79.23  81.37  77.50  78.81  78.34  76.66  77.60 |  77.60±0.26\n"}
+,{"stream_name":"stdout","time":770.022869076,"data":"   U4-cl[G-dedup,L-dedup]    76.50  79.76  82.07  78.33  79.11  78.30  76.71  77.53 |  77.53±0.33\n"}
+,{"stream_name":"stdout","time":770.022872933,"data":"   A one-shot: G               nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022877139,"data":"   A one-shot: U4              nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022881384,"data":"   B oracle: G                 nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022885639,"data":"   B oracle: U4                nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.022889919,"data":"-- not_largest\n"}
+,{"stream_name":"stdout","time":770.242429648,"data":"   G-naive                   82.10  72.56  68.52  66.37  64.57  64.83  64.43  64.27 |  64.27±0.07\n"}
+,{"stream_name":"stdout","time":770.24245295,"data":"   G-dedup                   82.10  74.04  70.84  69.05  68.56  69.16  68.55  68.80 |  68.80±0.00\n"}
+,{"stream_name":"stdout","time":770.242458456,"data":"   L-cl                      84.61  78.19  72.93  69.69  68.75  68.55  67.52  67.47 |  67.47±0.00\n"}
+,{"stream_name":"stdout","time":770.242462627,"data":"   L-dedup                   84.61  79.25  74.09  71.25  70.46  70.14  68.89  68.99 |  68.99±0.00\n"}
+,{"stream_name":"stdout","time":770.242476224,"data":"   U4-cl[G-naive]            85.93  78.46  73.60  71.13  70.33  70.45  69.65  69.47 |  69.47±0.08\n"}
+,{"stream_name":"stdout","time":770.242480619,"data":"   U4-cl[G-dedup]            85.93  78.78  74.29  71.74  71.62  72.28  71.15  71.24 |  71.24±0.16\n"}
+,{"stream_name":"stdout","time":770.242484447,"data":"   U4-cl[G-dedup,L-dedup]    85.93  79.53  75.35  72.81  72.69  73.09  72.07  72.20 |  72.20±0.10\n"}
+,{"stream_name":"stdout","time":770.242488334,"data":"   A one-shot: G               nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.242492247,"data":"   A one-shot: U4              nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.242495982,"data":"   B oracle: G                 nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.242499714,"data":"   B oracle: U4                nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.242503447,"data":"-- all\n"}
+,{"stream_name":"stdout","time":770.242506919,"data":"   G-naive                   89.54  85.47  82.42  80.67  79.52  79.27  78.30  78.34 |  78.34±0.04\n"}
+,{"stream_name":"stdout","time":770.242510613,"data":"   G-dedup                   89.54  86.13  83.86  82.35  81.43  81.41  80.39  80.51 |  80.51±0.01\n"}
+,{"stream_name":"stdout","time":770.242514299,"data":"   L-cl                      91.69  87.24  84.07  80.79  79.67  79.27  77.69  77.77 |  77.77±0.00\n"}
+,{"stream_name":"stdout","time":770.242517989,"data":"   L-dedup                   91.69  87.79  84.89  81.62  80.53  79.77  78.12  78.22 |  78.22±0.00\n"}
+,{"stream_name":"stdout","time":770.342173122,"data":"   U4-cl[G-naive]            92.47  87.91  85.16  82.83  82.04  82.19  81.11  81.14 |  81.14±0.09\n"}
+,{"stream_name":"stdout","time":770.342196998,"data":"   U4-cl[G-dedup]            92.47  88.08  85.59  83.22  82.68  83.08  81.74  81.83 |  81.83±0.14\n"}
+,{"stream_name":"stdout","time":770.342202388,"data":"   U4-cl[G-dedup,L-dedup]    92.47  88.46  86.28  84.02  83.30  83.45  82.18  82.28 |  82.28±0.12\n"}
+,{"stream_name":"stdout","time":770.342206258,"data":"   A one-shot: G               nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.342210433,"data":"   A one-shot: U4              nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.342214545,"data":"   B oracle: G                 nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.342218816,"data":"   B oracle: U4                nan    nan    nan    nan    nan    nan    nan    nan |    nan±nan\n"}
+,{"stream_name":"stdout","time":770.342222372,"data":"   L-dedup - L-cl (last task): area_small:+2.024 area_medium:+1.097 area_large:-1.323 not_largest:+1.514 all:+0.449\n"}
+,{"stream_name":"stdout","time":770.342226009,"data":"\n"}
+,{"stream_name":"stdout","time":770.342229166,"data":"=== job1_unused_val\n"}
+,{"stream_name":"stdout","time":773.034367636,"data":"unused val: (30137, 80) from /kaggle/input/notebooks/pmaiiiii/mlcil-w2-nb7-dinov3b/feats_dinov3b\n"}
+,{"stream_name":"stdout","time":778.08622279,"data":"status FAILED: job1_checks,job1_unused_val\n"}
+,{"stream_name":"stderr","time":778.087357483,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":778.087382005,"data":"  File \"/tmp/ipykernel_23/655974286.py\", line 115, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":778.087399292,"data":"    Lsc = np.asarray(LSu[KEYS.index(f\"{prot}|main|{seed}\")], dtype=np.float32)          # L-cl scores of NB7 (same weights, checked above)\n"}
+,{"stream_name":"stderr","time":778.087403882,"data":"                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":778.08740787,"data":"ValueError: 'B0-C10|main|0' is not in list\n"}
+,{"stream_name":"stderr","time":778.087411581,"data":"\n"}
+,{"stream_name":"stderr","time":778.087415019,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":778.087418463,"data":"  File \"/tmp/ipykernel_23/655974286.py\", line 115, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":778.087422529,"data":"    Lsc = np.asarray(LSu[KEYS.index(f\"{prot}|main|{seed}\")], dtype=np.float32)          # L-cl scores of NB7 (same weights, checked above)\n"}
+,{"stream_name":"stderr","time":778.087426523,"data":"                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":778.087430909,"data":"ValueError: 'B0-C10|main|0' is not in list\n"}
+,{"stream_name":"stderr","time":781.5955049,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":781.595532156,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":781.767667492,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":781.767693369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":782.553876537,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":782.64137416,"data":"[NbConvertApp] Writing 87539 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":785.131926506,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":785.873131412,"data":"[NbConvertApp] Writing 629957 bytes to __results__.html\n"}
+]
