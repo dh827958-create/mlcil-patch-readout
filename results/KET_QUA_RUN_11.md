@@ -16,12 +16,12 @@ Notebook: `kaggle/run10/r11.py`, `r11_ap.py`, `r11_worker.py`. Đầu ra: `kaggl
 
 | Phương pháp | Tham số học | Cấu hình |
 |---|---|---|
-| L[V0 PCA-256] | 20.480 | 256 × 80; cơ sở PCA 768 × 256 cố định (196.608). không học |
+| L[V0 PCA-256] | 20.480 | 256 × 80; cơ sở PCA 768 × 256 cố định (196.608), không học |
 | L[V2 gốc 768] | 61.440 | 768 × 80 |
-| L[RP 8192] | 655.360 | 8192 × 80; ma trận chiếu ngẫu nhiên 768 × 8192 cố định (6.291.456). không học |
-| AP-S | 679.632 | chiếu tuyến tính 768 → 256 (áp cho CLS và patch). 4 head (64 chiều/head). MLP ×1.5 |
-| AP-M | 1.511.120 | chiếu tuyến tính 768 → 384. 6 head. MLP ×2 |
-| AP-L | 7.151.696 | bản Run 10: 768 chiều. 12 head. MLP ×4. không chiếu |
+| L[RP 8192] | 655.360 | 8192 × 80; ma trận chiếu ngẫu nhiên 768 × 8192 cố định (6.291.456), không học |
+| AP-S | 679.632 | chiếu tuyến tính 768 → 256 (áp cho CLS và patch), 4 head (64 chiều/head), MLP ×1,5 |
+| AP-M | 1.511.120 | chiếu tuyến tính 768 → 384, 6 head, MLP ×2 |
+| AP-L | 7.151.696 | bản Run 10: 768 chiều, 12 head, MLP ×4, không chiếu |
 
 ## DINOv2-B
 
