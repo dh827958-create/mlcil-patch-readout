@@ -1,0 +1,18 @@
+{
+ "id": "dyhngg/mlcil-run6-o365-dinov3b",
+ "title": "mlcil-run6-o365-dinov3b",
+ "code_file": "mlcil-run6-o365-dinov3b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jacoubreacher/obj365val"
+ ],
+ "kernel_sources": [
+  "dyhngg/mlcil-run3-o365-dinov3b"
+ ],
+ "competition_sources": []
+}

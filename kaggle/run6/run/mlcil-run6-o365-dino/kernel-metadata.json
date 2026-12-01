@@ -1,0 +1,18 @@
+{
+ "id": "nlnk1607/mlcil-run6-o365-dino",
+ "title": "mlcil-run6-o365-dino",
+ "code_file": "mlcil-run6-o365-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jacoubreacher/obj365val"
+ ],
+ "kernel_sources": [
+  "nlnk1607/mlcil-run3-o365-dino"
+ ],
+ "competition_sources": []
+}
