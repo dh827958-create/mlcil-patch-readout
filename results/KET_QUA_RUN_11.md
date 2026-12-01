@@ -49,11 +49,11 @@ Cấu hình AP được chọn trên phần giữ lại (lưới lr {1e-4, 3e-4,
 
 | Bản | lr | epoch | mAP holdout | lr ở biên lưới | epoch ở biên |
 |---|---|---|---|---|---|
-| AP-S | 0.001 | 8 | 87,16 | có | không |
-| AP-M | 0.0003 | 12 | 87,51 | không | không |
-| AP-L | 0.0003 | 6 | 87,76 | không | không |
+| AP-S | 1e-3 | 8 | 87,16 | có | không |
+| AP-M | 3e-4 | 12 | 87,51 | không | không |
+| AP-L | 3e-4 | 6 | 87,76 | không | không |
 
-AP-L huấn luyện lại ở đây (chỉ để đo thời gian) chọn lr 0.0003, epoch 6, holdout 87,76; Run 10 chọn lr 0.0003, epoch 6, holdout 87,76. mAP của AP-L trong bảng là số của Run 10.
+AP-L huấn luyện lại ở đây (chỉ để đo thời gian) chọn lr 3e-4, epoch 6, holdout 87,76; Run 10 chọn lr 3e-4, epoch 6, holdout 87,76. mAP của AP-L trong bảng là số của Run 10.
 
 Thời gian học (giây-GPU, T4):
 
@@ -65,7 +65,7 @@ Thời gian học (giây-GPU, T4):
 | L[RP 8192] (1 GPU) | cộng dồn 512,20 + giải 8 eps 14,39 | — | — |
 | L[V2] (1 GPU) | cộng dồn 9,50 + giải 8 eps 0,08 | — | — |
 
-Đọc patch từ đĩa cho phần đo L: 49,20 s (không tính vào trên), Tổng notebook: 4585 s. CLS test-C chạy lại so với CLS đã lưu: cosine tối thiểu 0.9999999.
+Đọc patch từ đĩa cho phần đo L: 49,20 s (không tính vào trên). Tổng notebook: 4585 s. CLS test-C chạy lại so với CLS đã lưu: cosine tối thiểu 0,9999999.
 
 ## DINOv3-B
 
@@ -93,11 +93,11 @@ Cấu hình AP được chọn trên phần giữ lại (lưới lr {1e-4, 3e-4,
 
 | Bản | lr | epoch | mAP holdout | lr ở biên lưới | epoch ở biên |
 |---|---|---|---|---|---|
-| AP-S | 0.0003 | 12 | 85,15 | không | không |
-| AP-M | 0.0003 | 12 | 86,37 | không | không |
-| AP-L | 0.0001 | 12 | 87,23 | có | không |
+| AP-S | 3e-4 | 12 | 85,15 | không | không |
+| AP-M | 3e-4 | 12 | 86,37 | không | không |
+| AP-L | 1e-4 | 12 | 87,23 | có | không |
 
-AP-L huấn luyện lại ở đây (chỉ để đo thời gian) chọn lr 0.0001, epoch 12, holdout 87,23; Run 10 chọn lr 0.0001, epoch 12, holdout 87,23. mAP của AP-L trong bảng là số của Run 10.
+AP-L huấn luyện lại ở đây (chỉ để đo thời gian) chọn lr 1e-4, epoch 12, holdout 87,23; Run 10 chọn lr 1e-4, epoch 12, holdout 87,23. mAP của AP-L trong bảng là số của Run 10.
 
 Thời gian học (giây-GPU, T4):
 
@@ -109,7 +109,7 @@ Thời gian học (giây-GPU, T4):
 | L[RP 8192] (1 GPU) | cộng dồn 373,10 + giải 8 eps 14,10 | — | — |
 | L[V2] (1 GPU) | cộng dồn 6,60 + giải 8 eps 0,08 | — | — |
 
-Đọc patch từ đĩa cho phần đo L: 39,40 s (không tính vào trên), Tổng notebook: 3344 s. CLS test-C chạy lại so với CLS đã lưu: cosine tối thiểu 0.9999999.
+Đọc patch từ đĩa cho phần đo L: 39,40 s (không tính vào trên). Tổng notebook: 3344 s. CLS test-C chạy lại so với CLS đã lưu: cosine tối thiểu 0,9999999.
 
 ## Sai lệch so với prompt
 
