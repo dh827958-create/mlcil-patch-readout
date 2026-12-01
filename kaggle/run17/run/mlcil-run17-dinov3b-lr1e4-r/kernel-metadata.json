@@ -1,0 +1,18 @@
+{
+ "id": "testing36/mlcil-run17-dinov3b-lr1e4-r",
+ "title": "mlcil-run17-dinov3b-lr1e4-r",
+ "code_file": "mlcil-run17-dinov3b-lr1e4-r.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "testing36/mlcil-run17-dinov3b-lr1e4"
+ ],
+ "competition_sources": []
+}
