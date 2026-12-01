@@ -20,8 +20,9 @@ if kind == "b":
 else:
     cells = base + ["%%writefile f2_merge.py\n" + f2[:f2.index("# ============ 3.")] + "# ============ 3.\n",
                     "%%writefile worker_nb1.py\n" + w[:w.index('elif mode == "pcafit":')] + w[w.index('STATS["seconds"] = round(time.time() - t0, 1)'):],
-                    "%%writefile r10_ap.py\n" + rd(f"{H}/r10_ap.py"), "%%writefile r10_worker.py\n" + rd(f"{H}/r10_worker.py"), r6s, rd(f"{H}/r10.py")]
-    ks += [f"{own}/mlcil-w1-extract-{bk}-448"] + ([f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}"] if kind == "l18" else [])
+                    "%%writefile r10_ap.py\n" + rd(f"{H}/r10_ap.py"), "%%writefile r10_worker.py\n" + rd(f"{H}/r10_worker.py"), r6s] + \
+                   ([rd(f"{H}/r10.py")] if kind != "t9" else ["%%writefile r10.py\n" + rd(f"{H}/r10.py"), rd(f"{H}/r10t.py")])
+    ks += [f"{own}/mlcil-w1-extract-{bk}-448"] + ([f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}"] if kind == "l18" else [f"{own}/mlcil-run10-a9-{bk}"] if kind == "t9" else [])
 slug = f"mlcil-run10-{kind}-{bk}"; d = f"{H}/run/{slug}"; os.makedirs(d, exist_ok=True)
 json.dump({"cells": [cell(c) for c in cells], "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}}, "nbformat": 4, "nbformat_minor": 5}, open(f"{d}/{slug}.ipynb", "w"))
 json.dump({"id": f"{own}/{slug}", "title": slug, "code_file": f"{slug}.ipynb", "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True,
