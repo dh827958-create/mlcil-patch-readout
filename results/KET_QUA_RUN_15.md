@@ -199,7 +199,7 @@ Chỉ báo số, bản L so với bản B (Run 10, 18k), nhóm all: LP-G: 82,43 
 
 Chọn trên phần giữ lại: L[V0]: eps 1e-07, k 3 (eps ở biên); L[V2]: eps 1e-07, k 1 (eps ở biên); L[V3-8192]: eps 0.0001, k 1; G λ 0.01; LP-G lr 0.001, epoch 70; α S 3, α S[LP] 2. PCA-256 giữ 69.3 % phương sai.
 
-Thời gian và bộ nhớ: g0: 724 s (backbone 653, thống kê 0), GPU tối đa 1.88 GB; g1: 699 s (backbone 632, thống kê 0), GPU tối đa 1.88 GB; giải V0+V2 1.0 s, V3 14.0 s; RAM tối đa 5.7 GB.
+Thời gian và bộ nhớ (T4): lượt 1 (phần khớp) g0: 1020 s (backbone 754, thống kê gốc 5, thống kê RP 255, chấm 0), GPU tối đa 2.68 GB; lượt 1 (phần khớp) g1: 1001 s (backbone 734, thống kê gốc 5, thống kê RP 257, chấm 0), GPU tối đa 2.68 GB; lượt 2 (giữ lại + test-C) g0: 724 s (backbone 653, thống kê gốc 0, thống kê RP 0, chấm 70), GPU tối đa 1.88 GB; lượt 2 (giữ lại + test-C) g1: 699 s (backbone 632, thống kê gốc 0, thống kê RP 0, chấm 66), GPU tối đa 1.88 GB; giải V0+V2 1.0 s, V3 14.0 s; RAM tối đa 5.7 GB.
 
 ## Phần C: attentive probe trên Objects365
 
