@@ -1,0 +1,25 @@
+{
+ "id": "emmdua/mlcil-run10s-dino",
+ "title": "mlcil-run10s-dino",
+ "code_file": "mlcil-run10s-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "emmdua/mlcil-full-full-dino-p01",
+  "emmdua/mlcil-full-full-dino-p23",
+  "emmdua/mlcil-full-full-dino-p45",
+  "emmdua/mlcil-full-full-dino-p67",
+  "emmdua/mlcil-w1-extract-dino-448",
+  "emmdua/mlcil-run10-a9-dino",
+  "emmdua/mlcil-run10-p2-dino",
+  "emmdua/mlcil-run10-l18-dino"
+ ],
+ "competition_sources": []
+}
