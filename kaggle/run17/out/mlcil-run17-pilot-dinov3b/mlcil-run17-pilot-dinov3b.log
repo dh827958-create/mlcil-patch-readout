@@ -1,0 +1,35 @@
+[{"stream_name":"stderr","time":6.083791267,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.083825542,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.910814585,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.910844807,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.910851615,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.910859074,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.466694168,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.466740911,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.466747013,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.466751567,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.849834331,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":8.871113266,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":8.891489471,"data":"Writing r10_ap.py\n"}
+,{"stream_name":"stdout","time":27.204492122,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":39.865826044,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":39.865871886,"data":"{'fit': 57665, 'hold': 14416, 'testc': 10000}\n"}
+,{"stream_name":"stderr","time":41.455801584,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":41.455828559,"data":"\n"}
+,{"stream_name":"stderr","time":41.455833479,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":48.340577139,"data":"\n"}
+,{"stream_name":"stdout","time":48.340611092,"data":"=== token_check\n"}
+,{"stream_name":"stdout","time":61.748600745,"data":"token check {'token_cos_min': 0.9999998807907104, 'cls_cos_min': 0.9999998807907104, 'token_maxabs': 0.0, 'token_check_pass': True}\n"}
+,{"stream_name":"stdout","time":61.751602109,"data":"\n"}
+,{"stream_name":"stdout","time":61.751623391,"data":"=== timing\n"}
+,{"stream_name":"stdout","time":220.744794823,"data":"timing {'train_images': 2000, 'train_s': 126.15858554840088, 'backbone_s_max_gpu': 122.92649579048157, 'probe_s': 1.642543077468872, 'eval_images': 500, 'eval_s': 32.76927161216736, 'epoch_est_s': 4582.271056946278, 'total_est_h_per_lr': 7.819169937200281, 'fits_12h_session': True}\n"}
+,{"stream_name":"stdout","time":220.745742899,"data":"status OK 193.7\n"}
+,{"stream_name":"stderr","time":226.409964491,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":226.410017502,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":226.54895885,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":226.548989029,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":227.29335811,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":227.384302597,"data":"[NbConvertApp] Writing 942930 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":229.984518034,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":230.623548685,"data":"[NbConvertApp] Writing 1343696 bytes to __results__.html\n"}
+]
