@@ -7,11 +7,13 @@ PRED = """# PREDICTIONS (fixed before running), each backbone, group "all", test
 #  Q5 on Objects365: LP-G - G <= +1.0.   G-w, U4[LP], S[LP] on Objects365: report only.
 """
 cell = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s}
-if kind == "coco":
+if kind in ("coco", "p4"):
     LF = sys.argv[4] if len(sys.argv) > 4 else f"{R}/data/full_coco_lists.npz"; LB = open(LF, "rb").read(); NP = {"dino": 8, "dinov3b": 4}[bk]
     cfg = PRED + f'BACKBONE = "{bk}"\nMODE = "full"\nNPARTS = {NP}\nCOMMIT = "{COMMIT}"\nLISTS_SHA256 = "{hashlib.sha256(LB).hexdigest()}"\nLISTS_B64 = "{base64.b64encode(LB).decode()}"\n'
-    cells = [cfg, "%%writefile lib_nb2.py\n" + rd(f"{K}/nb2/src/c2_lib.py"), "%%writefile f0_common.py\n" + rd(f"{K}/full/src/f0_common.py"), "%%writefile f2_merge.py\n" + rd(f"{K}/full/src/f2_merge.py"), rd(f"{H}/r6_coco.py")]
-    ks = [f"{own}/mlcil-full-full-{bk}-p{a}{a + 1}" for a in range(0, NP, 2)]; ds = ["jeffaudi/coco-2014-dataset-for-yolov3"]; slug = f"mlcil-run6-coco-{bk}"
+    base = [cfg, "%%writefile lib_nb2.py\n" + rd(f"{K}/nb2/src/c2_lib.py"), "%%writefile f0_common.py\n" + rd(f"{K}/full/src/f0_common.py"), "%%writefile f2_merge.py\n" + rd(f"{K}/full/src/f2_merge.py")]
+    cells = base + ([rd(f"{H}/r6_coco.py")] if kind == "coco" else ["%%writefile r6_coco.py\n" + rd(f"{H}/r6_coco.py"), rd(f"{H}/r6_p4.py")])
+    ks = [f"{own}/mlcil-full-full-{bk}-p{a}{a + 1}" for a in range(0, NP, 2)] + ([] if kind == "coco" else [f"{own}/mlcil-full-full-{bk}-merge", f"{own}/mlcil-run5-{bk}"])
+    ds = ["jeffaudi/coco-2014-dataset-for-yolov3"]; slug = f"mlcil-run6-{'coco' if kind == 'coco' else 'p4'}-{bk}"
 else:
     LF = sys.argv[4] if len(sys.argv) > 4 else f"{R}/data/o365_run3_lists_ids.npz"; LB = open(LF, "rb").read()
     SPEC = {"dino": ("vit_base_patch14_reg4_dinov2.lvd142m", 14, False), "dinov3b": ("vit_base_patch16_dinov3.lvd1689m", 16, True)}; MODEL, PATCH, FP32 = SPEC[bk]
