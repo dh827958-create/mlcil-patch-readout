@@ -1,0 +1,151 @@
+[{"stream_name":"stderr","time":7.164753201,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.164806511,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.134310541,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.134337128,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.134342713,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.13434769,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.807905213,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.807930138,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.807935433,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.807939834,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.376238615,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":10.409428042,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":10.455301926,"data":"Writing f2_merge.py\n"}
+,{"stream_name":"stdout","time":19.423303293,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":35.327762644,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":35.327799313,"data":"\n"}
+,{"stream_name":"stdout","time":35.327805684,"data":"=== parts\n"}
+,{"stream_name":"stdout","time":38.79150293,"data":"parts cover the lists exactly: {'train': {'n': 72081, 'expected': 72081, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'val': {'n': 40137, 'expected': 40137, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'testc': {'n': 10000, 'expected': 10000, 'duplicates': 0, 'missing': 0, 'extra': 0}}\n"}
+,{"stream_name":"stdout","time":116.780304577,"data":"block Gram vs per-image features (max rel): 1.522774557336816e-17\n"}
+,{"stream_name":"stdout","time":116.780338619,"data":"\n"}
+,{"stream_name":"stdout","time":116.780344504,"data":"=== patch_sets\n"}
+,{"stream_name":"stdout","time":168.705438445,"data":"{'train': 14416, 'val_old': 10000, 'val_unused': 30137, 'testc': 10000}\n"}
+,{"stream_name":"stdout","time":168.705478566,"data":"\n"}
+,{"stream_name":"stdout","time":168.705485601,"data":"=== meta\n"}
+,{"stream_name":"stdout","time":192.981467572,"data":"{'val_old': (10000, 80), 'val_unused': (30137, 80), 'testc': (10000, 80)}\n"}
+,{"stream_name":"stdout","time":193.282678702,"data":"\n"}
+,{"stream_name":"stdout","time":193.282714837,"data":"=== P1\n"}
+,{"stream_name":"stderr","time":194.934744541,"data":"/tmp/ipykernel_23/3469155753.py:12: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":194.934815437,"data":"  torch.manual_seed(0); mu, sd = Xa.mean(0), Xa.std(0) + 1e-6; stop = stop or epochs\n"}
+,{"stream_name":"stderr","time":194.93482314,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:139: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":194.934841745,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stderr","time":194.934846289,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:227: RuntimeWarning: Degrees of freedom \u003c= 0 for slice\n"}
+,{"stream_name":"stderr","time":194.934853593,"data":"  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,\n"}
+,{"stream_name":"stderr","time":194.934870963,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:184: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":194.934874249,"data":"  arrmean = um.true_divide(arrmean, div, out=arrmean,\n"}
+,{"stream_name":"stderr","time":194.93487703,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:216: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":194.934879935,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stderr","time":194.93488266,"data":"\n"}
+,{"stream_name":"stderr","time":194.934885297,"data":"/tmp/ipykernel_23/3469155753.py:12: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":194.93488811,"data":"  torch.manual_seed(0); mu, sd = Xa.mean(0), Xa.std(0) + 1e-6; stop = stop or epochs\n"}
+,{"stream_name":"stderr","time":194.934890932,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:139: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":194.934893806,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stderr","time":194.934896436,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:227: RuntimeWarning: Degrees of freedom \u003c= 0 for slice\n"}
+,{"stream_name":"stderr","time":194.934899346,"data":"  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,\n"}
+,{"stream_name":"stderr","time":194.934902116,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:184: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":194.934904958,"data":"  arrmean = um.true_divide(arrmean, div, out=arrmean,\n"}
+,{"stream_name":"stderr","time":194.934907647,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:216: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":194.9349106,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stdout","time":200.807360586,"data":"[P1 n=5000] lr=0.0003: best epoch 10 hold 3.87 (6s)\n"}
+,{"stream_name":"stderr","time":201.000831115,"data":"/tmp/ipykernel_23/3469155753.py:12: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":201.000865107,"data":"  torch.manual_seed(0); mu, sd = Xa.mean(0), Xa.std(0) + 1e-6; stop = stop or epochs\n"}
+,{"stream_name":"stderr","time":201.000871973,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:139: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":201.000877627,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stderr","time":201.000889222,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:227: RuntimeWarning: Degrees of freedom \u003c= 0 for slice\n"}
+,{"stream_name":"stderr","time":201.000894753,"data":"  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,\n"}
+,{"stream_name":"stderr","time":201.00089831,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:184: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":201.000901959,"data":"  arrmean = um.true_divide(arrmean, div, out=arrmean,\n"}
+,{"stream_name":"stderr","time":201.000905481,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:216: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":201.000922316,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stderr","time":201.000925427,"data":"\n"}
+,{"stream_name":"stderr","time":201.000928192,"data":"/tmp/ipykernel_23/3469155753.py:12: RuntimeWarning: Mean of empty slice.\n"}
+,{"stream_name":"stderr","time":201.000931147,"data":"  torch.manual_seed(0); mu, sd = Xa.mean(0), Xa.std(0) + 1e-6; stop = stop or epochs\n"}
+,{"stream_name":"stderr","time":201.000934532,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:139: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":201.000937873,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stderr","time":201.000940643,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:227: RuntimeWarning: Degrees of freedom \u003c= 0 for slice\n"}
+,{"stream_name":"stderr","time":201.000943707,"data":"  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,\n"}
+,{"stream_name":"stderr","time":201.000946596,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:184: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":201.000949643,"data":"  arrmean = um.true_divide(arrmean, div, out=arrmean,\n"}
+,{"stream_name":"stderr","time":201.000952472,"data":"/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:216: RuntimeWarning: invalid value encountered in divide\n"}
+,{"stream_name":"stderr","time":201.000955575,"data":"  ret = um.true_divide(\n"}
+,{"stream_name":"stdout","time":201.198337555,"data":"[P1 n=5000] lr=0.001: best epoch 10 hold 3.87 (0s)\n"}
+,{"stream_name":"stdout","time":203.278997325,"data":"P1 n=5000: test-C all G 75.54 LP-G 70.59 (10.0s)\n"}
+,{"stream_name":"stdout","time":204.898754721,"data":"[P1 n=10000] lr=0.0003: best epoch 10 hold 3.76 (1s)\n"}
+,{"stream_name":"stdout","time":205.595036245,"data":"[P1 n=10000] lr=0.001: best epoch 10 hold 3.76 (1s)\n"}
+,{"stream_name":"stdout","time":207.236368195,"data":"P1 n=10000: test-C all G 78.96 LP-G 73.77 (4.0s)\n"}
+,{"stream_name":"stdout","time":221.764915275,"data":"[P1 n=20000] lr=0.0003: best epoch 290 hold 76.68 (12s)\n"}
+,{"stream_name":"stdout","time":233.891229624,"data":"[P1 n=20000] lr=0.001: best epoch 120 hold 76.93 (12s)\n"}
+,{"stream_name":"stdout","time":245.440492657,"data":"P1 n=20000: test-C all G 79.31 LP-G 80.40 (38.2s)\n"}
+,{"stream_name":"stdout","time":286.621489347,"data":"[P1 n=40000] lr=0.0003: best epoch 220 hold 81.96 (38s)\n"}
+,{"stream_name":"stdout","time":324.979838763,"data":"[P1 n=40000] lr=0.001: best epoch 50 hold 81.62 (38s)\n"}
+,{"stream_name":"stdout","time":364.06646912,"data":"P1 n=40000: test-C all G 81.25 LP-G 82.84 (118.6s)\n"}
+,{"stream_name":"stdout","time":448.067512368,"data":"[P1 n=72081] lr=0.0003: best epoch 100 hold 83.50 (79s)\n"}
+,{"stream_name":"stdout","time":527.629030662,"data":"[P1 n=72081] lr=0.001: best epoch 40 hold 83.01 (80s)\n"}
+,{"stream_name":"stdout","time":560.130756519,"data":"P1 n=72081: test-C all G 81.69 LP-G 83.95 (196.1s)\n"}
+,{"stream_name":"stdout","time":2726.439084278,"data":"Q1 {'diff_by_n': {'5000': -4.9490203857421875, '10000': -5.189704895019531, '20000': 1.0865631103515625, '40000': 1.5892562866210938, '72081': 2.258941650390625}, 'pass': False} -\u003e SAI\n"}
+,{"stream_name":"stdout","time":2726.439169735,"data":"\n"}
+,{"stream_name":"stdout","time":2726.439182306,"data":"=== P2_G_LP\n"}
+,{"stream_name":"stdout","time":2812.432007,"data":"[P2 LP-G] lr=0.0003: best epoch 100 hold 83.50 (81s)\n"}
+,{"stream_name":"stdout","time":2892.726044366,"data":"[P2 LP-G] lr=0.001: best epoch 40 hold 83.01 (80s)\n"}
+,{"stream_name":"stdout","time":2924.792710845,"data":"\n"}
+,{"stream_name":"stdout","time":2924.792756942,"data":"=== P2a_LP-MSE\n"}
+,{"stream_name":"stdout","time":3002.821978818,"data":"[P2 LP-MSE] lr=0.0003: best epoch 270 hold 81.46 (78s)\n"}
+,{"stream_name":"stdout","time":3080.151759709,"data":"[P2 LP-MSE] lr=0.001: best epoch 300 hold 81.44 (77s)\n"}
+,{"stream_name":"stdout","time":3158.882491244,"data":"\n"}
+,{"stream_name":"stdout","time":3158.882552811,"data":"=== P2b_G-std\n"}
+,{"stream_name":"stdout","time":3165.544767851,"data":"\n"}
+,{"stream_name":"stdout","time":3165.544806444,"data":"=== P2c_IRLS\n"}
+,{"stream_name":"stdout","time":3236.389051585,"data":"[IRLS] r=1e-07: hold k1:81.45 k2:82.67 k3:83.21 k5:79.35 (71s)\n"}
+,{"stream_name":"stdout","time":3306.291510695,"data":"[IRLS] r=1e-06: hold k1:81.45 k2:82.67 k3:83.22 k5:82.01 (70s)\n"}
+,{"stream_name":"stdout","time":3375.586572839,"data":"[IRLS] r=1e-05: hold k1:81.45 k2:82.67 k3:83.22 k5:82.06 (69s)\n"}
+,{"stream_name":"stdout","time":3444.776984003,"data":"[IRLS] r=0.0001: hold k1:81.45 k2:82.67 k3:83.23 k5:82.41 (69s)\n"}
+,{"stream_name":"stdout","time":3513.972092341,"data":"[IRLS] r=0.001: hold k1:81.42 k2:82.62 k3:83.28 k5:83.26 (69s)\n"}
+,{"stream_name":"stdout","time":3583.259628311,"data":"[IRLS] r=0.01: hold k1:81.16 k2:82.23 k3:82.85 k5:83.17 (69s)\n"}
+,{"stream_name":"stdout","time":3652.556527981,"data":"[IRLS] r=0.1: hold k1:79.79 k2:80.20 k3:80.15 k5:79.63 (69s)\n"}
+,{"stream_name":"stdout","time":3721.684599583,"data":"[IRLS] r=1.0: hold k1:75.67 k2:74.10 k3:72.62 k5:71.45 (69s)\n"}
+,{"stream_name":"stdout","time":3900.361398644,"data":"\n"}
+,{"stream_name":"stdout","time":3900.361445582,"data":"=== P2d_G-w\n"}
+,{"stream_name":"stdout","time":3922.168494012,"data":"G-w with w=1 vs ridge G (holdout scores, max abs): 1.0650508044385276e-06\n"}
+,{"stream_name":"stdout","time":3965.747272162,"data":"[G-w 2] r=1e-07 hold 81.80 (44s)\n"}
+,{"stream_name":"stdout","time":4009.528319682,"data":"[G-w 5] r=1e-07 hold 81.62 (44s)\n"}
+,{"stream_name":"stdout","time":4053.280088838,"data":"[G-w 10] r=0.001 hold 80.74 (44s)\n"}
+,{"stream_name":"stdout","time":4097.017779849,"data":"[G-w bal] r=0.01 hold 76.26 (44s)\n"}
+,{"stream_name":"stdout","time":4097.018991008,"data":"\n"}
+,{"stream_name":"stdout","time":4097.01901378,"data":"=== P2_report\n"}
+,{"stream_name":"stdout","time":4744.666663277,"data":"[P2 testc] G        area_small: 36.46 area_medium: 67.41 area_large: 82.98 not_largest: 70.35 all: 81.69\n"}
+,{"stream_name":"stdout","time":4744.6679585,"data":"[P2 testc] LP-G     area_small: 41.00 area_medium: 72.11 area_large: 86.96 not_largest: 74.21 all: 83.95\n"}
+,{"stream_name":"stdout","time":4744.669040916,"data":"[P2 testc] LP-MSE   area_small: 36.44 area_medium: 67.38 area_large: 82.88 not_largest: 70.30 all: 81.64\n"}
+,{"stream_name":"stdout","time":4744.66998153,"data":"[P2 testc] G-std    area_small: 36.45 area_medium: 67.44 area_large: 83.00 not_largest: 70.36 all: 81.69\n"}
+,{"stream_name":"stdout","time":4744.670993444,"data":"[P2 testc] IRLS-1   area_small: 36.46 area_medium: 67.43 area_large: 83.00 not_largest: 70.36 all: 81.69\n"}
+,{"stream_name":"stdout","time":4744.671955487,"data":"[P2 testc] IRLS-2   area_small: 38.67 area_medium: 69.91 area_large: 85.07 not_largest: 72.45 all: 83.01\n"}
+,{"stream_name":"stdout","time":4744.672897545,"data":"[P2 testc] IRLS-3   area_small: 40.16 area_medium: 71.41 area_large: 86.14 not_largest: 73.68 all: 83.78\n"}
+,{"stream_name":"stdout","time":4744.673931056,"data":"[P2 testc] IRLS-5   area_small: 41.14 area_medium: 72.03 area_large: 86.94 not_largest: 74.16 all: 83.90\n"}
+,{"stream_name":"stdout","time":4744.674904783,"data":"[P2 testc] G-w2     area_small: 37.72 area_medium: 68.10 area_large: 83.04 not_largest: 71.06 all: 82.11\n"}
+,{"stream_name":"stdout","time":4744.675913088,"data":"[P2 testc] G-w5     area_small: 37.78 area_medium: 67.96 area_large: 81.98 not_largest: 71.03 all: 81.97\n"}
+,{"stream_name":"stdout","time":4744.676856025,"data":"[P2 testc] G-w10    area_small: 37.16 area_medium: 66.63 area_large: 79.77 not_largest: 70.09 all: 81.17\n"}
+,{"stream_name":"stdout","time":4744.677830275,"data":"[P2 testc] G-wbal   area_small: 35.18 area_medium: 59.70 area_large: 71.42 not_largest: 65.14 all: 76.74\n"}
+,{"stream_name":"stdout","time":6702.872938206,"data":"[P2 val_unused] G        area_small: 31.63 area_medium: 66.31 area_large: 80.72 not_largest: 69.23 all: 81.24\n"}
+,{"stream_name":"stdout","time":6702.874317968,"data":"[P2 val_unused] LP-G     area_small: 35.22 area_medium: 70.90 area_large: 85.74 not_largest: 72.76 all: 83.51\n"}
+,{"stream_name":"stdout","time":6702.875202318,"data":"[P2 val_unused] LP-MSE   area_small: 31.66 area_medium: 66.28 area_large: 80.70 not_largest: 69.19 all: 81.21\n"}
+,{"stream_name":"stdout","time":6702.876675704,"data":"[P2 val_unused] G-std    area_small: 31.64 area_medium: 66.32 area_large: 80.73 not_largest: 69.24 all: 81.25\n"}
+,{"stream_name":"stdout","time":6702.877471778,"data":"[P2 val_unused] IRLS-1   area_small: 31.64 area_medium: 66.32 area_large: 80.73 not_largest: 69.24 all: 81.25\n"}
+,{"stream_name":"stdout","time":6702.878813533,"data":"[P2 val_unused] IRLS-2   area_small: 33.50 area_medium: 68.90 area_large: 82.98 not_largest: 71.34 all: 82.63\n"}
+,{"stream_name":"stdout","time":6702.879762176,"data":"[P2 val_unused] IRLS-3   area_small: 34.86 area_medium: 70.34 area_large: 84.36 not_largest: 72.52 all: 83.40\n"}
+,{"stream_name":"stdout","time":6702.880587612,"data":"[P2 val_unused] IRLS-5   area_small: 35.62 area_medium: 71.01 area_large: 85.61 not_largest: 72.94 all: 83.57\n"}
+,{"stream_name":"stdout","time":6702.881410582,"data":"[P2 val_unused] G-w2     area_small: 32.79 area_medium: 67.08 area_large: 80.53 not_largest: 69.97 all: 81.68\n"}
+,{"stream_name":"stdout","time":6702.88222368,"data":"[P2 val_unused] G-w5     area_small: 33.81 area_medium: 67.00 area_large: 79.56 not_largest: 70.01 all: 81.60\n"}
+,{"stream_name":"stdout","time":6702.883048689,"data":"[P2 val_unused] G-w10    area_small: 33.87 area_medium: 65.78 area_large: 77.81 not_largest: 69.13 all: 80.82\n"}
+,{"stream_name":"stdout","time":6702.883872098,"data":"[P2 val_unused] G-wbal   area_small: 31.91 area_medium: 59.17 area_large: 69.74 not_largest: 64.45 all: 76.49\n"}
+,{"stream_name":"stdout","time":6702.884782571,"data":"Q2 {'diff': -0.04448699951171875, 'pass': True} -\u003e ĐÚNG\n"}
+,{"stream_name":"stdout","time":6702.884798644,"data":"Q3 {'diff': 0.00640869140625, 'pass': True} -\u003e ĐÚNG\n"}
+,{"stream_name":"stdout","time":6702.884804187,"data":"Q4 {'diff': -0.04149627685546875, 'pass': True} -\u003e ĐÚNG\n"}
+,{"stream_name":"stdout","time":6702.8848104,"data":"status OK 6510.1 s\n"}
+,{"stream_name":"stderr","time":6708.999415152,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6708.999465451,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6709.203745708,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6709.203777339,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6710.12756408,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":6710.249490211,"data":"[NbConvertApp] Writing 1065818 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":6713.276466115,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6714.274406107,"data":"[NbConvertApp] Writing 1714432 bytes to __results__.html\n"}
+]
