@@ -1,0 +1,16 @@
+{
+ "id": "emmdua/mlcil-run9-dino-p45",
+ "title": "mlcil-run9-dino-p45",
+ "code_file": "mlcil-run9-dino-p45.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}

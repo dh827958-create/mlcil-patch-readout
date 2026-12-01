@@ -1,0 +1,24 @@
+{
+ "id": "pmaiiiii/mlcil-run9-dinov3b-merge",
+ "title": "mlcil-run9-dinov3b-merge",
+ "code_file": "mlcil-run9-dinov3b-merge.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3"
+ ],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-full-full-dinov3b-p01",
+  "pmaiiiii/mlcil-full-full-dinov3b-p23",
+  "pmaiiiii/mlcil-run9-dinov3b-p01",
+  "pmaiiiii/mlcil-run9-dinov3b-p23",
+  "pmaiiiii/mlcil-w1-extract-dinov3b-448",
+  "pmaiiiii/mlcil-run5-dinov3b",
+  "pmaiiiii/mlcil-full-full-dinov3b-merge"
+ ],
+ "competition_sources": []
+}
