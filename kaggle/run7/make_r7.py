@@ -11,7 +11,7 @@ cell = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, 
 LF = sys.argv[3] if len(sys.argv) > 3 else f"{R}/data/full_coco_lists.npz"; LB = open(LF, "rb").read(); NP = {"dino": 8, "dinov3b": 4}[bk]
 cfg = PRED + f'BACKBONE = "{bk}"\nMODE = "full"\nNPARTS = {NP}\nCOMMIT = "{COMMIT}"\nLISTS_SHA256 = "{hashlib.sha256(LB).hexdigest()}"\nLISTS_B64 = "{base64.b64encode(LB).decode()}"\n'
 r6 = rd(f"{K}/run6/r6_coco.py")
-cells = [cfg, "%%writefile lib_nb2.py\n" + rd(f"{K}/nb2/src/c2_lib.py"), "%%writefile f0_common.py\n" + rd(f"{K}/full/src/f0_common.py"), "%%writefile f2_merge.py\n" + rd(f"{K}/full/src/f2_merge.py"),
+cells = [cfg, "%%writefile lib_nb2.py\n" + rd(f"{K}/nb2/src/c2_lib.py"), "%%writefile f0_common.py\n" + rd(f"{K}/full/src/f0_common.py"), "%%writefile f2_merge.py\n" + (lambda t: t[:t.index("# ============ 5. run")] + "# ============ 5. run\n")(rd(f"{K}/full/src/f2_merge.py")),
          "%%writefile r6_coco.py\n" + r6[r6.index("EPA = 300"): r6.index("XT = FEAT")] + "XT = FEAT\n", rd(f"{H}/r7.py")]
 ks = [f"{own}/mlcil-full-full-{bk}-p{a}{a + 1}" for a in range(0, NP, 2)] + [f"{own}/mlcil-run5-{bk}", f"{own}/mlcil-run6-p4-{bk}"]
 slug = f"mlcil-run7-{bk}"; d = f"{H}/run/{slug}"; os.makedirs(d, exist_ok=True)
