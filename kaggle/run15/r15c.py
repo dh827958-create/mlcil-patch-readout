@@ -35,7 +35,9 @@ if KIND.startswith("csave"):
         print("saved", RES["save"], flush=True); assert DRYRUN or cs > 0.99, "re-run features differ from Run 3: stop"
 else:
     exec(open(f"{WORK}/r15_lib.py").read()); exec(open(f"{WORK}/r10_ap.py").read())
-    _r10 = open(f"{WORK}/r10.py").read(); exec(_r10[_r10.index("def lw(S, dif):"): _r10.index("def rp(d, dev):")]); exec(_r10[_r10.index("def train_ap(st, F, Hh, Y):"): _r10.index("def zs(h):")].replace("AP(DM)", "AP(DM, C=C)"))
+    _r10 = open(f"{WORK}/r10.py").read(); exec(_r10[_r10.index("def lw(S, dif):"): _r10.index("def rp(d, dev):")]); _ta = _r10[_r10.index("def train_ap(st, F, Hh, Y):"): _r10.index("def zs(h):")].replace("AP(DM)", "AP(DM, C=C)")
+    _o1, _o2 = "hp = st.patches(Hh); hc = st.cls[Hh];", "if hp.nbytes < 6e9 else None"; assert _ta.count(_o1) == 1 and _ta.count(_o2) == 1
+    exec(_ta.replace(_o1, "hc = st.cls[Hh]; hp = st.patches(Hh) if len(Hh) * NPI * DM * 2 < 6e9 else None;").replace(_o2, "if hp is not None else None"))   # no RAM copy of a large holdout
     def zs(h): return (h.mean(0), h.std(0) + 1e-8)
     def zz(a, s): return (a - s[0]) / s[1]
     class Store2:
@@ -52,8 +54,10 @@ else:
                 m = (js >= s.off[k]) & (js < s.off[k + 1]); w = np.where(m)[0]
                 if len(w): o = np.argsort(js[w]); out[w[o]] = P[js[w][o] - s.off[k]]
             return out
-    loc = {t: os.path.dirname(sorted(glob.glob(f"{INPUT}/**/patch_{t}.npy", recursive=True))[0]) for t in ("a", "b")}; ST = Store2([(loc["a"], "a"), (loc["b"], "b")])
-    F, Hh = np.where(~HOLD)[0], np.where(HOLD)[0]; Yh = YL[Hh].astype(np.uint8); RES["n"] = {"fit": int(len(F)), "hold": int(len(Hh)), "eval": int(len(EVAL)), "classes": int(C), "classes_evaluated": int(len(COLS))}
+    SEGS = ("a",) if KIND == "ctrain10" else ("a", "b"); USE = np.concatenate([HALF["ab".index(t)] for t in SEGS])   # ctrain10: fallback, first half of the learning list only
+    loc = {t: os.path.dirname(sorted(glob.glob(f"{INPUT}/**/patch_{t}.npy", recursive=True))[0]) for t in SEGS}; ST = Store2([(loc[t], t) for t in SEGS])
+    YL, FT, HOLD = YL[USE], FT[USE], HOLD[USE]
+    F, Hh = np.where(~HOLD)[0], np.where(HOLD)[0]; Yh = YL[Hh].astype(np.uint8); RES["n"] = {"learn_used": int(len(USE)), "fit": int(len(F)), "hold": int(len(Hh)), "eval": int(len(EVAL)), "classes": int(C), "classes_evaluated": int(len(COLS))}
     RES["checks"]["stored_cls_vs_run3_cos_min"] = cosmin(ST.cls, FT[:, :DM]); RES["timings"] = {}; print(RES["n"], RES["checks"], flush=True)
     J9 = sorted(glob.glob(f"{INPUT}/**/results_run9_o365_{BACKBONE}.json", recursive=True))
     with guard("L"):
@@ -61,7 +65,7 @@ else:
         t = time.time(); sc = score_rp(ST, Hh, WA); ie, kk, hmap, cand = select_ek(sc, 0, Yh); RES["timings"]["L_holdout_scoring"] = round(time.time() - t, 1); e = EPSG[ie]
         HL = sc[(0, kk)][:, ie * C:(ie + 1) * C].astype(np.float64); WS = WA[0][:, ie * C:(ie + 1) * C].float().cpu().numpy(); del WA, sc; gc.collect(); torch.cuda.empty_cache() if cuda else None
         RES["selected"] = {"L[V3-8192]": {"eps": e, "k": kk, "hold_mAP": hmap, "eps_at_grid_edge": e in (EPSG[0], EPSG[-1])}}
-        if J9:   # Run 9 scored the holdout with the same fit-only L (re-run backbone): same eps / k -> same holdout mAP up to fp16 token rounding
+        if J9 and KIND == "ctrain":   # Run 9 scored the holdout with the same fit-only L (re-run backbone): same eps / k -> same holdout mAP up to fp16 token rounding
             s9 = json.load(open(J9[0]))["selected9"]["L[V3-8192]"]; RES["checks"]["L_hold_mAP_at_run9_eps_k_minus_run9"] = cand[(s9["eps"], s9["k"])] - s9["hold_mAP"]; RES["checks"]["run9_L_selection"] = {"eps": s9["eps"], "k": s9["k"]}
         print("L", RES["selected"], RES["checks"], flush=True); save15()
     with guard("AP"):

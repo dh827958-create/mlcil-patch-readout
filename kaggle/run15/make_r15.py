@@ -31,7 +31,7 @@ else:
     cfg = PRED + f'KIND = "{kind}"\nBACKBONE = "{bk}"\nMODEL = "{MODEL}"\nPATCH = {PATCH}\nFP32 = {FP32}\nIMG_SIZE = 448\nBATCH = 32\nPCA_DIM = 256\nCOMMIT = "{COMMIT}"\nLISTS_SHA256 = "{hashlib.sha256(LB).hexdigest()}"\nLISTS_B64 = "{base64.b64encode(LB).decode()}"\n'
     cfg = cfg.replace("IMG_SIZE = 448", "IMG_SIZE = 224\nMINPOS = 1") if os.environ.get("R15_DRY224") else cfg
     cells = [cfg, "%%writefile lib_nb2.py\n" + rd(f"{K}/nb2/src/c2_lib.py"), "%%writefile r3_main.py\n" + rd(f"{K}/run3/r3_main.py"), "%%writefile r6_o365.py\n" + rd(f"{K}/run6/r6_o365.py"), W1] + LIBS + [rd(f"{H}/r15c.py")]
-    ks = [f"{own}/mlcil-run3-o365-{bk}", f"{own}/mlcil-run6-o365-{bk}"] + ([f"{own}/mlcil-run15c-csave0-{bk}", f"{own}/mlcil-run15c-csave1-{bk}", f"{own}/mlcil-run9-o365-{bk}"] if kind == "ctrain" else [])
+    ks = [f"{own}/mlcil-run3-o365-{bk}", f"{own}/mlcil-run6-o365-{bk}"] + ([f"{own}/mlcil-run15c-csave0-{bk}", f"{own}/mlcil-run15c-csave1-{bk}", f"{own}/mlcil-run9-o365-{bk}"] if kind == "ctrain" else [f"{own}/mlcil-run15c-csave0-{bk}"] if kind == "ctrain10" else [])
     ds = ["jacoubreacher/obj365val"]; slug = f"mlcil-run15c-{kind}-{bk}"
 d = os.environ.get("R15_OUT", f"{H}/run/{slug}"); os.makedirs(d, exist_ok=True)
 json.dump({"cells": [cell(c) for c in cells], "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}}, "nbformat": 4, "nbformat_minor": 5}, open(f"{d}/{slug}.ipynb", "w"))

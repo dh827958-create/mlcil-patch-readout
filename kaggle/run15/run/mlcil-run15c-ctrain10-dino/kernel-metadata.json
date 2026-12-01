@@ -1,0 +1,20 @@
+{
+ "id": "nlnk1607/mlcil-run15c-ctrain10-dino",
+ "title": "mlcil-run15c-ctrain10-dino",
+ "code_file": "mlcil-run15c-ctrain10-dino.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jacoubreacher/obj365val"
+ ],
+ "kernel_sources": [
+  "nlnk1607/mlcil-run3-o365-dino",
+  "nlnk1607/mlcil-run6-o365-dino",
+  "nlnk1607/mlcil-run15c-csave0-dino"
+ ],
+ "competition_sources": []
+}
