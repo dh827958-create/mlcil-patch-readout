@@ -9,7 +9,11 @@ mAP (%); khoảng tin cậy (KTC): bootstrap ghép cặp có trọng số, 1.000
 | A1: độ lệch chuẩn qua 3 seed của L[RP 8192] (all) ≤ 0,15 | ĐÚNG (0,036) | ĐÚNG (0,083) |
 | A2: max − min của z(AP)+z(L) (all) ≤ 0,20 | ĐÚNG (0,076) | ĐÚNG (0,073) |
 | A3: mọi seed, z(AP)+z(L) − AP > 0 và cận dưới KTC > 0 | ĐÚNG (s0: +1,93, cận dưới +1,60; s1: +1,86, cận dưới +1,54; s2: +1,90, cận dưới +1,58) | ĐÚNG (s0: +1,48, cận dưới +1,23; s1: +1,52, cận dưới +1,22; s2: +1,56, cận dưới +1,26) |
-| B1–B5 (DINOv2-L) | (đang chạy) | |
+| B1: DINOv2-L, L[V3] − LP-G ≥ +3,0 | ĐÚNG (+5,00) | |
+| B2: DINOv2-L, L[V3] − L[V0] ≥ +4,0 | ĐÚNG (+10,98) | |
+| B3: DINOv2-L, S[LP] − LP-G ≥ +3,0 | ĐÚNG (+6,03) | |
+| B4: DINOv2-L, L[V3] − LP-G tăng đơn điệu theo số lớp và (5+) − (1) ≥ +5,0 | ĐÚNG (đơn điệu: có; 5+ − 1 = +14,14) | |
+| B5: DINOv2-L, LP-G(1 lớp) − LP-G(5+) ≥ +12,0 | ĐÚNG (+19,04) | |
 | C1: O365, z(AP)+z(L) − AP ≥ +1,0 và cận dưới KTC > 0 | (đang chạy) | (đang chạy) |
 | C2: O365, L − AP ≥ −1,0 | (đang chạy) | (đang chạy) |
 | C3: O365, AP − LP-G ≥ +3,0 | (đang chạy) | (đang chạy) |
@@ -154,7 +158,48 @@ Thời gian (s, T4): thống kê L 3 seed 580; giải 3 seed 44; chấm holdout 
 
 ## Phần B: DINOv2-L/14 có register (COCO 18k)
 
-(đang chạy)
+Checkpoint: `vit_large_patch14_reg4_dinov2.lvd142m`; `.cache/huggingface/hub/models--timm--vit_large_patch14_reg4_dinov2.lvd142m/snapshots/f3c408e77602bb412aa65fb03dfa0d5f95cb3832/model.safetensors` sha256 c893d72294d4c327…. Ảnh: khớp 14325, giữ lại 3577, test-C 10000.
+
+test-C, small / medium / large / not_largest / all:
+
+| Phương pháp | mAP |
+|---|---|
+| G | 38,26 / 71,26 / 85,58 / 73,00 / 82,74 |
+| LP-G | 37,63 / 71,32 / 86,19 / 72,61 / 82,43 |
+| L[V0] | 36,96 / 64,33 / 65,60 / 68,05 / 76,44 |
+| L[V2] | 42,01 / 74,05 / 78,80 / 76,47 / 84,20 |
+| L[V3-8192] | 45,82 / 79,42 / 83,90 / 80,19 / 87,43 |
+| S | 46,48 / 80,06 / 86,10 / 80,99 / 88,15 |
+| S[LP] | 46,93 / 80,44 / 87,35 / 81,38 / 88,46 |
+
+KTC:
+
+| Hiệu | small | medium | large | not_largest | all |
+|---|---|---|---|---|---|
+| L[V3-8192] - LP-G | +8,20 [+6,23; +10,04] | +8,09 [+7,23; +8,95] | -2,29 [-3,38; -0,94] | +7,58 [+6,84; +8,38] | +5,00 [+4,53; +5,46] |
+| L[V3-8192] - L[V0] | +8,87 [+7,69; +10,85] | +15,09 [+13,99; +15,90] | +18,30 [+16,83; +19,43] | +12,14 [+11,40; +12,73] | +10,98 [+10,47; +11,43] |
+| S[LP] - LP-G | +9,31 [+7,86; +10,75] | +9,11 [+8,47; +9,77] | +1,16 [+0,47; +2,04] | +8,76 [+8,09; +9,35] | +6,03 [+5,67; +6,39] |
+
+Theo số lớp (1 / 2 / 3–4 / 5+):
+
+| Phương pháp | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| LP-G | 79,27 | 76,44 | 73,35 | 60,24 |
+| L[V3-8192] | 72,54 | 73,43 | 78,12 | 67,64 |
+| S[LP] | 77,71 | 78,60 | 79,67 | 69,10 |
+| L[V0] | 51,85 | 56,46 | 62,17 | 55,49 |
+
+| Hiệu [KTC] | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| L[V3-8192] - LP-G | -6,74 [-8,88; -3,30] | -3,00 [-4,35; -1,38] | +4,77 [+3,86; +5,67] | +7,41 [+6,09; +8,81] |
+| L[V3-8192] - L[V0] | +20,69 [+18,26; +24,00] | +16,97 [+15,24; +18,34] | +15,95 [+14,91; +16,73] | +12,16 [+10,63; +13,80] |
+| S[LP] - LP-G | -1,56 [-3,27; +0,71] | +2,16 [+1,28; +3,07] | +6,32 [+5,55; +7,11] | +8,87 [+7,79; +9,96] |
+
+Chỉ báo số, bản L so với bản B (Run 10, 18k), nhóm all: LP-G: 82,43 so với 81,12; L[V3-8192]: 87,43 so với 86,82.
+
+Chọn trên phần giữ lại: L[V0]: eps 1e-07, k 3 (eps ở biên); L[V2]: eps 1e-07, k 1 (eps ở biên); L[V3-8192]: eps 0.0001, k 1; G λ 0.01; LP-G lr 0.001, epoch 70; α S 3, α S[LP] 2. PCA-256 giữ 69.3 % phương sai.
+
+Thời gian và bộ nhớ: g0: 724 s (backbone 653, thống kê 0), GPU tối đa 1.88 GB; g1: 699 s (backbone 632, thống kê 0), GPU tối đa 1.88 GB; giải V0+V2 1.0 s, V3 14.0 s; RAM tối đa 5.7 GB.
 
 ## Phần C: attentive probe trên Objects365
 
@@ -206,7 +251,8 @@ Kiểm tra: điểm L của ảnh dựng lại từ bản đồ (top-k) − đi�
 1. **Phần A, điểm phần giữ lại của AP:** lấy bằng cách chấm lại checkpoint AP tốt nhất đã lưu của Run 10 (`_ap_best.pt`) trên patch phần giữ lại đã lưu; mAP holdout trùng Run 10 (dòng kiểm tra). Điểm test-C của AP là điểm đã lưu của Run 10.
 2. **Phần A, α của z(AP)+z(L):** chọn lại trên phần giữ lại cho mọi seed, kể cả seed 0 (Run 10 dùng α = 1); dòng kiểm tra cho thấy với α = 1, seed 0 trùng số của Run 10.
 3. **Phần A, bảng theo số lớp:** tính trên CPU từ điểm test-C đã lưu của notebook (cùng quy ước với phân tích theo số lớp của Run 10).
-4. **Phần B, cơ sở PCA-256 của L[V0]:** DINOv2-L không có cơ sở PCA của NB1 như DINOv2-B; cơ sở là 256 vector riêng lớn nhất của hiệp phương sai patch trên phần khớp (cùng dữ liệu với các đầu L). Bảng theo số lớp và KTC theo số lớp tính trên CPU từ điểm test-C đã lưu.
+4. **Phần B, checkpoint:** trọng số DINOv2 ViT-L/14 reg lấy qua timm (`vit_large_patch14_reg4_dinov2.lvd142m`, bản chuyển từ `dinov2_vitl14_reg4_pretrain.pth` chính thức của Meta, tải từ Hugging Face `timm/`); sha256 ghi là của tệp `model.safetensors` đã dùng, không phải của tệp `.pth` gốc.
+   **Phần B, cơ sở PCA-256 của L[V0]:** DINOv2-L không có cơ sở PCA của NB1 như DINOv2-B; cơ sở là 256 vector riêng lớn nhất của hiệp phương sai patch trên phần khớp (cùng dữ liệu với các đầu L). Bảng theo số lớp và KTC theo số lớp tính trên CPU từ điểm test-C đã lưu.
 5. **Phần C, số lớp đầu ra của AP:** 365 lớp của Objects365 (Run 10: 80 lớp), nên AP có 7.370.861 tham số thay vì 7.151.696; mọi phần khác giữ cấu hình Run 10.
 6. **Phần C, DINOv2-B:** token 20.000 ảnh (31,5 GB) lớn hơn RAM; theo quyết định của người dùng, giữ 20k ảnh, token fp16 trên đĩa, memmap chỉ đọc, batch đọc theo chỉ số đã sắp xếp trong từng khối, không sao chép phần giữ lại vào RAM; có notebook dự phòng 10k (tự chạy nếu bản 20k bị cắt).
 7. **Phần C, lưu token:** chia hai notebook (mỗi notebook nửa danh sách học, 10.000 ảnh) vì giới hạn 20 GB đầu ra của một notebook; notebook huấn luyện đọc cả hai.

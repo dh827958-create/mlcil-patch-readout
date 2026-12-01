@@ -1,0 +1,104 @@
+{
+ "backbone": "dinov3b",
+ "model": "vit_base_patch16_dinov3.lvd1689m",
+ "fp32": true,
+ "commit": "06c4a5d18501869d382c9d6c9f4afb0491efed82",
+ "dryrun": false,
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.31"
+ },
+ "checks": {
+  "run3_reproduced_max_abs": 7.105427357601002e-15
+ },
+ "timings": {
+  "assemble": 28.3,
+  "fit": 23.9,
+  "evaluate": 0.9,
+  "save": 672.5
+ },
+ "workers": {},
+ "failed": [],
+ "notes": [],
+ "predictions": {},
+ "selected": {
+  "1_cls": {
+   "r_lam": 0.01,
+   "hold_mAP": 48.61201740866994
+  },
+  "2_cls+meanpatch": {
+   "r_lam": 0.01,
+   "hold_mAP": 49.79301514033468
+  },
+  "4": {
+   "r_eps": 1e-06,
+   "k": 1,
+   "hold_mAP": 45.06391769610359,
+   "grid": {
+    "1e-07": 45.063916256764934,
+    "1e-06": 45.06391769610359,
+    "1e-05": 45.063889488734276,
+    "0.0001": 45.06336826962764,
+    "0.001": 45.05204886232165,
+    "0.01": 45.01865614091018,
+    "0.1": 44.3408757169791,
+    "1.0": 40.366919690925485
+   }
+  },
+  "U4_b": -0.25,
+  "S_alpha": 1.0
+ },
+ "lists_sha256": "a16fec7e3fc7590c5f08312e3b5446ef00b55160cef777ae846b734bd750ea1e",
+ "learn_ids_sha256": "bec0680f31eb6b632617265903d8e6a1942e9e29e026d4230ca4c0d79c3ad756",
+ "eval_ids_sha256": "da2ce9d25648ad364504d1d9131919ac34bde7ed60113b1dab3115965a7b06d7",
+ "hold_ids_sha256": "e663652919cc0caaa6a40af423d8366444cedc864b71049a07ecd7875da9e48e",
+ "n_classes_evaluated": 305,
+ "dataset_stats": {
+  "mean_objects_per_eval_image": 13.4024,
+  "mean_objects_per_learn_image": 13.3188,
+  "positive_pairs": 62763,
+  "share_pairs_area_small": 0.22621608272389784,
+  "share_pairs_area_medium": 0.3704889823622198,
+  "share_pairs_area_large": 0.4032949349138824,
+  "share_pairs_not_largest": 0.8428692063795549
+ },
+ "P3": {},
+ "run": "15C",
+ "kind": "csave1",
+ "save": {
+  "tag": "b",
+  "n": 10000,
+  "seconds": 672.5,
+  "workers": {
+   "saveb:g0": {
+    "decode_fallback": 0,
+    "oom_halvings": 0,
+    "images": 5000,
+    "nonfinite_fp16": 0,
+    "seconds": 658.2,
+    "timing_s": {
+     "backbone": 648.4,
+     "write": 9.1
+    },
+    "gpu_max_alloc_GB": 1.55
+   },
+   "saveb:g1": {
+    "decode_fallback": 0,
+    "oom_halvings": 0,
+    "images": 5000,
+    "nonfinite_fp16": 0,
+    "seconds": 623.5,
+    "timing_s": {
+     "backbone": 607.1,
+     "write": 9.2
+    },
+    "gpu_max_alloc_GB": 1.55
+   }
+  },
+  "cls_vs_run3_cos_min": 0.9999998807907104,
+  "GB": 12.04
+ },
+ "cpu_max_rss_GB": 8.56,
+ "seconds_run15c": 672.7,
+ "status": "OK"
+}
