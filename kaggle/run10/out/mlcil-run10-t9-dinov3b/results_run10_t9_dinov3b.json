@@ -1,0 +1,127 @@
+{
+ "backbone": "dinov3b",
+ "mode": "full",
+ "nparts": 4,
+ "commit": "544e68e7118baf44007cc1784df7b0224ebda540",
+ "checks": {
+  "parts_cover": {
+   "train": {
+    "n": 72081,
+    "expected": 72081,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "val": {
+    "n": 40137,
+    "expected": 40137,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "testc": {
+    "n": 10000,
+    "expected": 10000,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   }
+  },
+  "pca_sha256": "97c145d8e54a4d2580ec96d793eb1d8c9ea8baec6dfc0968d8e5c0fd784101ac",
+  "block_gram_vs_features_rel": 1.522774557336816e-17
+ },
+ "timings": {
+  "parts": 57.9,
+  "meta": 23.8,
+  "warmup_read": 65.1,
+  "time_L[V2]": 14.0,
+  "time_L[V3-4096]": 60.4,
+  "time_L[V3-8192]": 214.9,
+  "time_AP_0.0001": 212.5,
+  "time_AP_0.0003": 205.8,
+  "time_AP_0.001": 205.2
+ },
+ "failed": [],
+ "notes": [],
+ "predictions": {},
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "run": 10,
+ "kind": "t9",
+ "segments": {
+  "a": {
+   "n": 8965,
+   "n_hold": 1783,
+   "first_id": 36,
+   "last_id": 292136,
+   "ids_sha256": "41775721093c7409ab50850041e9320250497cc13676d9d424a50c8e1bdc7616"
+  },
+  "b": {
+   "n": 8964,
+   "n_hold": 1820,
+   "first_id": 292152,
+   "last_id": 581904,
+   "ids_sha256": "22fcc4c984a1ac656ebb89d1562d38a1e436e102a854708c798d3cf6cdd56279"
+  }
+ },
+ "timing": {
+  "n_fit": 7182,
+  "n_hold": 1783,
+  "gpu": "Tesla T4",
+  "n_gpu_used": 1,
+  "disk_read_fit_and_hold_s": 65.1,
+  "L[V2]": {
+   "stats_gpu_s": 4.81,
+   "solve_8eps_gpu_s": 0.42,
+   "holdout_scoring_gpu_s": 1.24,
+   "accumulator_MB": 5.2,
+   "gpu_max_alloc_GB": 0.21
+  },
+  "L[V3-4096]": {
+   "stats_gpu_s": 46.9,
+   "solve_8eps_gpu_s": 2.04,
+   "holdout_scoring_gpu_s": 4.78,
+   "accumulator_MB": 136.9,
+   "gpu_max_alloc_GB": 1.49
+  },
+  "L[V3-8192]": {
+   "stats_gpu_s": 184.64,
+   "solve_8eps_gpu_s": 13.89,
+   "holdout_scoring_gpu_s": 9.09,
+   "accumulator_MB": 542.2,
+   "gpu_max_alloc_GB": 3.16
+  },
+  "AP_lr0.0001": {
+   "train_gpu_s": 197.3,
+   "holdout_eval_gpu_s": 7.6,
+   "wall_s": 212.5,
+   "best_epoch": 22,
+   "best_hold_mAP": 83.8689003069466,
+   "gpu_max_alloc_GB": 4.77
+  },
+  "AP_lr0.0003": {
+   "train_gpu_s": 196.2,
+   "holdout_eval_gpu_s": 7.5,
+   "wall_s": 205.8,
+   "best_epoch": 8,
+   "best_hold_mAP": 84.44284813005748,
+   "gpu_max_alloc_GB": 4.77
+  },
+  "AP_lr0.001": {
+   "train_gpu_s": 195.6,
+   "holdout_eval_gpu_s": 7.5,
+   "wall_s": 205.2,
+   "best_epoch": 14,
+   "best_hold_mAP": 84.50169205844801,
+   "gpu_max_alloc_GB": 4.77
+  },
+  "note": "train_gpu_s includes the data transfer to the GPU, not the disk reads after warm-up (page cache); holdout eval every 2 epochs is timed apart"
+ },
+ "status": "OK"
+}

@@ -1,0 +1,106 @@
+[{"stream_name":"stderr","time":7.3590944,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.359149154,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.370485062,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.370517408,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.370523656,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.370529025,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.032149479,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.032180146,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.032185395,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.032189555,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.606763184,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":10.634738796,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":10.667692781,"data":"Writing f2_merge.py\n"}
+,{"stream_name":"stdout","time":10.698004019,"data":"Writing worker_nb1.py\n"}
+,{"stream_name":"stdout","time":10.726501406,"data":"Writing r10_ap.py\n"}
+,{"stream_name":"stdout","time":10.757249424,"data":"Writing r10_worker.py\n"}
+,{"stream_name":"stdout","time":10.787627759,"data":"Writing r6_coco.py\n"}
+,{"stream_name":"stdout","time":10.82471781,"data":"Writing r10.py\n"}
+,{"stream_name":"stdout","time":25.328329629,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":39.060712668,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":39.060754653,"data":"\n"}
+,{"stream_name":"stdout","time":39.060760866,"data":"=== parts\n"}
+,{"stream_name":"stdout","time":42.730678928,"data":"parts cover the lists exactly: {'train': {'n': 72081, 'expected': 72081, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'val': {'n': 40137, 'expected': 40137, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'testc': {'n': 10000, 'expected': 10000, 'duplicates': 0, 'missing': 0, 'extra': 0}}\n"}
+,{"stream_name":"stdout","time":97.033881464,"data":"block Gram vs per-image features (max rel): 1.522774557336816e-17\n"}
+,{"stream_name":"stdout","time":97.033914137,"data":"\n"}
+,{"stream_name":"stdout","time":97.033920075,"data":"=== meta\n"}
+,{"stream_name":"stdout","time":121.003953147,"data":"{'val_old': (10000, 80), 'val_unused': (30137, 80), 'testc': (10000, 80)}\n"}
+,{"stream_name":"stdout","time":121.003987214,"data":"segments {'a': {'n': 8965, 'n_hold': 1783, 'first_id': 36, 'last_id': 292136, 'ids_sha256': '41775721093c7409ab50850041e9320250497cc13676d9d424a50c8e1bdc7616'}, 'b': {'n': 8964, 'n_hold': 1820, 'first_id': 292152, 'last_id': 581904, 'ids_sha256': '22fcc4c984a1ac656ebb89d1562d38a1e436e102a854708c798d3cf6cdd56279'}}\n"}
+,{"stream_name":"stdout","time":121.979250785,"data":"\n"}
+,{"stream_name":"stdout","time":121.979280258,"data":"=== warmup_read\n"}
+,{"stream_name":"stdout","time":187.132865225,"data":"\n"}
+,{"stream_name":"stdout","time":187.132901509,"data":"=== time_L[V2]\n"}
+,{"stream_name":"stdout","time":201.142351083,"data":"L[V2] {'stats_gpu_s': 4.81, 'solve_8eps_gpu_s': 0.42, 'holdout_scoring_gpu_s': 1.24, 'accumulator_MB': 5.2, 'gpu_max_alloc_GB': 0.21}\n"}
+,{"stream_name":"stdout","time":201.152795377,"data":"\n"}
+,{"stream_name":"stdout","time":201.152820331,"data":"=== time_L[V3-4096]\n"}
+,{"stream_name":"stdout","time":261.593705957,"data":"L[V3-4096] {'stats_gpu_s': 46.9, 'solve_8eps_gpu_s': 2.04, 'holdout_scoring_gpu_s': 4.78, 'accumulator_MB': 136.9, 'gpu_max_alloc_GB': 1.49}\n"}
+,{"stream_name":"stdout","time":261.597124081,"data":"\n"}
+,{"stream_name":"stdout","time":261.597147174,"data":"=== time_L[V3-8192]\n"}
+,{"stream_name":"stdout","time":476.542449084,"data":"L[V3-8192] {'stats_gpu_s': 184.64, 'solve_8eps_gpu_s': 13.89, 'holdout_scoring_gpu_s': 9.09, 'accumulator_MB': 542.2, 'gpu_max_alloc_GB': 3.16}\n"}
+,{"stream_name":"stdout","time":476.543396392,"data":"\n"}
+,{"stream_name":"stdout","time":476.543419136,"data":"=== time_AP_0.0001\n"}
+,{"stream_name":"stdout","time":482.131466623,"data":"AP parameters 7151696\n"}
+,{"stream_name":"stdout","time":499.44710172,"data":"[AP] epoch 2: lr 0.0001 hold 40.72 (16s)\n"}
+,{"stream_name":"stdout","time":513.187772819,"data":"[AP] epoch 4: lr 0.0001 hold 68.01 (29s)\n"}
+,{"stream_name":"stdout","time":526.667653824,"data":"[AP] epoch 6: lr 0.0001 hold 77.57 (43s)\n"}
+,{"stream_name":"stdout","time":540.257829272,"data":"[AP] epoch 8: lr 0.0001 hold 80.98 (56s)\n"}
+,{"stream_name":"stdout","time":553.748958309,"data":"[AP] epoch 10: lr 0.0001 hold 82.36 (70s)\n"}
+,{"stream_name":"stdout","time":567.01999383,"data":"[AP] epoch 12: lr 0.0001 hold 83.13 (83s)\n"}
+,{"stream_name":"stdout","time":580.677929931,"data":"[AP] epoch 14: lr 0.0001 hold 83.49 (97s)\n"}
+,{"stream_name":"stdout","time":594.192534958,"data":"[AP] epoch 16: lr 0.0001 hold 83.75 (110s)\n"}
+,{"stream_name":"stdout","time":607.769247963,"data":"[AP] epoch 18: lr 0.0001 hold 83.78 (124s)\n"}
+,{"stream_name":"stdout","time":621.186645916,"data":"[AP] epoch 20: lr 0.0001 hold 83.53 (137s)\n"}
+,{"stream_name":"stdout","time":634.623209319,"data":"[AP] epoch 22: lr 0.0001 hold 83.87 (151s)\n"}
+,{"stream_name":"stdout","time":648.195213173,"data":"[AP] epoch 24: lr 0.0001 hold 83.79 (164s)\n"}
+,{"stream_name":"stdout","time":661.789441751,"data":"[AP] epoch 26: lr 0.0001 hold 83.74 (178s)\n"}
+,{"stream_name":"stdout","time":675.219820882,"data":"[AP] epoch 28: lr 0.0001 hold 83.77 (191s)\n"}
+,{"stream_name":"stdout","time":688.765475867,"data":"[AP] epoch 30: lr 0.0001 hold 83.77 (205s)\n"}
+,{"stream_name":"stdout","time":689.009446829,"data":"AP 0.0001 {'train_gpu_s': 197.3, 'holdout_eval_gpu_s': 7.6, 'wall_s': 212.5, 'best_epoch': 22, 'best_hold_mAP': 83.8689003069466, 'gpu_max_alloc_GB': 4.77}\n"}
+,{"stream_name":"stdout","time":689.011064481,"data":"\n"}
+,{"stream_name":"stdout","time":689.011091468,"data":"=== time_AP_0.0003\n"}
+,{"stream_name":"stdout","time":689.085498568,"data":"AP parameters 7151696\n"}
+,{"stream_name":"stdout","time":704.914056204,"data":"[AP] epoch 2: lr 0.0003 hold 61.90 (14s)\n"}
+,{"stream_name":"stdout","time":718.500616,"data":"[AP] epoch 4: lr 0.0003 hold 81.20 (28s)\n"}
+,{"stream_name":"stdout","time":732.083161647,"data":"[AP] epoch 6: lr 0.0003 hold 84.04 (41s)\n"}
+,{"stream_name":"stdout","time":745.73424007,"data":"[AP] epoch 8: lr 0.0003 hold 84.44 (55s)\n"}
+,{"stream_name":"stdout","time":759.356554809,"data":"[AP] epoch 10: lr 0.0003 hold 84.23 (68s)\n"}
+,{"stream_name":"stdout","time":772.885697446,"data":"[AP] epoch 12: lr 0.0003 hold 84.18 (82s)\n"}
+,{"stream_name":"stdout","time":786.360302547,"data":"[AP] epoch 14: lr 0.0003 hold 83.88 (96s)\n"}
+,{"stream_name":"stdout","time":799.751520351,"data":"[AP] epoch 16: lr 0.0003 hold 83.88 (109s)\n"}
+,{"stream_name":"stdout","time":813.317692374,"data":"[AP] epoch 18: lr 0.0003 hold 84.00 (122s)\n"}
+,{"stream_name":"stdout","time":827.0258834,"data":"[AP] epoch 20: lr 0.0003 hold 84.03 (136s)\n"}
+,{"stream_name":"stdout","time":840.688564277,"data":"[AP] epoch 22: lr 0.0003 hold 83.98 (150s)\n"}
+,{"stream_name":"stdout","time":854.162046236,"data":"[AP] epoch 24: lr 0.0003 hold 83.96 (163s)\n"}
+,{"stream_name":"stdout","time":867.702995925,"data":"[AP] epoch 26: lr 0.0003 hold 83.95 (177s)\n"}
+,{"stream_name":"stdout","time":881.171380853,"data":"[AP] epoch 28: lr 0.0003 hold 83.95 (190s)\n"}
+,{"stream_name":"stdout","time":894.595899016,"data":"[AP] epoch 30: lr 0.0003 hold 83.96 (204s)\n"}
+,{"stream_name":"stdout","time":894.836470406,"data":"AP 0.0003 {'train_gpu_s': 196.2, 'holdout_eval_gpu_s': 7.5, 'wall_s': 205.8, 'best_epoch': 8, 'best_hold_mAP': 84.44284813005748, 'gpu_max_alloc_GB': 4.77}\n"}
+,{"stream_name":"stdout","time":894.838046256,"data":"\n"}
+,{"stream_name":"stdout","time":894.838066784,"data":"=== time_AP_0.001\n"}
+,{"stream_name":"stdout","time":894.923257285,"data":"AP parameters 7151696\n"}
+,{"stream_name":"stdout","time":910.75257076,"data":"[AP] epoch 2: lr 0.001 hold 76.61 (14s)\n"}
+,{"stream_name":"stdout","time":924.252503147,"data":"[AP] epoch 4: lr 0.001 hold 83.73 (28s)\n"}
+,{"stream_name":"stdout","time":937.696449155,"data":"[AP] epoch 6: lr 0.001 hold 84.36 (41s)\n"}
+,{"stream_name":"stdout","time":951.116528768,"data":"[AP] epoch 8: lr 0.001 hold 83.68 (54s)\n"}
+,{"stream_name":"stdout","time":964.643406682,"data":"[AP] epoch 10: lr 0.001 hold 84.06 (68s)\n"}
+,{"stream_name":"stdout","time":978.044265258,"data":"[AP] epoch 12: lr 0.001 hold 84.44 (81s)\n"}
+,{"stream_name":"stdout","time":991.407909131,"data":"[AP] epoch 14: lr 0.001 hold 84.50 (95s)\n"}
+,{"stream_name":"stdout","time":1005.09509886,"data":"[AP] epoch 16: lr 0.001 hold 84.47 (108s)\n"}
+,{"stream_name":"stdout","time":1018.549041008,"data":"[AP] epoch 18: lr 0.001 hold 84.42 (122s)\n"}
+,{"stream_name":"stdout","time":1032.008442683,"data":"[AP] epoch 20: lr 0.001 hold 84.42 (135s)\n"}
+,{"stream_name":"stdout","time":1045.566336778,"data":"[AP] epoch 22: lr 0.001 hold 84.41 (149s)\n"}
+,{"stream_name":"stdout","time":1059.424215861,"data":"[AP] epoch 24: lr 0.001 hold 84.40 (163s)\n"}
+,{"stream_name":"stdout","time":1072.846885518,"data":"[AP] epoch 26: lr 0.001 hold 84.39 (176s)\n"}
+,{"stream_name":"stdout","time":1086.509734635,"data":"[AP] epoch 28: lr 0.001 hold 84.39 (190s)\n"}
+,{"stream_name":"stdout","time":1099.816467112,"data":"[AP] epoch 30: lr 0.001 hold 84.38 (203s)\n"}
+,{"stream_name":"stdout","time":1100.046604784,"data":"AP 0.001 {'train_gpu_s': 195.6, 'holdout_eval_gpu_s': 7.5, 'wall_s': 205.2, 'best_epoch': 14, 'best_hold_mAP': 84.50169205844801, 'gpu_max_alloc_GB': 4.77}\n"}
+,{"stream_name":"stdout","time":1100.051694854,"data":"status OK\n"}
+,{"stream_name":"stderr","time":1106.655683268,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1106.655717071,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1106.829729697,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1106.82977338,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1107.712178622,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1107.826240558,"data":"[NbConvertApp] Writing 967102 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1110.669853427,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1111.573675361,"data":"[NbConvertApp] Writing 1616085 bytes to __results__.html\n"}
+]
