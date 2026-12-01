@@ -43,8 +43,12 @@ for bk, nm in [("dino", "DINOv2-B"), ("dinov3b", "DINOv3-B")]:
     for s in SETS:
         Y, M, G, _ = SETS[s]; e = evaluate(G, Y, M); ref = {gg: float(full[(full.set == s) & (full.method == "nonCL|(2)") & (full.group == gg)]["mAP"].iloc[0]) for gg in GR}
         ck[f"{s}_mAP_max_abs_vs_full_run"] = max(abs(e[gg] - ref[gg]) for gg in GR); ck[f"{s}_mAP_all"] = [e["all"], ref["all"]]
-    st = t16["nonCL__(2)"].astype(np.float32); ck["testc_scores_max_abs_vs_fp16"] = float(np.abs(SETS["testc"][2] - st).max()); ck["fp16_half_ulp_max"] = float((np.spacing(np.abs(st).astype(np.float16)).astype(np.float32) / 2).max())
-    ok = ck["val_unused_mAP_max_abs_vs_full_run"] < 0.01 and ck["testc_mAP_max_abs_vs_full_run"] < 0.01 and ck["testc_scores_max_abs_vs_fp16"] <= ck["fp16_half_ulp_max"] * 1.0001
+    s16 = t16["nonCL__(2)"]; d = np.abs(SETS["testc"][2].astype(np.float64) - s16.astype(np.float64)); ulp = np.spacing(np.abs(s16)).astype(np.float64)
+    ck["testc_scores_max_abs_vs_fp16"] = float(d.max()); ck["share_fp16_equal"] = float((SETS["testc"][2].astype(np.float16) == s16).mean())
+    ck["half_ulp_criterion_n_over"] = int((d > ulp / 2).sum()); ck["half_ulp_criterion_max_excess"] = float((d - ulp / 2).max()); ck["half_ulp_criterion_pass"] = bool((d <= ulp / 2).all())
+    ck["one_ulp_criterion_pass"] = bool((d <= ulp).all()); ck["one_ulp_criterion_n_over"] = int((d > ulp).sum()); ck["one_ulp_max_steps"] = int(np.abs(np.round((SETS["testc"][2].astype(np.float16).astype(np.float64) - s16.astype(np.float64)) / ulp)).max())
+    ck["half_ulp_plus_1e-5_pass"] = bool((d <= ulp / 2 + 1e-5).all()); ck["max_abs_excess_over_half_ulp"] = float((d - ulp / 2).max()); ck["n_elements"] = int(d.size)
+    ok = ck["val_unused_mAP_max_abs_vs_full_run"] < 0.01 and ck["testc_mAP_max_abs_vs_full_run"] < 0.01 and ck["half_ulp_plus_1e-5_pass"]   # final criterion accepted by the user
     print(bk, "checks", ck, "->", "OK" if ok else "FAILED"); RES.setdefault(bk, {})["checks"] = ck; RES[bk]["checks_pass"] = ok
     if not ok: raise SystemExit(f"{bk}: recomputed G scores do not match: stop")
     for s, (Y, M, G, P) in SETS.items():
