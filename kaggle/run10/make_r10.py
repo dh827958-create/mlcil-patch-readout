@@ -1,6 +1,6 @@
 """RUN 10 notebooks. usage: python make_r10.py <a9|p2|l18|b> <backbone> <owner> [lists]"""
 import json, os, sys, base64, hashlib, subprocess, lzma
-kind, bk, own = sys.argv[1:4]; H = os.path.dirname(os.path.abspath(__file__)); K = f"{H}/.."; R = f"{K}/.."
+kind, bk, own = sys.argv[1:4]; DS = os.environ.get("R10_DATASET"); H = os.path.dirname(os.path.abspath(__file__)); K = f"{H}/.."; R = f"{K}/.."
 COMMIT = subprocess.run(["git", "-C", R, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); rd = lambda p: open(p).read()
 PRED = """# RUN 12 S1: L[RP 8192]-dedup within 0.05 of joint (both protocols). S2 B0-C10: AP Seq-B - joint <= -5. S3 B0-C10: LP-G Seq-B - joint <= -3.
 #  S4 B0-C10: L-dedup - best sequential AP (Seq-A / Seq-B) >= +2.
@@ -28,8 +28,9 @@ else:
                     (["%%writefile r10.py\n" + rd(f"{H}/r10.py"), "%%writefile r11_ap.py\n" + rd(f"{H}/r11_ap.py"), "%%writefile r11_worker.py\n" + rd(f"{H}/r11_worker.py"), rd(f"{H}/r11.py")] if kind == "r11" else
                      ["%%writefile r10.py\n" + rd(f"{H}/r10.py"), "%%writefile r12_worker.py\n" + rd(f"{H}/r12_worker.py"), rd(f"{H}/r12.py")]))
     ks += [f"{own}/mlcil-w1-extract-{bk}-448"] + ([f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}"] if kind == "l18" else [f"{own}/mlcil-run10-a9-{bk}"] if kind == "t9" else [f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}", f"{own}/mlcil-run10-l18-{bk}"] if kind in ("r11", "r12", "s") else [])
+if DS: cells = [cells[0], rd(f"{H}/prelude_ds.py")] + cells[1:]; ks = []   # data from one flat private dataset of the target account
 slug = f"mlcil-run10s-{bk}" if kind == "s" else f"mlcil-run11-{bk}" if kind == "r11" else f"mlcil-run12-{bk}" if kind == "r12" else f"mlcil-run10-{kind}-{bk}"; d = f"{H}/run/{slug}"; os.makedirs(d, exist_ok=True)
 json.dump({"cells": [cell(c) for c in cells], "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}}, "nbformat": 4, "nbformat_minor": 5}, open(f"{d}/{slug}.ipynb", "w"))
 json.dump({"id": f"{own}/{slug}", "title": slug, "code_file": f"{slug}.ipynb", "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True,
-           "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffaudi/coco-2014-dataset-for-yolov3"], "kernel_sources": ks, "competition_sources": []}, open(f"{d}/kernel-metadata.json", "w"), indent=1)
+           "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffaudi/coco-2014-dataset-for-yolov3"] + ([DS] if DS else []), "kernel_sources": ks, "competition_sources": []}, open(f"{d}/kernel-metadata.json", "w"), indent=1)
 print("built", d, os.path.getsize(f"{d}/{slug}.ipynb"))
