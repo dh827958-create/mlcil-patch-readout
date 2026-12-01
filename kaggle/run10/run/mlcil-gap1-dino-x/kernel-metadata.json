@@ -1,0 +1,17 @@
+{
+ "id": "nlnk1607/mlcil-gap1-dino-x",
+ "title": "mlcil-gap1-dino-x",
+ "code_file": "mlcil-gap1-dino-x.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3",
+  "nlnk1607/mlcil-run10-dino-data"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}
