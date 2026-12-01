@@ -8,14 +8,14 @@ Mã: `kaggle/run9/r9_part.py`, `r9_worker.py`, `r9_merge.py`, `r9_o365.py`. Đ�
 
 | Dự đoán | DINOv2-B | DINOv3-B |
 |---|---|---|
-| N1: COCO, L8192 − LP-G ≥ 0 | ĐÚNG (+2,66) | (đang chạy) |
-| N2: COCO, L8192 − L[V0] ≥ +4,0 | ĐÚNG (+8,69) | (đang chạy) |
-| N3: COCO, S[LP]8192 − S[LP]V0 ≥ +0,5 | ĐÚNG (+1,98) | (đang chạy) |
-| N4: COCO, incremental: \|ΔmAP\| < 0,05 và lệch trọng số tương đối < 1e-3, cả B0-C10 và B40-C10 | ĐÚNG (\|ΔmAP\| ≤ 2.3e-05; trọng số ≤ 6.2e-05) | (đang chạy) |
+| N1: COCO, L8192 − LP-G ≥ 0 | ĐÚNG (+2,66) | ĐÚNG (+1,34) |
+| N2: COCO, L8192 − L[V0] ≥ +4,0 | ĐÚNG (+8,69) | ĐÚNG (+6,75) |
+| N3: COCO, S[LP]8192 − S[LP]V0 ≥ +0,5 | ĐÚNG (+1,98) | ĐÚNG (+1,40) |
+| N4: COCO, incremental: \|ΔmAP\| < 0,05 và lệch trọng số tương đối < 1e-3, cả B0-C10 và B40-C10 | ĐÚNG (\|ΔmAP\| ≤ 2.3e-05; trọng số ≤ 6.2e-05) | SAI (\|ΔmAP\| ≤ 9.2e-05; trọng số ≤ 1.1e-03) |
 | N5: O365, L8192 − L[V0] ≥ +2,0 | ĐÚNG (+15,20) | ĐÚNG (+10,79) |
 | N6: O365, S[LP]8192 − S[LP]V0 ≥ +0,5 | ĐÚNG (+6,70) | ĐÚNG (+4,55) |
 | Chỉ báo số: O365, L8192 − LP-G | +8,50 | +6,01 |
-| Chỉ báo số: COCO, U4 − S (L8192) | -0,08 | (đang chạy) |
+| Chỉ báo số: COCO, U4 − S (L8192) | -0,08 | +0,00 |
 | Chỉ báo số: O365, U4 − S (L8192) | -0,06 | -0,10 |
 
 ## Phần A: COCO 72k
@@ -101,7 +101,82 @@ Thời gian và bộ nhớ (T4):
 
 ### COCO, DINOv3-B
 
-(đang chạy)
+Nhóm all:
+
+| Đầu | L | S | S[LP] | U4 | U4[LP] |
+|---|---|---|---|---|---|
+| V0 PCA-256 | 78,54 | 82,94 | 85,61 | 83,16 | 84,68 |
+| V2 gốc 768 | 82,43 | 83,93 | 86,12 | 84,06 | 85,24 |
+| V3 RP 8192 | 85,29 | 85,58 | 87,01 | 85,58 | 86,48 |
+
+G 81,69; LP-G 83,95.
+
+Đủ năm nhóm (small / medium / large / not_largest / all):
+
+| Phương pháp | mAP |
+|---|---|
+| G | 36,46 / 67,41 / 82,98 / 70,35 / 81,69 |
+| LP-G | 41,00 / 72,11 / 86,96 / 74,21 / 83,95 |
+| L[V0] | 33,29 / 66,54 / 71,58 / 69,17 / 78,54 |
+| S L[V0] | 38,07 / 70,59 / 80,05 / 73,18 / 82,94 |
+| S[LP] L[V0] | 42,60 / 75,55 / 85,99 / 77,05 / 85,61 |
+| U4 L[V0] | 36,86 / 71,42 / 82,61 / 73,33 / 83,16 |
+| U4[LP] L[V0] | 40,21 / 74,30 / 86,64 / 75,51 / 84,68 |
+| L[V2] | 36,65 / 71,69 / 78,53 / 73,63 / 82,43 |
+| S L[V2] | 38,49 / 72,67 / 81,89 / 74,69 / 83,93 |
+| S[LP] L[V2] | 42,45 / 76,62 / 86,95 / 77,78 / 86,12 |
+| U4 L[V2] | 37,91 / 73,48 / 83,50 / 74,99 / 84,06 |
+| U4[LP] L[V2] | 40,55 / 75,56 / 86,92 / 76,56 / 85,24 |
+| L[V3-8192] | 41,05 / 76,36 / 82,73 / 77,37 / 85,29 |
+| S L[V3-8192] | 41,44 / 76,38 / 83,49 / 77,48 / 85,58 |
+| S[LP] L[V3-8192] | 43,74 / 78,30 / 87,79 / 79,17 / 87,01 |
+| U4 L[V3-8192] | 40,98 / 76,47 / 83,81 / 77,46 / 85,58 |
+| U4[LP] L[V3-8192] | 42,65 / 78,13 / 86,90 / 78,57 / 86,48 |
+| L[V3-8192] incremental B0-C10 | 41,05 / 76,36 / 82,73 / 77,37 / 85,29 |
+| L[V3-8192] incremental B40-C10 | 41,05 / 76,36 / 82,73 / 77,37 / 85,29 |
+
+KTC:
+
+| Hiệu | small | medium | large | not_largest | all |
+|---|---|---|---|---|---|
+| L[V3-8192] - LP-G | +0,05 [-1,31; +1,41] | +4,25 [+3,33; +5,23] | -4,23 [-5,76; -2,66] | +3,16 [+2,44; +3,89] | +1,34 [+0,91; +1,84] |
+| L[V3-8192] - L[V0] | +7,76 [+6,11; +8,70] | +9,82 [+8,93; +10,78] | +11,15 [+9,92; +12,29] | +8,19 [+7,53; +8,79] | +6,75 [+6,23; +7,20] |
+| S[LP] L[V3-8192] - S[LP] L[V0] | +1,14 [+0,52; +1,69] | +2,75 [+2,44; +3,03] | +1,80 [+1,25; +2,66] | +2,12 [+1,85; +2,42] | +1,40 [+1,24; +1,59] |
+| U4 L[V3-8192] - S L[V3-8192] | -0,46 [-0,82; -0,01] | +0,09 [-0,14; +0,37] | +0,32 [-0,02; +0,84] | -0,02 [-0,17; +0,13] | +0,00 [-0,11; +0,11] |
+
+mAP theo số lớp trong ảnh (số ảnh: 1: 2085, 2: 3012, 3-4: 3279, 5+: 1624):
+
+| Phương pháp | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| LP-G | 78,13 | 74,50 | 74,11 | 62,56 |
+| L[V3-8192] | 70,32 | 72,10 | 75,34 | 65,68 |
+| S[LP] L[V3-8192] | 76,58 | 76,01 | 77,83 | 67,81 |
+
+Chọn trên phần giữ lại:
+
+| Đầu | eps | k | mAP holdout | eps ở biên lưới | α (S) | α (S[LP]) | b (U4) | b (U4[LP]) |
+|---|---|---|---|---|---|---|---|---|
+| L[V0] | 1e-07 | 1 | 78,93 | có | 0.75 | 0.5 | -0.5 | -1 |
+| L[V2] | 0.0001 | 1 | 82,62 | không | 1.5 | 0.75 | 0 | -0.5 |
+| L[V3-8192] | 1e-07 | 1 | 85,33 | có | 5 | 1 | 0.5 | 0 |
+
+G: λ 0.0001 (chọn trên phần giữ lại như full run). LP-G: cấu hình Run 5 (lr 0.0003, wd 0.0001, lịch 300 epoch, dừng ở epoch 100), huấn luyện lại.
+
+Kiểm tra: L[V0] − L của full run: lệch tối đa 0.0016 (5 nhóm); LP-G − Run 5 (all): 0.0e+00; G − G full run: 0.0e+00; phủ đủ 72081 ảnh học (trùng 0, thiếu 0); cos nhỏ nhất CLS chạy lại / đã lưu: 0.9999999.
+
+Incremental (bỏ đếm lặp, V3) so với mô hình batch:
+
+| Giao thức | lệch trọng số tương đối lớn nhất | lệch tuyệt đối lớn nhất | ΔmAP small / medium / large / not_largest / all |
+|---|---|---|---|
+| B0-C10 | 1.13e-03 | 2.08e-04 | +1.2e-03 / +1.3e-03 / -1.8e-04 / +5.0e-04 / +9.2e-05 |
+| B40-C10 | 1.13e-03 | 2.08e-04 | +1.2e-03 / +1.3e-03 / -1.8e-04 / +5.0e-04 / +9.2e-05 |
+
+Thời gian và bộ nhớ (T4):
+
+- Lượt 1 (4 phần, mỗi phần một GPU): p2 2608 s (17977 ảnh; backbone 2074, V2 13, RP 8192 514); p3 2813 s (18127 ảnh; backbone 2208, V2 14, RP 8192 584); p0 1984 s (17929 ảnh; backbone 1456, V2 13, RP 8192 509); p1 2065 s (18048 ảnh; backbone 1508, V2 14, RP 8192 537). GPU tối đa 5.01 GB; accumulator 2.74 GB mỗi phần.
+- Giải đầu: chỉ khớp trên phần học V0+V2 0.6 s, V3 13.6 s (8 eps); khớp lại V3 13.6 s; incremental V3 B0-C10 15.1 s, B40-C10 15.1 s.
+- Lượt 2 + 3 (một lượt backbone qua phần giữ lại + test-C, 2 GPU): score:g0: 1427 s (12208 ảnh; backbone 1252, V0 11, V2 12, RP 8192 152), GPU tối đa 2.27 GB; score:g1: 1264 s (12208 ảnh; backbone 1063, V0 12, V2 13, RP 8192 175), GPU tối đa 2.27 GB.
+- Notebook merge: 2058 s (nạp thống kê 61 s); RAM CPU tối đa 11.1 GB.
 
 ## Phần B: Objects365
 
@@ -254,5 +329,6 @@ Thời gian và bộ nhớ (T4):
 3. **LP-G được huấn luyện lại** với cấu hình đã chọn (Run 5 cho COCO, P3 cho O365) chứ không nạp lại điểm. Kết quả trùng điểm đã lưu (dòng kiểm tra).
 4. **Hợp S, U4, S[LP], U4[LP]:** z chuẩn hoá và α, b chọn trên điểm phần giữ lại của các mô hình chỉ khớp trên phần học; chấm test bằng các mô hình khớp lại.
 5. **Account:** phần A chạy trên emmdua (DINOv2-B) và pmaiiiii (DINOv3-B), lượt 1 chia thành notebook theo phần rồi một notebook merge; phần B chạy trên nlnk1607 (DINOv2-B) và dyhngg (DINOv3-B).
-6. **O365 DINOv2-B, L[V0]:** phần giữ lại chọn k = 3 (eps 0.001); phép kiểm tra tái tạo Run 3 dùng k = 1 vì L của Run 3 dùng k = 1.
-7. **eps ở biên lưới (O365, DINOv3-B):** L[V0] (eps 1e-07), L[V3-8192] (eps 1e-07); giữ nguyên lựa chọn trên phần giữ lại.
+6. **eps ở biên lưới (COCO, DINOv3-B):** L[V0] (eps 1e-07), L[V3-8192] (eps 1e-07); giữ nguyên lựa chọn trên phần giữ lại.
+7. **O365 DINOv2-B, L[V0]:** phần giữ lại chọn k = 3 (eps 0.001); phép kiểm tra tái tạo Run 3 dùng k = 1 vì L của Run 3 dùng k = 1.
+8. **eps ở biên lưới (O365, DINOv3-B):** L[V0] (eps 1e-07), L[V3-8192] (eps 1e-07); giữ nguyên lựa chọn trên phần giữ lại.
