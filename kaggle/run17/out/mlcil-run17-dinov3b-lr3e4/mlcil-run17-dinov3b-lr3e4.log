@@ -1,0 +1,142 @@
+[{"stream_name":"stderr","time":9.615356332,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.615403569,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.930408503,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.930454437,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.930460047,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.930463927,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.63874655,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.63877576,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.638780502,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.638785924,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.338764991,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":13.360833222,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":13.380226363,"data":"Writing r10_ap.py\n"}
+,{"stream_name":"stdout","time":41.671388443,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":53.724618581,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":53.72464817,"data":"{'fit': 57665, 'hold': 14416, 'testc': 10000}\n"}
+,{"stream_name":"stderr","time":55.377363065,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":55.377393849,"data":"\n"}
+,{"stream_name":"stderr","time":55.377397759,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":63.187631539,"data":"\n"}
+,{"stream_name":"stdout","time":63.187664937,"data":"=== epoch1\n"}
+,{"stream_name":"stdout","time":557.34458545,"data":"  step 50  6400/57665  494s\n"}
+,{"stream_name":"stdout","time":1037.191033949,"data":"  step 100  12800/57665  974s\n"}
+,{"stream_name":"stdout","time":1513.192402412,"data":"  step 150  19200/57665  1450s\n"}
+,{"stream_name":"stdout","time":1990.879169526,"data":"  step 200  25600/57665  1928s\n"}
+,{"stream_name":"stdout","time":2473.753959337,"data":"  step 250  32000/57665  2411s\n"}
+,{"stream_name":"stdout","time":2872.943161392,"data":"  step 300  38400/57665  2810s\n"}
+,{"stream_name":"stdout","time":3255.135964674,"data":"  step 350  44800/57665  3192s\n"}
+,{"stream_name":"stdout","time":3631.903311539,"data":"  step 400  51200/57665  3569s\n"}
+,{"stream_name":"stdout","time":4004.692881071,"data":"  step 450  57600/57665  3941s\n"}
+,{"stream_name":"stdout","time":4836.905371513,"data":"[AP72k] epoch 1: hold mAP 84.26  train 3946s eval 828s\n"}
+,{"stream_name":"stdout","time":4836.905419385,"data":"\n"}
+,{"stream_name":"stdout","time":4836.90542287,"data":"=== epoch2\n"}
+,{"stream_name":"stdout","time":5031.626322792,"data":"  step 50  6400/57665  195s\n"}
+,{"stream_name":"stdout","time":5225.504223685,"data":"  step 100  12800/57665  389s\n"}
+,{"stream_name":"stdout","time":5429.599653118,"data":"  step 150  19200/57665  593s\n"}
+,{"stream_name":"stdout","time":5649.943375829,"data":"  step 200  25600/57665  813s\n"}
+,{"stream_name":"stdout","time":5892.649375832,"data":"  step 250  32000/57665  1056s\n"}
+,{"stream_name":"stdout","time":6170.426825586,"data":"  step 300  38400/57665  1334s\n"}
+,{"stream_name":"stdout","time":6473.199306172,"data":"  step 350  44800/57665  1636s\n"}
+,{"stream_name":"stdout","time":6781.880113911,"data":"  step 400  51200/57665  1945s\n"}
+,{"stream_name":"stdout","time":7090.506955661,"data":"  step 450  57600/57665  2254s\n"}
+,{"stream_name":"stdout","time":7777.492352421,"data":"[AP72k] epoch 2: hold mAP 88.14  train 2257s eval 683s\n"}
+,{"stream_name":"stdout","time":7777.505685793,"data":"\n"}
+,{"stream_name":"stdout","time":7777.505708428,"data":"=== epoch3\n"}
+,{"stream_name":"stdout","time":8056.761656423,"data":"  step 50  6400/57665  279s\n"}
+,{"stream_name":"stdout","time":8338.482772203,"data":"  step 100  12800/57665  561s\n"}
+,{"stream_name":"stdout","time":8648.026267697,"data":"  step 150  19200/57665  870s\n"}
+,{"stream_name":"stdout","time":8961.999551196,"data":"  step 200  25600/57665  1184s\n"}
+,{"stream_name":"stdout","time":9262.285740429,"data":"  step 250  32000/57665  1485s\n"}
+,{"stream_name":"stdout","time":9564.255028719,"data":"  step 300  38400/57665  1787s\n"}
+,{"stream_name":"stdout","time":9864.400610407,"data":"  step 350  44800/57665  2087s\n"}
+,{"stream_name":"stdout","time":10162.085229207,"data":"  step 400  51200/57665  2385s\n"}
+,{"stream_name":"stdout","time":10458.914177152,"data":"  step 450  57600/57665  2681s\n"}
+,{"stream_name":"stdout","time":11113.234453703,"data":"[AP72k] epoch 3: hold mAP 89.11  train 2685s eval 650s\n"}
+,{"stream_name":"stdout","time":11113.246997599,"data":"\n"}
+,{"stream_name":"stdout","time":11113.247016976,"data":"=== epoch4\n"}
+,{"stream_name":"stdout","time":11403.7755366,"data":"  step 50  6400/57665  291s\n"}
+,{"stream_name":"stdout","time":11696.871399029,"data":"  step 100  12800/57665  584s\n"}
+,{"stream_name":"stdout","time":11993.053973633,"data":"  step 150  19200/57665  880s\n"}
+,{"stream_name":"stdout","time":12302.187819474,"data":"  step 200  25600/57665  1189s\n"}
+,{"stream_name":"stdout","time":12439.796305864,"data":"status FAILED: epoch4 12398.3\n"}
+,{"stream_name":"stderr","time":12439.797538601,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":12439.797561637,"data":"  File \"/tmp/ipykernel_24/174381077.py\", line 132, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":12439.797567991,"data":"    st = {\"probe\": 0.0, \"steps\": 0, \"t0\": time.time()}; t = time.time(); train_steps(m, opt, sch, sc, perm, st); tr = time.time() - t; bbt = [b.t for b in BBS]\n"}
+,{"stream_name":"stderr","time":12439.797573153,"data":"                                                                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797577686,"data":"  File \"/tmp/ipykernel_24/174381077.py\", line 95, in train_steps\n"}
+,{"stream_name":"stderr","time":12439.79758216,"data":"    with torch.autocast(\"cuda\", dtype=torch.float16, enabled=cuda): out = m(c.float(), p.float())\n"}
+,{"stream_name":"stderr","time":12439.797586759,"data":"                                                                          ~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797601979,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":12439.79760651,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.79760982,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797613385,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":12439.797616992,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.797620327,"data":"  File \"\u003cstring\u003e\", line 11, in forward\n"}
+,{"stream_name":"stderr","time":12439.797623545,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":12439.797626814,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.797630644,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797634032,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":12439.79763773,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.797641133,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py\", line 1492, in forward\n"}
+,{"stream_name":"stderr","time":12439.797644975,"data":"    attn_output, attn_output_weights = F.multi_head_attention_forward(\n"}
+,{"stream_name":"stderr","time":12439.797648693,"data":"                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":12439.797652368,"data":"        query,\n"}
+,{"stream_name":"stderr","time":12439.797655456,"data":"        ^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797658654,"data":"    ...\u003c17 lines\u003e...\n"}
+,{"stream_name":"stderr","time":12439.797661993,"data":"        is_causal=is_causal,\n"}
+,{"stream_name":"stderr","time":12439.79766533,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797668559,"data":"    )\n"}
+,{"stream_name":"stderr","time":12439.79767159,"data":"    ^\n"}
+,{"stream_name":"stderr","time":12439.797674891,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 6478, in multi_head_attention_forward\n"}
+,{"stream_name":"stderr","time":12439.797678683,"data":"    q, k, v = _in_projection_packed(query, key, value, in_proj_weight, in_proj_bias)\n"}
+,{"stream_name":"stderr","time":12439.797682338,"data":"              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797686674,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 5862, in _in_projection_packed\n"}
+,{"stream_name":"stderr","time":12439.797690033,"data":"    .contiguous()\n"}
+,{"stream_name":"stderr","time":12439.79769336,"data":"     ~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":12439.797698861,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 296.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 256.81 MiB is free. Including non-PyTorch memory, this process has 14.24 GiB memory in use. Of the allocated memory 1.94 GiB is allocated by PyTorch, and 461.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":12439.797711267,"data":"\n"}
+,{"stream_name":"stderr","time":12439.797714773,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":12439.797718071,"data":"  File \"/tmp/ipykernel_24/174381077.py\", line 132, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":12439.797721788,"data":"    st = {\"probe\": 0.0, \"steps\": 0, \"t0\": time.time()}; t = time.time(); train_steps(m, opt, sch, sc, perm, st); tr = time.time() - t; bbt = [b.t for b in BBS]\n"}
+,{"stream_name":"stderr","time":12439.797725812,"data":"                                                                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797729497,"data":"  File \"/tmp/ipykernel_24/174381077.py\", line 95, in train_steps\n"}
+,{"stream_name":"stderr","time":12439.797732903,"data":"    with torch.autocast(\"cuda\", dtype=torch.float16, enabled=cuda): out = m(c.float(), p.float())\n"}
+,{"stream_name":"stderr","time":12439.797736071,"data":"                                                                          ~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797739592,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":12439.797743118,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.797746278,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797749907,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":12439.797753884,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.797757246,"data":"  File \"\u003cstring\u003e\", line 11, in forward\n"}
+,{"stream_name":"stderr","time":12439.797760752,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":12439.797764342,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.797767628,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797771091,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":12439.797775379,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":12439.79777886,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py\", line 1492, in forward\n"}
+,{"stream_name":"stderr","time":12439.797782743,"data":"    attn_output, attn_output_weights = F.multi_head_attention_forward(\n"}
+,{"stream_name":"stderr","time":12439.797786223,"data":"                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":12439.797789759,"data":"        query,\n"}
+,{"stream_name":"stderr","time":12439.797793145,"data":"        ^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797796265,"data":"    ...\u003c17 lines\u003e...\n"}
+,{"stream_name":"stderr","time":12439.797799768,"data":"        is_causal=is_causal,\n"}
+,{"stream_name":"stderr","time":12439.797803199,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797806333,"data":"    )\n"}
+,{"stream_name":"stderr","time":12439.797809338,"data":"    ^\n"}
+,{"stream_name":"stderr","time":12439.797812299,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 6478, in multi_head_attention_forward\n"}
+,{"stream_name":"stderr","time":12439.797819374,"data":"    q, k, v = _in_projection_packed(query, key, value, in_proj_weight, in_proj_bias)\n"}
+,{"stream_name":"stderr","time":12439.797822868,"data":"              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":12439.797826456,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 5862, in _in_projection_packed\n"}
+,{"stream_name":"stderr","time":12439.797830074,"data":"    .contiguous()\n"}
+,{"stream_name":"stderr","time":12439.797833251,"data":"     ~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":12439.79783663,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 296.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 256.81 MiB is free. Including non-PyTorch memory, this process has 14.24 GiB memory in use. Of the allocated memory 1.94 GiB is allocated by PyTorch, and 461.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":12453.124813671,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12453.124849048,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12453.541732286,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12453.541772888,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12455.235024588,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12455.333807357,"data":"[NbConvertApp] Writing 947316 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12457.880410226,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12459.145318715,"data":"[NbConvertApp] Writing 1347364 bytes to __results__.html\n"}
+]

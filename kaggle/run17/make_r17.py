@@ -13,7 +13,7 @@ cfg = PRED + (f'import base64, lzma\nKIND = "{kind}"\nBACKBONE = "{bk}"\nMODEL =
               f'COMMIT = "{COMMIT}"\nLISTS_SHA256 = "{hashlib.sha256(LB).hexdigest()}"\n'
               f'LISTS_B64 = base64.b64encode(lzma.decompress(base64.b64decode("{base64.b64encode(lzma.compress(LB, preset=9 | lzma.PRESET_EXTREME)).decode()}"))).decode()   # lists file, lzma-packed\n')
 cells = [cfg] + ([rd(f"{K}/run10/prelude_ds.py")] if DS else []) + ["%%writefile lib_nb2.py\n" + rd(f"{K}/nb2/src/c2_lib.py"), "%%writefile f0_common.py\n" + rd(f"{K}/full/src/f0_common.py"),
-                 "%%writefile r10_ap.py\n" + rd(f"{K}/run10/r10_ap.py"), rd(f"{H}/r17.py")]
+                 "%%writefile r10_ap.py\n" + rd(f"{K}/run10/r10_ap.py"), "%%writefile r17_dec.py\n" + rd(f"{H}/r17_dec.py"), rd(f"{H}/r17.py")]
 ks = ([f"{own}/mlcil-run10-a9-{bk}"] if kind == "pilot" and not DS else []) + ([RESUME] if RESUME else [])
 slug = f"mlcil-run17-pilot-{bk}" if kind == "pilot" else f"mlcil-run17-{bk}-lr{int(round(LR * 1e4))}e4"
 slug = slug + ("-r" if RESUME else ""); d = os.environ.get("R17_OUT", f"{H}/run/{slug}"); os.makedirs(d, exist_ok=True)

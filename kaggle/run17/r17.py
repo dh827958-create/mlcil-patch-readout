@@ -13,7 +13,7 @@ if not DRYRUN: import subprocess; subprocess.run([sys.executable, "-m", "pip", "
 import timm
 from torchvision.io import decode_jpeg, decode_image, read_file, ImageReadMode
 from lib_nb2 import mAP
-RES = {"run": 17, "kind": KIND, "backbone": BACKBONE, "lr": LR, "commit": COMMIT, "checks": {}, "timings": {}, "failed": [], "notes": []}; FAILED = RES["failed"]; T0 = time.time()
+RES = {"run": 17, "decoder": "nvjpeg in a per-pass child process", "kind": KIND, "backbone": BACKBONE, "lr": LR, "commit": COMMIT, "checks": {}, "timings": {}, "failed": [], "notes": []}; FAILED = RES["failed"]; T0 = time.time()
 TAG = f"{BACKBONE}_lr{LR:g}" if KIND == "train" else f"{BACKBONE}_pilot"
 def save17(): json.dump(RES, open(f"{WORK}/results_run17_{TAG}.json", "w"), indent=1, default=float)
 save_res = save17
@@ -57,6 +57,15 @@ class BB:
         if not torch.isfinite(t).all(): raise FloatingPointError("non-finite backbone output")
         return t[:, 0], t[:, s.pre:]
     @torch.no_grad()
+    def run_x(s, x):
+        """CLS and patch tokens (fp16, as stored by RUN 10) of a preprocessed batch (from the decoder process); OOM: halve the sub-batch."""
+        t0 = time.time(); x = x.to(s.dev); b = min(len(x), 32); cs, ps = [], []; i = 0
+        while i < len(x):
+            try: c, p = s.tokens(x[i:i + b]); cs.append(c.half()); ps.append(p.half()); i += b
+            except torch.cuda.OutOfMemoryError: torch.cuda.empty_cache(); assert b > 1, "OOM at batch 1"; b //= 2; s.oom += 1
+        if s.dev.type == "cuda": torch.cuda.synchronize(s.dev)
+        s.t += time.time() - t0; return torch.cat(cs), torch.cat(ps)
+    @torch.no_grad()
     def run(s, datas):
         """CLS (fp16) and patch tokens (fp16, as stored by RUN 10) of the given encoded images; OOM: halve the sub-batch."""
         t0 = time.time(); b = min(len(datas), 32); cs, ps = [], []; i = 0
@@ -66,16 +75,35 @@ class BB:
         if s.dev.type == "cuda": torch.cuda.synchronize(s.dev)
         s.t += time.time() - t0; return torch.cat(cs), torch.cat(ps)
 BBS = [BB(d) for d in DEVS[:2]]; DM = BBS[0].m.num_features; NPI = (IMG_SIZE // PATCH) ** 2; RES["embed_dim"] = DM
-def reader(file_batches, q):
-    for fb in file_batches: q.put([read_file(f) for f in fb])
-    q.put(None)
+import multiprocessing as mp
+sys.path.insert(0, WORK); import r17_dec
+CTX = mp.get_context("spawn")
 def tokens_stream(files, bs):
-    """yields (cls, patches) on dv for consecutive batches of `bs` files; the two halves of each batch run on the two GPUs in parallel."""
-    q = queue.Queue(maxsize=6); threading.Thread(target=reader, args=([files[i:i + bs] for i in range(0, len(files), bs)], q), daemon=True).start()
-    while (datas := q.get()) is not None:
-        h = (len(datas) + 1) // 2; parts = [datas[:h], datas[h:]]; out = [None, None]
-        th = [threading.Thread(target=lambda k=k: out.__setitem__(k, BBS[k].run(parts[k])) if len(parts[k]) else None) for k in range(2)]; [x.start() for x in th]; [x.join() for x in th]
-        res = [o for o in out if o is not None]; yield torch.cat([r[0].to(dv) for r in res]), torch.cat([r[1].to(dv) for r in res])
+    """yields (cls, patches) on dv for consecutive batches of `bs` files; the two halves of each batch are decoded by one short-lived decoder process per GPU
+    (restarted for every pass) and run through the backbone on the two GPUs in parallel."""
+    batches = [files[i:i + bs] for i in range(0, len(files), bs)]; halves = [[b[:(len(b) + 1) // 2], b[(len(b) + 1) // 2:]] for b in batches]; P, RQ, RS = [], [], []
+    for k, bb in enumerate(BBS):
+        rq, rs = CTX.Queue(maxsize=4), CTX.Queue(maxsize=4); g = bb.dev.index if bb.dev.type == "cuda" else None
+        pr = CTX.Process(target=r17_dec.loop, args=(g, bb.half, [float(x) for x in bb.m.pretrained_cfg["mean"]], [float(x) for x in bb.m.pretrained_cfg["std"]], IMG_SIZE, rq, rs), daemon=True); pr.start(); P.append(pr); RQ.append(rq); RS.append(rs)
+    def feeder():
+        for i, hv in enumerate(halves):
+            for k in range(2):
+                if hv[k]: RQ[k].put((i, hv[k]))
+        for k in range(2): RQ[k].put(None)
+    threading.Thread(target=feeder, daemon=True).start()
+    try:
+        for i, hv in enumerate(halves):
+            out = [None, None]
+            def work(k):
+                if not hv[k]: return
+                j, x, fb = RS[k].get(timeout=900); assert j == i; BBS[k].fallback += fb; out[k] = BBS[k].run_x(torch.from_numpy(x))
+            th = [threading.Thread(target=work, args=(k,)) for k in range(2)]; [x.start() for x in th]; [x.join() for x in th]
+            res = [o for o in out if o is not None]; assert len(res) == sum(1 for h in hv if h), "decoder / backbone failure"
+            yield torch.cat([r[0].to(dv) for r in res]), torch.cat([r[1].to(dv) for r in res])
+    finally:
+        for pr in P: pr.join(timeout=60) if pr.is_alive() else None
+        for pr in P:
+            if pr.is_alive(): pr.terminate()
 FN = lambda rows: [fname("train2014", TR[r]) for r in rows]
 def logits(model, files, bs=128):
     model.eval(); outs = []
