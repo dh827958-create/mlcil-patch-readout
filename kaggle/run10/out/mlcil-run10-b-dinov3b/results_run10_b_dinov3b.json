@@ -1,0 +1,178 @@
+{
+ "backbone": "dinov3b",
+ "mode": "full",
+ "nparts": 4,
+ "commit": "545b6d5cf98421a5d29a6c44e859eee9331f181a",
+ "checks": {
+  "parts_cover": {
+   "train": {
+    "n": 72081,
+    "expected": 72081,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "val": {
+    "n": 40137,
+    "expected": 40137,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "testc": {
+    "n": 10000,
+    "expected": 10000,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   }
+  },
+  "pca_sha256": "97c145d8e54a4d2580ec96d793eb1d8c9ea8baec6dfc0968d8e5c0fd784101ac",
+  "block_gram_vs_features_rel": 1.522774557336816e-17,
+  "G-RP20000_vs_run7_testc_max_abs": 0.0
+ },
+ "timings": {
+  "parts": 43.4,
+  "patch_sets": 47.9,
+  "meta": 22.9,
+  "B": 264.3
+ },
+ "failed": [],
+ "notes": [],
+ "predictions": {},
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "run": "10B",
+ "A": {
+  "selected": {}
+ },
+ "B": {
+  "selected": {
+   "G-RP(20000)_lambda": 0.1,
+   "hold_mAP": 82.22174757780205,
+   "U4_b": -0.5,
+   "S_alpha": 1.0,
+   "G_lambda": 0.0001,
+   "L_eps": 1e-06,
+   "L_k": 1,
+   "S_alpha_full_run": 0.75,
+   "U4_b_full_run": -0.5
+  },
+  "testc": {
+   "G": {
+    "area_small": 36.45674133300781,
+    "area_medium": 67.40843963623047,
+    "area_large": 82.97991180419922,
+    "not_largest": 70.35493469238281,
+    "all": 81.68708801269531
+   },
+   "G-RP(20000)": {
+    "area_small": 38.35921096801758,
+    "area_medium": 70.3770751953125,
+    "area_large": 84.13999938964844,
+    "not_largest": 72.29041290283203,
+    "all": 82.58567810058594
+   },
+   "L": {
+    "area_small": 33.286048889160156,
+    "area_medium": 66.53483581542969,
+    "area_large": 71.5814208984375,
+    "not_largest": 69.17377471923828,
+    "all": 78.53755187988281
+   },
+   "S": {
+    "area_small": 38.06505584716797,
+    "area_medium": 70.58612060546875,
+    "area_large": 80.0505599975586,
+    "not_largest": 73.18585968017578,
+    "all": 82.94332885742188
+   },
+   "U4": {
+    "area_small": 36.86103820800781,
+    "area_medium": 71.41783905029297,
+    "area_large": 82.61273193359375,
+    "not_largest": 73.33175659179688,
+    "all": 83.15860748291016
+   },
+   "S[RP20000]": {
+    "area_small": 40.238895416259766,
+    "area_medium": 74.01641845703125,
+    "area_large": 82.5274429321289,
+    "not_largest": 75.79704284667969,
+    "all": 84.665771484375
+   },
+   "U4[RP20000]": {
+    "area_small": 39.48905563354492,
+    "area_medium": 73.94954681396484,
+    "area_large": 84.01519775390625,
+    "not_largest": 75.01551055908203,
+    "all": 84.18802642822266
+   }
+  },
+  "val_unused": {
+   "G": {
+    "area_small": 31.634384155273438,
+    "area_medium": 66.3078842163086,
+    "area_large": 80.7181396484375,
+    "not_largest": 69.23326873779297,
+    "all": 81.2422103881836
+   },
+   "G-RP(20000)": {
+    "area_small": 34.67343521118164,
+    "area_medium": 69.1500015258789,
+    "area_large": 81.88776397705078,
+    "not_largest": 71.04865264892578,
+    "all": 82.03164672851562
+   },
+   "L": {
+    "area_small": 30.376142501831055,
+    "area_medium": 65.76121520996094,
+    "area_large": 69.69123840332031,
+    "not_largest": 68.16227722167969,
+    "all": 78.097900390625
+   },
+   "S": {
+    "area_small": 33.515533447265625,
+    "area_medium": 69.79751586914062,
+    "area_large": 78.89774322509766,
+    "not_largest": 72.29241943359375,
+    "all": 82.73265838623047
+   },
+   "U4": {
+    "area_small": 33.56103515625,
+    "area_medium": 70.61473083496094,
+    "area_large": 80.50843811035156,
+    "not_largest": 72.38835906982422,
+    "all": 82.9321060180664
+   },
+   "S[RP20000]": {
+    "area_small": 36.27359390258789,
+    "area_medium": 73.18421936035156,
+    "area_large": 80.26165008544922,
+    "not_largest": 74.73902893066406,
+    "all": 84.23702239990234
+   },
+   "U4[RP20000]": {
+    "area_small": 35.78220748901367,
+    "area_medium": 73.18272399902344,
+    "area_large": 81.7358169555664,
+    "not_largest": 74.04017639160156,
+    "all": 83.94512176513672
+   }
+  },
+  "seconds": 264.3,
+  "memory": {
+   "gpu_max_alloc_GB_per_device": 12.98,
+   "n_gpu": 2,
+   "cpu_max_rss_GB": 29.07
+  }
+ },
+ "C": {},
+ "status": "OK"
+}
