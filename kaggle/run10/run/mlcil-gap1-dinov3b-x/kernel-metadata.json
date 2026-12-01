@@ -1,0 +1,17 @@
+{
+ "id": "dyhngg/mlcil-gap1-dinov3b-x",
+ "title": "mlcil-gap1-dinov3b-x",
+ "code_file": "mlcil-gap1-dinov3b-x.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3",
+  "dyhngg/mlcil-run10-dinov3b-data"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}
