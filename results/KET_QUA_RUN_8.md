@@ -15,7 +15,7 @@ Notebook: `kaggle/run8/r8.py`, `r8_worker.py`, `make_r8.py`. Đầu ra: `kaggle/
 
 Biến thể L tốt nhất (theo mAP của L đứng riêng trên phần giữ lại): DINOv2-B V3-8192, DINOv3-B V3-8192.
 
-## DINOv2-B. mức 18k (17.902 ảnh học: 14.325 fit. 3.577 giữ lại)
+## DINOv2-B, mức 18k (17.902 ảnh học: 14.325 fit, 3.577 giữ lại)
 
 test-C, theo thứ tự small / medium / large / not_largest / all:
 
@@ -80,11 +80,11 @@ Tham số chọn trên phần giữ lại:
 | V3 RP-ReLU 4096 | 1e-05 | 1 | 86,28 | 3 | 0,5 | 2 | 0,25 |
 | V3 RP-ReLU 8192 | 1e-05 | 1 | 87,10 | 5 | 1 | 3 | 0,5 |
 
-G: λ 0.001 (holdout 80,88). LP-G: lr 0.001, epoch 70 (holdout 81,19). V1 giữ 91,87 % phương sai.
+G: λ 0,001 (holdout 80,88). LP-G: lr 0,001, epoch 70 (holdout 81,19). V1 giữ 91,87 % phương sai.
 
 Kiểm tra so với P4 cùng mức (test-C, all): L[V0] − L(P4) = 0,03 (lệch tối đa trên năm nhóm 0,04); G − G(P4) = -0,32; LP-G − LP-G(P4) = -0,27. G và LP-G thấp hơn P4 vì không khớp lại trên phần giữ lại (khác biệt giao thức).
 
-## DINOv2-B. mức 9k (8.960 ảnh học: 7.167 fit. 1.793 giữ lại)
+## DINOv2-B, mức 9k (8.960 ảnh học: 7.167 fit, 1.793 giữ lại)
 
 test-C, theo thứ tự small / medium / large / not_largest / all:
 
@@ -149,11 +149,11 @@ Tham số chọn trên phần giữ lại:
 | V3 RP-ReLU 4096 | 0,01 | 1 | 86,30 | 10 | 0,5 | 10 | 0,5 |
 | V3 RP-ReLU 8192 | 0,1 | 1 | 86,59 | 5 | 0,75 | 5 | 0,75 |
 
-G: λ 0.01 (holdout 79,72). LP-G: lr 0.001, epoch 140 (holdout 79,28). V1 giữ 91,93 % phương sai.
+G: λ 0,01 (holdout 79,72). LP-G: lr 0,001, epoch 140 (holdout 79,28). V1 giữ 91,93 % phương sai.
 
 Kiểm tra so với P4 cùng mức (test-C, all): L[V0] − L(P4) = -0,04 (lệch tối đa trên năm nhóm 0,07); G − G(P4) = -0,70; LP-G − LP-G(P4) = -0,77. G và LP-G thấp hơn P4 vì không khớp lại trên phần giữ lại (khác biệt giao thức).
 
-## DINOv3-B. mức 18k (17.929 ảnh học: 14.326 fit. 3.603 giữ lại)
+## DINOv3-B, mức 18k (17.929 ảnh học: 14.326 fit, 3.603 giữ lại)
 
 test-C, theo thứ tự small / medium / large / not_largest / all:
 
@@ -218,7 +218,7 @@ Tham số chọn trên phần giữ lại:
 | V3 RP-ReLU 4096 | 0,0001 | 1 | 84,23 | 3 | 0,25 | 3 | 0,25 |
 | V3 RP-ReLU 8192 | 0,01 | 1 | 84,77 | 5 | 0,25 | 2 | 0,25 |
 
-G: λ 0.001 (holdout 80,08). LP-G: lr 0.001, epoch 80 (holdout 80,31). V1 giữ 95,03 % phương sai.
+G: λ 0,001 (holdout 80,08). LP-G: lr 0,001, epoch 80 (holdout 80,31). V1 giữ 95,03 % phương sai.
 
 Kiểm tra so với P4 cùng mức (test-C, all): L[V0] − L(P4) = -0,01 (lệch tối đa trên năm nhóm 0,13); G − G(P4) = -0,41; LP-G − LP-G(P4) = -0,61. G và LP-G thấp hơn P4 vì không khớp lại trên phần giữ lại (khác biệt giao thức).
 
@@ -251,7 +251,7 @@ Thời gian GPU tính bằng giây, cộng trên hai GPU.
 | V3 RP-ReLU 8192: cộng dồn lượt 1 / giải (tổng các mức) / chấm lượt 2; bộ cộng dồn mỗi GPU | 488 / 28,9 / 147; 542 MB | 376 / 14,4 / 74; 542 MB |
 | GPU tối đa (lượt 1 / lượt 2) | 3,26 / 2,64 GB | 2,88 / 2,23 GB |
 
-CLS chạy lại so với CLS đã lưu: cosine tối thiểu 0.9999999 (DINOv2-B), 0.9999999 (DINOv3-B).
+CLS chạy lại so với CLS đã lưu: cosine tối thiểu 0,9999999 (DINOv2-B), 0,9999999 (DINOv3-B).
 
 ## Sai lệch so với prompt
 
