@@ -2,7 +2,9 @@
 import json, os, sys, base64, hashlib, subprocess, lzma
 kind, bk, own = sys.argv[1:4]; H = os.path.dirname(os.path.abspath(__file__)); K = f"{H}/.."; R = f"{K}/.."
 COMMIT = subprocess.run(["git", "-C", R, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); rd = lambda p: open(p).read()
-PRED = """# RUN 11 C1: L[RP 8192] - AP-S >= 0 (18k, all, each backbone); AP-S - AP-L and L[RP 8192] - AP-M: numbers only.
+PRED = """# RUN 12 S1: L[RP 8192]-dedup within 0.05 of joint (both protocols). S2 B0-C10: AP Seq-B - joint <= -5. S3 B0-C10: LP-G Seq-B - joint <= -3.
+#  S4 B0-C10: L-dedup - best sequential AP (Seq-A / Seq-B) >= +2.
+# RUN 11 C1: L[RP 8192] - AP-S >= 0 (18k, all, each backbone); AP-S - AP-L and L[RP 8192] - AP-M: numbers only.
 # PREDICTIONS (fixed before running; group "all", each backbone):  A1 9k: L[RP 8192] - AP >= 0.   A2 18k: L[RP 8192] - AP >= -1.0.   A3 9k: AP - LP-G >= +1.0.
 # Part B (G-RP(20000) with the PCA-256 patch head): numbers only.
 """
@@ -22,10 +24,11 @@ else:
     cells = base + ["%%writefile f2_merge.py\n" + f2[:f2.index("# ============ 3.")] + "# ============ 3.\n",
                     "%%writefile worker_nb1.py\n" + w[:w.index('elif mode == "pcafit":')] + w[w.index('STATS["seconds"] = round(time.time() - t0, 1)'):],
                     "%%writefile r10_ap.py\n" + rd(f"{H}/r10_ap.py"), "%%writefile r10_worker.py\n" + rd(f"{H}/r10_worker.py"), r6s] + \
-                   ([rd(f"{H}/r10.py")] if kind not in ("t9", "r11") else ["%%writefile r10.py\n" + rd(f"{H}/r10.py"), rd(f"{H}/r10t.py")] if kind == "t9" else
-                    ["%%writefile r10.py\n" + rd(f"{H}/r10.py"), "%%writefile r11_ap.py\n" + rd(f"{H}/r11_ap.py"), "%%writefile r11_worker.py\n" + rd(f"{H}/r11_worker.py"), rd(f"{H}/r11.py")])
-    ks += [f"{own}/mlcil-w1-extract-{bk}-448"] + ([f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}"] if kind == "l18" else [f"{own}/mlcil-run10-a9-{bk}"] if kind == "t9" else [f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}", f"{own}/mlcil-run10-l18-{bk}"] if kind == "r11" else [])
-slug = f"mlcil-run11-{bk}" if kind == "r11" else f"mlcil-run10-{kind}-{bk}"; d = f"{H}/run/{slug}"; os.makedirs(d, exist_ok=True)
+                   ([rd(f"{H}/r10.py")] if kind not in ("t9", "r11", "r12") else ["%%writefile r10.py\n" + rd(f"{H}/r10.py"), rd(f"{H}/r10t.py")] if kind == "t9" else
+                    (["%%writefile r10.py\n" + rd(f"{H}/r10.py"), "%%writefile r11_ap.py\n" + rd(f"{H}/r11_ap.py"), "%%writefile r11_worker.py\n" + rd(f"{H}/r11_worker.py"), rd(f"{H}/r11.py")] if kind == "r11" else
+                     ["%%writefile r10.py\n" + rd(f"{H}/r10.py"), "%%writefile r12_worker.py\n" + rd(f"{H}/r12_worker.py"), rd(f"{H}/r12.py")]))
+    ks += [f"{own}/mlcil-w1-extract-{bk}-448"] + ([f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}"] if kind == "l18" else [f"{own}/mlcil-run10-a9-{bk}"] if kind == "t9" else [f"{own}/mlcil-run10-a9-{bk}", f"{own}/mlcil-run10-p2-{bk}", f"{own}/mlcil-run10-l18-{bk}"] if kind in ("r11", "r12") else [])
+slug = f"mlcil-run11-{bk}" if kind == "r11" else f"mlcil-run12-{bk}" if kind == "r12" else f"mlcil-run10-{kind}-{bk}"; d = f"{H}/run/{slug}"; os.makedirs(d, exist_ok=True)
 json.dump({"cells": [cell(c) for c in cells], "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}}, "nbformat": 4, "nbformat_minor": 5}, open(f"{d}/{slug}.ipynb", "w"))
 json.dump({"id": f"{own}/{slug}", "title": slug, "code_file": f"{slug}.ipynb", "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True,
            "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffaudi/coco-2014-dataset-for-yolov3"], "kernel_sources": ks, "competition_sources": []}, open(f"{d}/kernel-metadata.json", "w"), indent=1)
