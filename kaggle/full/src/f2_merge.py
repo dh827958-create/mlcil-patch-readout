@@ -181,6 +181,7 @@ def run_noncl(hold_blk, fit_blk, tag):
     zG = (HS["2_cls+meanpatch"] - zs["2_cls+meanpatch"][0]) / zs["2_cls+meanpatch"][1]; zL = (HS["4"] - zs["4"][0]) / zs["4"][1]; Yh = labs[H]
     gb = {b: mAP(np.maximum(zG, zL + b), Yh) for b in B_GRID}; bb = max(gb, key=gb.get); ga = {a: mAP(zG + a * zL, Yh) for a in A_GRID}; aS = max(ga, key=ga.get)
     SEL["U4_b"] = bb; SEL["S_alpha"] = aS; SEL["z"] = {k: [v[0].tolist(), v[1].tolist()] for k, v in zs.items()}
+    globals()["LAST_HS"] = HS; globals()["LAST_H"] = H   # holdout scores of the models that did not see the holdout (used by Run 5)
     return MOD, SEL, zs
 def noncl_scores(MOD, SEL, zs, setname):
     F_ = torch.tensor(VF[setname].astype(np.float32), device=dv); h = F_.shape[1] // 2; out = {}
