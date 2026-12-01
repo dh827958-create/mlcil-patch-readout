@@ -1,0 +1,53 @@
+{
+ "run": 17,
+ "kind": "pilot",
+ "backbone": "dino",
+ "lr": 0.0003,
+ "commit": "ab349c02c2cd52b042657fcc08c78cca242bbb6f",
+ "checks": {
+  "token_cos_min": 0.9999998807907104,
+  "cls_cos_min": 0.9999998807907104,
+  "token_maxabs": 0.0,
+  "token_check_pass": true
+ },
+ "timings": {
+  "token_check": 14.3,
+  "timing": 186.4
+ },
+ "failed": [],
+ "notes": [],
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "n": {
+  "fit": 57665,
+  "hold": 14416,
+  "testc": 10000
+ },
+ "embed_dim": 768,
+ "timing_pilot": {
+  "train_images": 2000,
+  "train_s": 149.14999389648438,
+  "backbone_s_max_gpu": 144.14733862876892,
+  "probe_s": 2.659855842590332,
+  "eval_images": 500,
+  "eval_s": 37.202102184295654,
+  "epoch_est_s": 5372.978209197998,
+  "total_est_h_per_lr": 9.161642027464973,
+  "fits_12h_session": true
+ },
+ "decode_fallback": 0,
+ "oom_halvings": 0,
+ "gpu_max_alloc_GB": [
+  2.90136832,
+  1.091597312
+ ],
+ "cpu_max_rss_GB": 3.59,
+ "seconds_run17": 208.6,
+ "status": "OK"
+}

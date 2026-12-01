@@ -1,0 +1,36 @@
+[{"stream_name":"stderr","time":7.020283631,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.020345786,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.943295106,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.943329231,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.943332632,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.943335104,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.541248509999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.541307344,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.541312688,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.541316417,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":24.300251629,"data":"input tree ['a9', 'datasets', 'l18', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']\n"}
+,{"stream_name":"stdout","time":24.323054579,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":24.344104018,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":24.363621131,"data":"Writing r10_ap.py\n"}
+,{"stream_name":"stdout","time":45.057919984,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":46.155000562,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":46.155040441,"data":"{'fit': 57665, 'hold': 14416, 'testc': 10000}\n"}
+,{"stream_name":"stderr","time":47.675633274,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":47.675661323,"data":"\n"}
+,{"stream_name":"stderr","time":47.675667303,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":52.812544884,"data":"\n"}
+,{"stream_name":"stdout","time":52.812601893,"data":"=== token_check\n"}
+,{"stream_name":"stdout","time":67.085184432,"data":"token check {'token_cos_min': 0.9999998807907104, 'cls_cos_min': 0.9999998807907104, 'token_maxabs': 0.0, 'token_check_pass': True}\n"}
+,{"stream_name":"stdout","time":67.08620207,"data":"\n"}
+,{"stream_name":"stdout","time":67.08622344,"data":"=== timing\n"}
+,{"stream_name":"stdout","time":253.503709147,"data":"timing {'train_images': 2000, 'train_s': 149.14999389648438, 'backbone_s_max_gpu': 144.14733862876892, 'probe_s': 2.659855842590332, 'eval_images': 500, 'eval_s': 37.202102184295654, 'epoch_est_s': 5372.978209197998, 'total_est_h_per_lr': 9.161642027464973, 'fits_12h_session': True}\n"}
+,{"stream_name":"stdout","time":253.504995381,"data":"status OK 208.6\n"}
+,{"stream_name":"stderr","time":259.43550693,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":259.435567158,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":259.584205616,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":259.584233422,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":260.340938449,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":260.433110724,"data":"[NbConvertApp] Writing 944844 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":262.999392868,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":263.644773477,"data":"[NbConvertApp] Writing 1350857 bytes to __results__.html\n"}
+]
