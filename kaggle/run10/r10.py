@@ -23,7 +23,7 @@ print("segments", RES["segments"]); save10()
 def run_workers(jobs, tag):
     procs, js = [], []
     for g, extra in jobs.items():
-        job = dict(model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, fp32=FP32, tag=f"{tag}:g{g}", out=f"{WORK}/_r10_{tag}_{g}", row0=0, **extra)
+        job = dict(model=NAME, kw=KW, dryrun=DRYRUN, img_size=IMG_SIZE, batch=BATCH, fp32=FP32, tag=f"{tag}:g{g}", out=f"{WORK}/_r10_{tag}_{g}", **{"row0": 0, **extra})
         fl = f"{WORK}/_files_{tag}_{g}.json"; json.dump(extra["files"], open(fl, "w")); job["files"] = fl; jf = f"{WORK}/_job_{tag}_{g}.json"; json.dump(job, open(jf, "w")); js.append(job)
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
         pr = subprocess.Popen([sys.executable, f"{WORK}/r10_worker.py", jf], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
