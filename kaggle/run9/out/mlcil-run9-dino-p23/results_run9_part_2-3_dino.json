@@ -1,0 +1,85 @@
+{
+ "run": "9A-pass1",
+ "backbone": "dino",
+ "parts": [
+  2,
+  3
+ ],
+ "nparts": 8,
+ "commit": "65375dfefbba09116096f00a18e4d54d5cdb59d7",
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.31"
+ },
+ "checks": {},
+ "timings": {
+  "pass1": 833.4
+ },
+ "failed": [],
+ "workers": {
+  "p2": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 8935,
+   "seconds": 791.2,
+   "timing_s": {
+    "backbone": 468.0,
+    "raw": 8.5,
+    "rp": 308.4
+   },
+   "gpu_max_alloc_GB": 5.41,
+   "accumulator_bytes": 2743727520
+  },
+  "p3": {
+   "decode_fallback": 0,
+   "oom_halvings": 0,
+   "images": 9165,
+   "seconds": 821.5,
+   "timing_s": {
+    "backbone": 474.4,
+    "raw": 8.8,
+    "rp": 331.9
+   },
+   "gpu_max_alloc_GB": 5.41,
+   "accumulator_bytes": 2743727520
+  }
+ },
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "n_p2": {
+  "images": 8935,
+  "hold": 1831,
+  "per_group": [
+   2017,
+   2469,
+   1369,
+   735,
+   1507,
+   290,
+   99,
+   449
+  ]
+ },
+ "n_p3": {
+  "images": 9165,
+  "hold": 1772,
+  "per_group": [
+   1985,
+   2592,
+   1449,
+   760,
+   1598,
+   267,
+   109,
+   405
+  ]
+ },
+ "output_GB": 5.49,
+ "status": "OK"
+}

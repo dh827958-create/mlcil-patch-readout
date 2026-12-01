@@ -1,0 +1,42 @@
+[{"stream_name":"stderr","time":7.029089314,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.02913518,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.015635915,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.01566678,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.01567212,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.01567634,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.629645679,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.62968668,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.629692906,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.629697223,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.091030873,"data":"Writing worker_nb1.py\n"}
+,{"stream_name":"stdout","time":10.112296747,"data":"Writing r9_worker.py\n"}
+,{"stream_name":"stdout","time":10.133031723,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":30.203285091,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":43.745107804,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":43.74514073,"data":"\n"}
+,{"stream_name":"stdout","time":43.745145973,"data":"=== pass1\n"}
+,{"stream_name":"stdout","time":49.67916777,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":61.945435585,"data":"[p2] 32/8935 imgs, 3.7 img/s\n"}
+,{"stream_name":"stdout","time":61.975863043,"data":"[p3] 32/9165 imgs, 3.7 img/s\n"}
+,{"stream_name":"stdout","time":195.831830649,"data":"[p3] 1632/9165 imgs, 11.4 img/s\n"}
+,{"stream_name":"stdout","time":200.284250717,"data":"[p2] 1632/8935 imgs, 11.1 img/s\n"}
+,{"stream_name":"stdout","time":336.530623447,"data":"[p2] 3232/8935 imgs, 11.4 img/s\n"}
+,{"stream_name":"stdout","time":336.876397344,"data":"[p3] 3232/9165 imgs, 11.4 img/s\n"}
+,{"stream_name":"stdout","time":477.643652414,"data":"[p2] 4832/8935 imgs, 11.4 img/s\n"}
+,{"stream_name":"stdout","time":479.70515304,"data":"[p3] 4832/9165 imgs, 11.3 img/s\n"}
+,{"stream_name":"stdout","time":619.022035252,"data":"[p2] 6432/8935 imgs, 11.4 img/s\n"}
+,{"stream_name":"stdout","time":625.046829761,"data":"[p3] 6432/9165 imgs, 11.2 img/s\n"}
+,{"stream_name":"stdout","time":761.142925199,"data":"[p2] 8032/8935 imgs, 11.3 img/s\n"}
+,{"stream_name":"stdout","time":769.527237058,"data":"[p3] 8032/9165 imgs, 11.2 img/s\n"}
+,{"stream_name":"stdout","time":844.483465023,"data":"[p2] done {'decode_fallback': 0, 'oom_halvings': 0, 'images': 8935, 'seconds': 791.2, 'timing_s': {'backbone': 468.0, 'raw': 8.5, 'rp': 308.4}, 'gpu_max_alloc_GB': 5.41, 'accumulator_bytes': 2743727520}\n"}
+,{"stream_name":"stdout","time":874.797711743,"data":"[p3] done {'decode_fallback': 0, 'oom_halvings': 0, 'images': 9165, 'seconds': 821.5, 'timing_s': {'backbone': 474.4, 'raw': 8.8, 'rp': 331.9}, 'gpu_max_alloc_GB': 5.41, 'accumulator_bytes': 2743727520}\n"}
+,{"stream_name":"stdout","time":877.127380025,"data":"status OK 5.49 GB\n"}
+,{"stream_name":"stderr","time":883.035074188,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":883.035112279,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":883.266703158,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":883.266728356,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":887.260523103,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":887.357929989,"data":"[NbConvertApp] Writing 913653 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":890.005282114,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":890.600754426,"data":"[NbConvertApp] Writing 1283158 bytes to __results__.html\n"}
+]
