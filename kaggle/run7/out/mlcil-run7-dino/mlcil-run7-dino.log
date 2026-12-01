@@ -1,0 +1,95 @@
+[{"stream_name":"stderr","time":8.219214989,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.219255202,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.264632558,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.264668372,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.264671856,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.26467461,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.902353028,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.902380396,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.902385105,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.902388729,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.482492115,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":11.510597897,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":11.547302934,"data":"Writing f2_merge.py\n"}
+,{"stream_name":"stdout","time":11.576293799,"data":"Writing r6_coco.py\n"}
+,{"stream_name":"stdout","time":21.981034395000002,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":39.466925244,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":39.466959482,"data":"\n"}
+,{"stream_name":"stdout","time":39.466964439,"data":"=== parts\n"}
+,{"stream_name":"stdout","time":48.266586649,"data":"parts cover the lists exactly: {'train': {'n': 72081, 'expected': 72081, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'val': {'n': 40137, 'expected': 40137, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'testc': {'n': 10000, 'expected': 10000, 'duplicates': 0, 'missing': 0, 'extra': 0}}\n"}
+,{"stream_name":"stdout","time":172.603686713,"data":"block Gram vs per-image features (max rel): 4.1647720512933007e-16\n"}
+,{"stream_name":"stdout","time":172.603726696,"data":"\n"}
+,{"stream_name":"stdout","time":172.603731675,"data":"=== patch_sets\n"}
+,{"stream_name":"stdout","time":261.579478191,"data":"{'train': 14416, 'val_old': 10000, 'val_unused': 30137, 'testc': 10000}\n"}
+,{"stream_name":"stdout","time":261.579546158,"data":"\n"}
+,{"stream_name":"stdout","time":261.579554042,"data":"=== meta\n"}
+,{"stream_name":"stdout","time":286.057827318,"data":"{'val_old': (10000, 80), 'val_unused': (30137, 80), 'testc': (10000, 80)}\n"}
+,{"stream_name":"stdout","time":286.05788134,"data":"devices [device(type='cuda', index=0), device(type='cuda', index=1)]\n"}
+,{"stream_name":"stdout","time":286.350965157,"data":"\n"}
+,{"stream_name":"stdout","time":286.351000518,"data":"=== noncl\n"}
+,{"stream_name":"stdout","time":289.467467225,"data":"[72k] 1_cls: r=1e-07 hold mAP 77.87\n"}
+,{"stream_name":"stdout","time":293.857426239,"data":"[72k] 2_cls+meanpatch: r=1e-07 hold mAP 82.47\n"}
+,{"stream_name":"stdout","time":326.765722858,"data":"[72k] (4): eps=1e-07 k=1 hold mAP 78.57\n"}
+,{"stream_name":"stdout","time":510.493733974,"data":"[lvl 1] 1_cls: r=0.1 hold mAP 75.88\n"}
+,{"stream_name":"stdout","time":511.34256453,"data":"[lvl 1] 2_cls+meanpatch: r=0.01 hold mAP 79.72\n"}
+,{"stream_name":"stdout","time":515.426382453,"data":"[lvl 1] (4): eps=1e-07 k=1 hold mAP 79.72\n"}
+,{"stream_name":"stdout","time":548.364208233,"data":"[lvl 2] 1_cls: r=0.01 hold mAP 76.66\n"}
+,{"stream_name":"stdout","time":549.688607597,"data":"[lvl 2] 2_cls+meanpatch: r=0.001 hold mAP 80.88\n"}
+,{"stream_name":"stdout","time":557.991955443,"data":"[lvl 2] (4): eps=1e-05 k=1 hold mAP 78.74\n"}
+,{"stream_name":"stdout","time":575.841411714,"data":"[lvl 4] 1_cls: r=1e-06 hold mAP 77.75\n"}
+,{"stream_name":"stdout","time":578.175794791,"data":"[lvl 4] 2_cls+meanpatch: r=1e-06 hold mAP 82.12\n"}
+,{"stream_name":"stdout","time":595.358011326,"data":"[lvl 4] (4): eps=1e-05 k=1 hold mAP 78.86\n"}
+,{"stream_name":"stdout","time":651.877166759,"data":"[lvl 8] 1_cls: r=1e-07 hold mAP 77.87\n"}
+,{"stream_name":"stdout","time":656.22866609,"data":"[lvl 8] 2_cls+meanpatch: r=1e-07 hold mAP 82.47\n"}
+,{"stream_name":"stdout","time":692.575055277,"data":"[lvl 8] (4): eps=1e-07 k=1 hold mAP 78.57\n"}
+,{"stream_name":"stdout","time":704.121215335,"data":"\n"}
+,{"stream_name":"stdout","time":704.121253951,"data":"=== B\n"}
+,{"stream_name":"stdout","time":725.837917086,"data":"[B lvl 1] G-RP(10000): r=1.0 hold 78.93 (solve 13s)\n"}
+,{"stream_name":"stdout","time":727.420895623,"data":"[B lvl 1] n=8960 G 79.69 G-RP 79.01 S[RP] 82.67 LP-G 79.36 S[LP] 83.70 (15s)\n"}
+,{"stream_name":"stdout","time":741.169965932,"data":"[B lvl 2] G-RP(10000): r=1.0 hold 79.95 (solve 13s)\n"}
+,{"stream_name":"stdout","time":743.094148377,"data":"[B lvl 2] n=17902 G 81.28 G-RP 80.36 S[RP] 83.28 LP-G 81.41 S[LP] 84.46 (16s)\n"}
+,{"stream_name":"stdout","time":758.062920776,"data":"[B lvl 4] G-RP(10000): r=0.1 hold 81.43 (solve 14s)\n"}
+,{"stream_name":"stdout","time":761.804805418,"data":"[B lvl 4] n=36002 G 82.02 G-RP 81.66 S[RP] 84.53 LP-G 83.41 S[LP] 85.67 (19s)\n"}
+,{"stream_name":"stdout","time":778.633301796,"data":"[B lvl 8] G-RP(10000): r=0.1 hold 82.48 (solve 15s)\n"}
+,{"stream_name":"stdout","time":786.03561259,"data":"[B lvl 8] n=72081 G 82.32 G-RP 82.56 S[RP] 84.83 LP-G 84.49 S[LP] 86.36 (24s)\n"}
+,{"stream_name":"stdout","time":786.165209465,"data":"\n"}
+,{"stream_name":"stdout","time":786.165242661,"data":"=== A\n"}
+,{"stream_name":"stdout","time":790.789418422,"data":"[A] G-RP(5000): r=0.1 hold 81.63 (solve 4s)\n"}
+,{"stream_name":"stdout","time":848.551309352,"data":"\n"}
+,{"stream_name":"stdout","time":848.551343991,"data":"=== C\n"}
+,{"stream_name":"stderr","time":848.729649272,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":848.729685218,"data":"  File \"/tmp/ipykernel_23/2710631776.py\", line 108, in \u003ccell line: None\u003e\n"}
+,{"stream_name":"stderr","time":848.729694436,"data":"    m, rb, hm, hz = select(sf, sh, H72, R, \"A\"); del sf, sh; gc.collect(); RPM[D] = (R, m, hz, rb, hm, round(time.time() - td, 1))\n"}
+,{"stream_name":"stderr","time":848.72970475,"data":"                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":848.729708361,"data":"  File \"/tmp/ipykernel_23/2710631776.py\", line 58, in select\n"}
+,{"stream_name":"stderr","time":848.729711843,"data":"    m = solve_eig(addsums(sf, sh))(rb); print(f\"[{tag}] G-RP({R.shape[1]}): r={rb} hold {g[rb]:.2f} (solve {time.time() - t:.0f}s)\", flush=True)\n"}
+,{"stream_name":"stderr","time":848.729733417,"data":"        ~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":848.72973649,"data":"  File \"/tmp/ipykernel_23/2710631776.py\", line 45, in solve_eig\n"}
+,{"stream_name":"stderr","time":848.729739296,"data":"    scale = float(torch.trace(Gc)) / D; ev, V = torch.linalg.eigh(Gc.to(dt)); del Gc; B = V.T @ XtY.to(dt)\n"}
+,{"stream_name":"stderr","time":848.729742116,"data":"                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":848.729745934,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.97 GiB. GPU 0 has a total capacity of 14.56 GiB of which 840.81 MiB is free. Including non-PyTorch memory, this process has 13.74 GiB memory in use. Of the allocated memory 8.46 GiB is allocated by PyTorch, and 5.13 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":848.729753512,"data":"\n"}
+,{"stream_name":"stderr","time":848.729756159,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":848.729758952,"data":"  File \"/tmp/ipykernel_23/2710631776.py\", line 108, in \u003ccell line: None\u003e\n"}
+,{"stream_name":"stderr","time":848.729761892,"data":"    m, rb, hm, hz = select(sf, sh, H72, R, \"A\"); del sf, sh; gc.collect(); RPM[D] = (R, m, hz, rb, hm, round(time.time() - td, 1))\n"}
+,{"stream_name":"stderr","time":848.729764915,"data":"                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":848.729767643,"data":"  File \"/tmp/ipykernel_23/2710631776.py\", line 58, in select\n"}
+,{"stream_name":"stderr","time":848.72977048,"data":"    m = solve_eig(addsums(sf, sh))(rb); print(f\"[{tag}] G-RP({R.shape[1]}): r={rb} hold {g[rb]:.2f} (solve {time.time() - t:.0f}s)\", flush=True)\n"}
+,{"stream_name":"stderr","time":848.729773458,"data":"        ~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":848.729776118,"data":"  File \"/tmp/ipykernel_23/2710631776.py\", line 45, in solve_eig\n"}
+,{"stream_name":"stderr","time":848.729780181,"data":"    scale = float(torch.trace(Gc)) / D; ev, V = torch.linalg.eigh(Gc.to(dt)); del Gc; B = V.T @ XtY.to(dt)\n"}
+,{"stream_name":"stderr","time":848.729783129,"data":"                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":848.729785995,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.97 GiB. GPU 0 has a total capacity of 14.56 GiB of which 840.81 MiB is free. Including non-PyTorch memory, this process has 13.74 GiB memory in use. Of the allocated memory 8.46 GiB is allocated by PyTorch, and 5.13 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":866.494334289,"data":"[C B40-C10] n_dedup 72081 weights vs batch: max rel 5.04e-05; test-C all 82.56 (15s)\n"}
+,{"stream_name":"stdout","time":881.57384547,"data":"[C B0-C10] n_dedup 72081 weights vs batch: max rel 4.88e-05; test-C all 82.56 (15s)\n"}
+,{"stream_name":"stdout","time":881.606125833,"data":"T5 5.04079731393499e-05 -\u003e SAI\n"}
+,{"stream_name":"stdout","time":881.606150508,"data":"status FAILED: A 595.7 s {'gpu_max_alloc_GB_per_device': 13.89, 'n_gpu': 2, 'cpu_max_rss_GB': 28.92}\n"}
+,{"stream_name":"stderr","time":887.867427427,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":887.867467788,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":888.078039839,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":888.078077065,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":889.259380319,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":889.360301499,"data":"[NbConvertApp] Writing 1057587 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":892.00589919,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":892.949301474,"data":"[NbConvertApp] Writing 1677714 bytes to __results__.html\n"}
+]

@@ -7,6 +7,7 @@
 # Gram matrices are accumulated over row chunks (fp32 products; fp64 sums for D <= 10000, fp32 sums for D = 20000 because of T4 memory), split over the
 # available GPUs; the 72k x D features are never held at once. The D = 10000 pass goes part by part, so every P4 level and the 72k fit come from one pass.
 import os, sys, json, glob, time, resource, gc
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 W_ = os.environ.get("NB2_WORK", "/kaggle/working")
 src = open(f"{W_}/f2_merge.py").read(); exec(src[:src.index("# ============ 5. run")])
 r6 = open(f"{W_}/r6_coco.py").read(); exec(r6[r6.index("EPA = 300"): r6.index("XT = FEAT")])           # boot(), tab()
@@ -25,7 +26,7 @@ class Acc:
     def _z(s, d): return {"n": 0.0, "s": torch.zeros(s.D, dtype=s.dt, device=d), "S": torch.zeros(s.D, s.D, dtype=s.dt, device=d),
                           "sy": torch.zeros(C, dtype=torch.float64, device=d), "SY": torch.zeros(s.D, C, dtype=torch.float64, device=d)}
     def add(s, rows, R, Ymat=None, gram=True, CH=2048):
-        Yr = YALL if Ymat is None else Ymat; rows = np.asarray(rows); RS = {d: (R if d == R.device else R.to(d)) for d in DEVS}
+        s.a.setdefault(DEVS[0], s._z(DEVS[0])); Yr = YALL if Ymat is None else Ymat; rows = np.asarray(rows); RS = {d: (R if d == R.device else R.to(d)) for d in DEVS}
         for i, a0 in enumerate(range(0, len(rows), CH)):
             d = DEVS[i % len(DEVS)]; r_ = rows[a0:a0 + CH]; t = s.a.setdefault(d, s._z(d)); h = torch.relu(torch.tensor(XALL[r_], device=d) @ RS[d]); y = torch.tensor(Yr[r_], device=d)
             t["n"] += float(len(r_)); t["sy"] += y.sum(0).double(); t["SY"] += (h.T @ y).double()
@@ -35,13 +36,14 @@ class Acc:
     def get(s):
         out = None
         for d, t in s.a.items():
-            t = {k: (v.to(dv) if torch.is_tensor(v) else v) for k, v in t.items()}; out = t if out is None else {k: out[k] + t[k] for k in out}
+            t = {k: (v.to(dv, copy=True) if torch.is_tensor(v) else v) for k, v in t.items()}; out = t if out is None else {k: out[k] + t[k] for k in out}   # copy: callers may modify in place
         return out
 def addsums(a, b): return {k: a[k] + b[k] for k in a}
-def solve_eig(st):
-    """centred ridge from sums, one eigendecomposition for every lambda (as NB4's Ridge: fp64 up to 2048 dims, fp32 above)."""
+def solve_eig(st, inplace=False):
+    """centred ridge from sums, one eigendecomposition for every lambda (as NB4's Ridge: fp64 up to 2048 dims, fp32 above).
+    inplace: centre st["S"] in place (st is not used afterwards; saves one D x D copy)."""
     n = st["n"]; mu = st["s"].double() / n; D = mu.shape[0]; dt = torch.float64 if D <= 2048 else torch.float32
-    Gc = st["S"] - (n * torch.outer(mu, mu)).to(st["S"].dtype); yb = st["sy"] / n; XtY = st["SY"] - n * torch.outer(mu, yb)
+    Gc = st["S"].sub_((n * torch.outer(mu, mu)).to(st["S"].dtype)) if inplace else st["S"] - (n * torch.outer(mu, mu)).to(st["S"].dtype); yb = st["sy"] / n; XtY = st["SY"] - n * torch.outer(mu, yb)
     scale = float(torch.trace(Gc)) / D; ev, V = torch.linalg.eigh(Gc.to(dt)); del Gc; B = V.T @ XtY.to(dt)
     return lambda r: (mu.float(), (V @ (B / (ev + r * scale)[:, None])).float(), yb.float())
 def solve64(st, r):   # same centred ridge, fp64 direct solve (weights of T5)
@@ -53,9 +55,11 @@ def predict(m, X, R, CH=4096):
     return np.concatenate(out).astype(np.float64)
 def select(sf, sh, hold_rows, R, tag):
     """lambda on the holdout from the fit-only sums, then refit on fit + holdout."""
-    t = time.time(); fsol = solve_eig(sf); Yh = YALL[hold_rows].astype(np.uint8); Xh = XALL[hold_rows]
+    t = time.time(); sh = {k: (v.cpu() if torch.is_tensor(v) else v) for k, v in sh.items()}; fsol = solve_eig(sf); Yh = YALL[hold_rows].astype(np.uint8); Xh = XALL[hold_rows]
     g = {r: mAP(predict(fsol(r), Xh, R), Yh) for r in R_LAM}; rb = max(g, key=g.get); hz = predict(fsol(rb), Xh, R); del fsol; gc.collect()
-    m = solve_eig(addsums(sf, sh))(rb); print(f"[{tag}] G-RP({R.shape[1]}): r={rb} hold {g[rb]:.2f} (solve {time.time() - t:.0f}s)", flush=True)
+    if dv.type == "cuda": torch.cuda.empty_cache()
+    for k in sf: sf[k] = sf[k] + sh[k] if not torch.is_tensor(sf[k]) else sf[k].add_(sh[k].to(dv))   # fit + holdout, in place (memory at D = 20000)
+    del sh; m = solve_eig(sf, inplace=True)(rb); print(f"[{tag}] G-RP({R.shape[1]}): r={rb} hold {g[rb]:.2f} (solve {time.time() - t:.0f}s)", flush=True)
     if dv.type == "cuda": torch.cuda.empty_cache()
     return m, rb, g[rb], hz
 def unions(hz_g, hz_l, Yh):
