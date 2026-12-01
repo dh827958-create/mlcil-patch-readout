@@ -8,7 +8,7 @@ def save10b(): json.dump(RES, open(f"{WORK}/results_run10_b_{BACKBONE}.json", "w
 save_res = save10b; D20 = DS[2]
 with guard("B"):
     t = time.time(); MOD, SEL, ZS = run_noncl("one|hold", "one|nonhold", "72k"); HS = dict(LAST_HS); H72 = LAST_H; F72 = np.where(~HOLD)[0]
-    R = rp_mat(D20); sf = Acc(D20, torch.float32).add(F72, R).get(); sh = Acc(D20, torch.float32).add(H72, R).get(); m, rb, hm, hz = select(sf, sh, H72, R, "B"); del sf, sh
+    R = rp_mat(D20); dt = torch.float64 if D20 <= 10000 else torch.float32; sf = Acc(D20, dt).add(F72, R).get(); sh = Acc(D20, dt).add(H72, R).get(); m, rb, hm, hz = select(sf, sh, H72, R, "B"); del sf, sh   # accumulator precision as Run 7
     zg, zl, bRP, aRP = unions(hz, HS["4"], YALL[H72].astype(np.uint8)); RES["B"]["selected"] = {f"G-RP({D20})_lambda": rb, "hold_mAP": hm, "U4_b": bRP, "S_alpha": aRP, "G_lambda": SEL["2_cls+meanpatch"]["r_lam"],
                                                                                     "L_eps": SEL["4"]["r_eps"], "L_k": SEL["4"]["k"], "S_alpha_full_run": SEL["S_alpha"], "U4_b_full_run": SEL["U4_b"]}
     for s in XEV:
