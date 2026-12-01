@@ -1,0 +1,15 @@
+{
+ "id": "pmaiiiii/mlcil-run16a-18k-dinov3b-ap",
+ "title": "mlcil-run16a-18k-dinov3b-ap",
+ "code_file": "mlcil-run16a-18k-dinov3b-ap.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-run16h-dinov3b"
+ ],
+ "competition_sources": []
+}

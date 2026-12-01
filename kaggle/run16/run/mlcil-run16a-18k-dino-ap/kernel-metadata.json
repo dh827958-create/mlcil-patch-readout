@@ -1,0 +1,15 @@
+{
+ "id": "emmdua/mlcil-run16a-18k-dino-ap",
+ "title": "mlcil-run16a-18k-dino-ap",
+ "code_file": "mlcil-run16a-18k-dino-ap.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [],
+ "kernel_sources": [
+  "emmdua/mlcil-run16h-dino"
+ ],
+ "competition_sources": []
+}
