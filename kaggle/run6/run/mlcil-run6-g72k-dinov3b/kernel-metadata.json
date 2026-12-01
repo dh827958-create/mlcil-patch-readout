@@ -1,0 +1,17 @@
+{
+ "id": "pmaiiiii/mlcil-run6-g72k-dinov3b",
+ "title": "mlcil-run6-g72k-dinov3b",
+ "code_file": "mlcil-run6-g72k-dinov3b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [
+  "pmaiiiii/mlcil-full-full-dinov3b-p01",
+  "pmaiiiii/mlcil-full-full-dinov3b-p23",
+  "pmaiiiii/mlcil-run5-dinov3b"
+ ]
+}
