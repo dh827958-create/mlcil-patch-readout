@@ -1,0 +1,101 @@
+{
+ "backbone": "dino",
+ "mode": "full",
+ "nparts": 8,
+ "commit": "545b6d5cf98421a5d29a6c44e859eee9331f181a",
+ "checks": {
+  "parts_cover": {
+   "train": {
+    "n": 72081,
+    "expected": 72081,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "val": {
+    "n": 40137,
+    "expected": 40137,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "testc": {
+    "n": 10000,
+    "expected": 10000,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   }
+  },
+  "pca_sha256": "fda5ae76db49a21d06c0459d0644a2670b89295573b7e3f6284d419f6feef92e",
+  "block_gram_vs_features_rel": 4.1647720512933007e-16
+ },
+ "timings": {
+  "parts": 101.9,
+  "meta": 21.7,
+  "save": 349.4
+ },
+ "failed": [],
+ "notes": [],
+ "predictions": {},
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "run": 10,
+ "kind": "p2",
+ "segments": {
+  "a": {
+   "n": 8960,
+   "n_hold": 1793,
+   "first_id": 64,
+   "last_id": 581904,
+   "ids_sha256": "dfa6ade83357d8554f8dc39ebf101393d681e6749d72e85ba666e7e6c3dea590"
+  },
+  "b": {
+   "n": 8942,
+   "n_hold": 1784,
+   "first_id": 9,
+   "last_id": 581921,
+   "ids_sha256": "8f8dcf925ecbffa6002cc871d124181c491825a7cce60e1f8f0c4928724a3186"
+  }
+ },
+ "save_b": {
+  "seconds": 349.4,
+  "workers": {
+   "g0": {
+    "decode_fallback": 0,
+    "oom_halvings": 0,
+    "images": 4471,
+    "nonfinite_fp16": 0,
+    "seconds": 328.0,
+    "timing_s": {
+     "backbone": 307.7,
+     "write": 11.0
+    },
+    "gpu_max_alloc_GB": 1.08
+   },
+   "g1": {
+    "decode_fallback": 0,
+    "oom_halvings": 0,
+    "images": 4471,
+    "nonfinite_fp16": 0,
+    "seconds": 328.0,
+    "timing_s": {
+     "backbone": 309.3,
+     "write": 11.0
+    },
+    "gpu_max_alloc_GB": 1.08
+   }
+  },
+  "cls_vs_stored_cos_min": 0.9999998807907104,
+  "GB": 14.06
+ },
+ "cpu_max_rss_GB": 4.6,
+ "seconds_run10": 349.5,
+ "status": "OK"
+}
