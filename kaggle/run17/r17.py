@@ -121,7 +121,7 @@ else:
     if prev:   # resume from the state of a previous (cut) session
         S_ = torch.load(prev[0], map_location=dv); m.load_state_dict(S_["model"]); opt.load_state_dict(S_["opt"]); sch.load_state_dict(S_["sch"]); sc.load_state_dict(S_["scaler"])
         start = S_["epoch"] + 1; CURVE = {int(k): v for k, v in S_["curve"].items()}; z = np.load(prev[0].replace(f"ap72k_state_{TAG}.pt", f"ap72k_{TAG}.npz"))
-        H_LOG = {int(k[5:]): z[k] for k in z.files if k.startswith("hold_")}; RES["notes"].append(f"resumed after epoch {S_['epoch']}")
+        H_LOG = {int(k[5:]): z[k] for k in z.files if k.startswith("hold_") and k[5:].isdigit()}; RES["notes"].append(f"resumed after epoch {S_['epoch']}")
         for f in glob.glob(f"{os.path.dirname(prev[0])}/ap72k_model_{TAG}_ep*.pt"): os.system(f"cp {f} {WORK}/")
     RES["epochs"] = {}
     for ep in range(1, EP + 1):
@@ -143,7 +143,6 @@ else:
             be = max(CURVE, key=CURVE.get); RES["selected"] = {"epoch": be, "hold_mAP": CURVE[be], "epoch_at_edge": be in (1, EP)}
             m.load_state_dict(torch.load(f"{WORK}/ap72k_model_{TAG}_ep{be}.pt", map_location=dv)); t = time.time(); tz = logits(m, [fname("train2014", i) for i in TC]); RES["testc_pass_s"] = time.time() - t
             np.savez(OUT, **{f"hold_{e}": v for e, v in H_LOG.items()}, hold_ids=TR[Hi], testc=tz.astype(np.float32), testc_ids=TC, testc_epoch=be)
-            RES["testc_mAP_all_quick"] = mAP(tz, Ytr[0:0].reshape(0, 80)) if False else None
     RES["AP_params"] = int(sum(p.numel() for p in m.parameters()))
 RES["decode_fallback"] = sum(b.fallback for b in BBS); RES["oom_halvings"] = sum(b.oom for b in BBS)
 RES["gpu_max_alloc_GB"] = [torch.cuda.max_memory_allocated(d) / 1e9 for d in DEVS[:2]] if cuda else 0; RES["cpu_max_rss_GB"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
