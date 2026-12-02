@@ -13,9 +13,14 @@ def mapf(S, Y):
 J = json.load(open(glob.glob(f"{D18}/results_run18_{BK}.json")[0])); H = dict(np.load(f"{D18}/run18_9k_{BK}_hold.npz")); T = dict(np.load(f"{D18}/run18_9k_{BK}_testc.npz")); T.update(np.load(f"{D18}/run18_9k_{BK}_testc_inc.npz"))
 z16 = np.load(R16); zb = np.load(R16B); HID, TC = H["hold_ids"], T["testc_ids"]; assert (z16["hold_ids"] == HID).all() and (z16["testc_ids"] == TC).all() and (zb["ids"] == TC).all()
 Yh, YT = lab(HID), lab(TC); f64 = lambda a: a.astype(np.float64)
-CK = {"w_obj_testc_maxabs_vs_run16b": float(np.abs(T["w_obj"] - zb["w_obj"]).max()), "w_testc_maxabs_vs_run16b": float(np.abs(T["w"] - zb["w"]).max()),
-      "w_hold_maxabs_vs_run16_hold_L": float(np.abs(H["w"] - z16["hold_L"]).max()), "w_testc_maxabs_vs_run16_testc_L": float(np.abs(T["w"] - z16["testc_L"]).max())}
-CK["w_obj_pass"] = CK["w_obj_testc_maxabs_vs_run16b"] <= 1e-3; print("checks", CK, flush=True)
+def cmp(a, b):   # size of the difference of two score matrices (test-C)
+    d = np.abs(f64(a) - f64(b)); ma, mb = mapf(f64(a), YT), mapf(f64(b), YT)
+    return {"maxabs": float(d.max()), "p99.9": float(np.percentile(d, 99.9)), "max_rel": float(d.max() / np.abs(f64(b)).max()), "std": float(f64(a).std()), "mAP_a": ma, "mAP_b": mb, "mAP_diff": ma - mb}
+CK = {"w_obj: run18 - run16b": cmp(T["w_obj"], zb["w_obj"]), "w: run18 - run16b": cmp(T["w"], zb["w"]), "w: run16b - run16 rebuilt": cmp(zb["w"], z16["testc_L"]),
+      "w_hold_maxabs_vs_run16_hold_L": float(np.abs(H["w"] - z16["hold_L"]).max())}
+# w_obj check (changed by the user after the first DINOv3-B run, from max |diff| <= 1e-3): max |diff| <= 1e-3 x std of the RUN 18 w_obj test-C scores and |mAP all diff| <= 0.01
+x = CK["w_obj: run18 - run16b"]; CK["w_obj_threshold"] = {"maxabs_limit": 1e-3 * x["std"], "mAP_limit": 0.01}; CK["w_obj_pass"] = bool(x["maxabs"] <= 1e-3 * x["std"] and abs(x["mAP_diff"]) <= 0.01)
+print("checks", CK, flush=True)
 if not CK["w_obj_pass"]: json.dump({"status": "STOP: w_obj test-C scores differ from RUN 16 B", "checks": CK}, open(OUT, "w"), indent=1); sys.exit("w_obj check failed: stop")
 SEL = J["selected"]; PB = {"w": "w", "G": SEL["G"]["name"], "L": SEL["L"]["name"], "w_obj": "w_obj"}; BASE = {"Ridge": "G", "LP": "LP-G", "AP": "AP"}
 HS = {"G": f64(H["G"]), "LP-G": f64(z16["hold_LP-G"]), "AP": f64(z16["hold_AP"])}; TS = {"G": f64(T["G"]), "LP-G": f64(z16["testc_LP-G"]), "AP": f64(z16["testc_AP"])}
