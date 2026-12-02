@@ -14,9 +14,9 @@ mAP (%); khoảng tin cậy (KTC): bootstrap ghép cặp có trọng số, 1.000
 | B3: DINOv2-L, S[LP] − LP-G ≥ +3,0 | ĐÚNG (+6,03) | |
 | B4: DINOv2-L, L[V3] − LP-G tăng đơn điệu theo số lớp và (5+) − (1) ≥ +5,0 | ĐÚNG (đơn điệu: có; 5+ − 1 = +14,14) | |
 | B5: DINOv2-L, LP-G(1 lớp) − LP-G(5+) ≥ +12,0 | ĐÚNG (+19,04) | |
-| C1: O365, z(AP)+z(L) − AP ≥ +1,0 và cận dưới KTC > 0 | (đang chạy) | ĐÚNG (+6,11; cận dưới +5,75) |
-| C2: O365, L − AP ≥ −1,0 | (đang chạy) | ĐÚNG (+3,91) |
-| C3: O365, AP − LP-G ≥ +3,0 | (đang chạy) | SAI (+2,48) |
+| C1: O365, z(AP)+z(L) − AP ≥ +1,0 và cận dưới KTC > 0 | ĐÚNG (+5,94; cận dưới +5,59) | ĐÚNG (+6,11; cận dưới +5,75) |
+| C2: O365, L − AP ≥ −1,0 | ĐÚNG (+3,99) | ĐÚNG (+3,91) |
+| C3: O365, AP − LP-G ≥ +3,0 | ĐÚNG (+5,04) | SAI (+2,48) |
 
 ## Phần A: ba seed của ma trận chiếu W (COCO 18k, giao thức không khớp lại)
 
@@ -205,7 +205,42 @@ Thời gian và bộ nhớ (T4): lượt 1 (phần khớp) g0: 1020 s (backbone 
 
 ### DINOv2-B
 
-(đang chạy)
+**Số ảnh khớp thực tế: 16000** (giữ lại 4000, ảnh học dùng 20000); đánh giá 10000 ảnh, 305 lớp.
+
+Nhóm của Run 3, small / medium / large / not_largest / all:
+
+| Phương pháp | mAP |
+|---|---|
+| LP-G | 14,89 / 31,64 / 48,06 / 43,31 / 50,24 |
+| L[V3-8192] | 18,55 / 42,35 / 53,45 / 53,59 / 59,28 |
+| AP | 18,66 / 39,12 / 48,03 / 49,36 / 55,29 |
+| z(AP)+z(L) | 20,13 / 44,54 / 55,17 / 55,54 / 61,23 |
+
+| Hiệu [KTC] | small | medium | large | not_largest | all |
+|---|---|---|---|---|---|
+| z(AP)+z(L) - AP | +1,47 [+0,98; +2,05] | +5,42 [+4,91; +6,07] | +7,14 [+6,34; +7,86] | +6,19 [+5,76; +6,56] | +5,94 [+5,59; +6,25] |
+| L[V3-8192] - AP | -0,10 [-0,89; +0,71] | +3,23 [+2,53; +4,05] | +5,41 [+4,59; +6,54] | +4,24 [+3,66; +4,78] | +3,99 [+3,54; +4,44] |
+| AP - LP-G | +3,76 [+3,12; +4,53] | +7,48 [+6,75; +8,10] | -0,02 [-1,02; +0,97] | +6,04 [+5,48; +6,52] | +5,04 [+4,56; +5,45] |
+
+Theo số lớp (số ảnh: 1: 848, 2: 835, 3-4: 2068, 5+: 6249):
+
+| Phương pháp | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| LP-G | 47,41 | 31,98 | 33,16 | 42,54 |
+| L[V3-8192] | 40,98 | 29,23 | 36,44 | 52,27 |
+| AP | 41,90 | 29,18 | 33,50 | 48,42 |
+| z(AP)+z(L) | 46,09 | 32,57 | 38,30 | 54,14 |
+
+AP: 7.370.861 tham số; chọn lr 0.0003, epoch 10 (holdout 55,18); lr ở biên: không; epoch ở biên: không.
+
+| lr | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.0001 | 10,73 | 27,02 | 38,63 | 45,66 | 49,55 | 51,22 | 52,79 | 53,42 | 54,00 | 54,15 | 54,17 | 54,32 | 54,36 | 54,32 | 54,33 |
+| 0.0003 | 22,73 | 46,34 | 52,20 | 53,77 | 55,18 | 54,92 | 55,01 | 54,84 | 54,96 | 54,77 | 54,64 | 54,66 | 54,61 | 54,62 | 54,62 |
+| 0.001 | 40,11 | 50,93 | 53,36 | 53,34 | 53,07 | 53,21 | 53,94 | 54,20 | 54,22 | 54,20 | 54,19 | 54,18 | 54,16 | 54,18 | 54,17 |
+
+L[RP 8192]: eps 1e-05, k 1 (holdout 59,12); LP-G cấu hình P3 (lr 0.0003, 260 epoch), khớp trên phần khớp; α z(AP)+z(L) 0.75.
+Kiểm tra: run3_reproduced_max_abs: 7.11e-15; stored_cls_vs_run3_cos_min: 1.00e+00; L_hold_mAP_at_run9_eps_k_minus_run9: -4.09e-05; run9_L_selection: {'eps': 1e-05, 'k': 1}; eval_cls_vs_run3_cos_min: 1.00e+00. Thời gian (s): L_stats 302; L_solve 17; L_holdout_scoring 212; L 532; AP 40301; LP-G 25; eval_pass 471; report 456; RAM tối đa 31.0 GB.
 
 ### DINOv3-B
 
@@ -292,4 +327,5 @@ Kiểm tra: điểm L của ảnh dựng lại từ bản đồ (top-k) − đi�
 6. **Phần C, DINOv2-B:** token 20.000 ảnh (31,5 GB) lớn hơn RAM; theo quyết định của người dùng, giữ 20k ảnh, token fp16 trên đĩa, memmap chỉ đọc, batch đọc theo chỉ số đã sắp xếp trong từng khối, không sao chép phần giữ lại vào RAM; có notebook dự phòng 10k (tự chạy nếu bản 20k bị cắt).
 7. **Phần C, lưu token:** chia hai notebook (mỗi notebook nửa danh sách học, 10.000 ảnh) vì giới hạn 20 GB đầu ra của một notebook; notebook huấn luyện đọc cả hai.
 8. **Phần D, "diện tích lớp":** diện tích của vật lớn nhất (không crowd) của lớp đó trong ảnh; "small hoặc medium" là diện tích < 96². Hộp bao lấy từ chú thích COCO (không crowd), đổi về toạ độ ảnh 448×448 kéo giãn. Ảnh png đổi cỡ bằng PIL bicubic (bản đồ điểm dùng token của đúng đường tiền xử lý của backbone).
+9. **Phần C, DINOv2-B, thời gian:** chạy bản 20k (không cần bản dự phòng 10k), số ảnh khớp thực tế 16.000. Huấn luyện AP mất 40.301 s (DINOv3-B: 2.249 s), vì token 20k ảnh của DINOv2-B (khoảng 31,5 GB) không vừa bộ nhớ đệm của hệ điều hành nên mỗi epoch đọc lại từ đĩa bằng một luồng; notebook xong sau khoảng 11 giờ 52 phút, sát giới hạn 12 giờ của Kaggle. Mã của phần này không có checkpoint theo epoch.
 
