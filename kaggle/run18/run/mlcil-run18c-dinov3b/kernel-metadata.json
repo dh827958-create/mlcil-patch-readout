@@ -1,0 +1,16 @@
+{
+ "id": "dyhngg/mlcil-run18c-dinov3b",
+ "title": "mlcil-run18c-dinov3b",
+ "code_file": "mlcil-run18c-dinov3b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3",
+  "dyhngg/mlcil-run18c-dinov3b-data"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}

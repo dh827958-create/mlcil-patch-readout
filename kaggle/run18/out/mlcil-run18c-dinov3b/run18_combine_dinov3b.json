@@ -1,0 +1,10 @@
+{
+ "status": "STOP: w_obj test-C scores differ from RUN 16 B",
+ "checks": {
+  "w_obj_testc_maxabs_vs_run16b": 0.0052490234375,
+  "w_testc_maxabs_vs_run16b": 0.0004730224609375,
+  "w_hold_maxabs_vs_run16_hold_L": 0.0002593994140625,
+  "w_testc_maxabs_vs_run16_testc_L": 0.0010917186737060547,
+  "w_obj_pass": false
+ }
+}

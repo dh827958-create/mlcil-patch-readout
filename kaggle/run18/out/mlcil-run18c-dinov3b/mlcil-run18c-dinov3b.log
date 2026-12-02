@@ -1,0 +1,45 @@
+[{"stream_name":"stderr","time":10.144667111,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.144784731,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.611242447,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.611291908,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.611297164,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.611300252,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.481139458,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.481177375,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.481183286,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.481187836,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.417435506,"data":"Writing r18_combine.py\n"}
+,{"stream_name":"stdout","time":31.522931633,"data":"/kaggle/input/datasets/jeffaudi/coco-2014-dataset-for-yolov3/coco2014/annotations/instances_train2014.json /kaggle/input/datasets/dyhngg/mlcil-run18c-dinov3b-data /kaggle/input/datasets/dyhngg/mlcil-run18c-dinov3b-data/run16_9k_dinov3b_scores.npz /kaggle/input/datasets/dyhngg/mlcil-run18c-dinov3b-data/run16b_9k_dinov3b_testc_scores.npz\n"}
+,{"stream_name":"stdout","time":42.011360276,"data":"checks {'w_obj_testc_maxabs_vs_run16b': 0.0052490234375, 'w_testc_maxabs_vs_run16b': 0.0004730224609375, 'w_hold_maxabs_vs_run16_hold_L': 0.0002593994140625, 'w_testc_maxabs_vs_run16_testc_L': 0.0010917186737060547, 'w_obj_pass': False}\n"}
+,{"stream_name":"stdout","time":42.011424805,"data":" w_obj check failed: stop\n"}
+,{"stream_name":"stdout","time":42.011433151,"data":"\n"}
+,{"stream_name":"stderr","time":42.461419387,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":42.462205658,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":42.46222243,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":42.462229282,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":42.462234253,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":42.462238841,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":42.462243139,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":42.462247099,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":42.462271204,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":42.462276716,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":42.46228187,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":42.462286933,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":42.462298239,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":42.462302349,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":42.462306362,"data":"/tmp/ipykernel_16/3324917648.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":42.462310779,"data":"      2 ann = g(\"instances_train2014.json\")[0]; d18 = os.path.dirname(g(f\"run18_9k_{BK}_hold.npz\")[0]); r16 = g(f\"run16_9k_{BK}_scores.npz\")[0]; r16b = g(f\"run16b_9k_{BK}_testc_scores.npz\")[0]; print(ann, d18, r16, r16b, flush=True)\n"}
+,{"stream_name":"stderr","time":42.462315882,"data":"      3 r = subprocess.run([sys.executable, \"/kaggle/working/r18_combine.py\", BK, \"/kaggle/working/lists.npz\", ann, d18, r16, r16b, f\"/kaggle/working/run18_combine_{BK}.json\"], env=dict(os.environ, NT=\"4\"), capture_output=True, text=True)\n"}
+,{"stream_name":"stderr","time":42.462320873,"data":"----\u003e 4 print(r.stdout[-8000:], r.stderr[-6000:]); assert r.returncode == 0\n"}
+,{"stream_name":"stderr","time":42.462325362,"data":"\n"}
+,{"stream_name":"stderr","time":42.46232972,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":42.462333985,"data":"\n"}
+,{"stream_name":"stderr","time":45.552961042,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":45.553006262,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":45.76391837,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":45.763977249,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":46.716013709,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":46.819856734,"data":"[NbConvertApp] Writing 906922 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":50.141234835,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":50.890664601,"data":"[NbConvertApp] Writing 1245804 bytes to __results__.html\n"}
+]
