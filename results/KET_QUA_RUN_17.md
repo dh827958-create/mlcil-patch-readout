@@ -1,6 +1,4 @@
-# KẾT QUẢ RUN 17: attentive probe trên COCO 72k (huấn luyện trực tuyến, không lưu token) — BẢN TẠM
-
-**TẠM:** cấu hình AP đang dùng (lr, epoch) chọn trên lưới hiện có; lr 1e-3 đang chạy cho cả hai backbone. Khi xong sẽ chọn lại trên cả ba lr và báo bảng chính thức.
+# KẾT QUẢ RUN 17: attentive probe trên COCO 72k (huấn luyện trực tuyến, không lưu token)
 
 Danh sách của full run: 57.665 ảnh khớp, 14.416 ảnh giữ lại, test-C 10.000 ảnh; AP không khớp lại. mAP (%); KTC: bootstrap ghép cặp có trọng số, 1.000 lần. Mã: `kaggle/run17/`. Đầu ra: `kaggle/run17/out/`.
 
@@ -88,9 +86,9 @@ Thời gian (giây, T4×2) và bộ nhớ:
 
 Kiểm tra (so với Run 9, test-C all): LP-G 84,49, L khớp lại 87,15, S[LP] 88,34 (Run 9: xem mục kiểm tra Run 16, lệch mAP all ≤ 2e-4).
 
-## DINOv3-B (TẠM)
+## DINOv3-B
 
-AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 89,75); lưới lr của Run 17: {0.0001, 0.0003}. **Ở biên:** lr có, epoch có. α ghép chính 0.25; α S[LP] 1.
+AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 89,75); lưới lr của Run 17: {0.0001, 0.0003, 0.001}. **Ở biên:** lr không, epoch có. α ghép chính 0.25; α S[LP] 1.
 
 Đường mAP phần giữ lại theo epoch:
 
@@ -98,6 +96,7 @@ AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 89,75); lư�
 |---|---|---|---|---|---|---|
 | 0.0001 | 75,46 | 85,80 | 87,69 | 88,39 | 88,68 | 88,72 |
 | 0.0003 | 84,26 | 88,14 | 89,11 | 89,55 | 89,72 | 89,75 |
+| 0.001 | 86,13 | 88,19 | 88,97 | 89,36 | 89,34 | 89,30 |
 
 test-C, small / medium / large / not_largest / all:
 
@@ -148,10 +147,17 @@ Thời gian (giây, T4×2) và bộ nhớ:
 | mlcil-run17-dinov3b-lr3e4-r | 0.0003 | 4 | 2300 (1695 / 1701; 43) | 575 | 89,55 |
 | mlcil-run17-dinov3b-lr3e4-r | 0.0003 | 5 | 2170 (1724 / 1764; 42) | 535 | 89,72 |
 | mlcil-run17-dinov3b-lr3e4-r | 0.0003 | 6 | 2152 (1724 / 1751; 42) | 534 | 89,75 |
+| mlcil-run17-dinov3b-lr10e4 | 0.001 | 1 | 2170 (1725 / 1615; 46) | 560 | 86,13 |
+| mlcil-run17-dinov3b-lr10e4 | 0.001 | 2 | 2136 (1730 / 1613; 45) | 530 | 88,19 |
+| mlcil-run17-dinov3b-lr10e4 | 0.001 | 3 | 2137 (1730 / 1617; 45) | 529 | 88,97 |
+| mlcil-run17-dinov3b-lr10e4 | 0.001 | 4 | 2139 (1726 / 1619; 45) | 531 | 89,36 |
+| mlcil-run17-dinov3b-lr10e4 | 0.001 | 5 | 2140 (1729 / 1618; 45) | 531 | 89,34 |
+| mlcil-run17-dinov3b-lr10e4 | 0.001 | 6 | 2137 (1740 / 1606; 45) | 529 | 89,30 |
 - mlcil-run17-dinov3b-lr1e4: trạng thái FAILED: epoch4; tổng 3.33 giờ; lượt test-C 0 s; GPU tối đa 2.4, 1.6 GB; RAM tối đa 26.3 GB; lỗi: epoch4
 - mlcil-run17-dinov3b-lr1e4-r: trạng thái OK; tổng 2.28 giờ; lượt test-C 442 s; GPU tối đa 2.4, 1.6 GB; RAM tối đa 2.9 GB; ghi chú: resumed after epoch 3
 - mlcil-run17-dinov3b-lr3e4: trạng thái FAILED: epoch4; tổng 3.44 giờ; lượt test-C 0 s; GPU tối đa 2.4, 1.6 GB; RAM tối đa 26.3 GB; lỗi: epoch4
 - mlcil-run17-dinov3b-lr3e4-r: trạng thái OK; tổng 2.42 giờ; lượt test-C 426 s; GPU tối đa 2.4, 1.6 GB; RAM tối đa 2.9 GB; ghi chú: resumed after epoch 3
+- mlcil-run17-dinov3b-lr10e4: trạng thái OK; tổng 4.59 giờ; lượt test-C 432 s; GPU tối đa 2.4, 1.6 GB; RAM tối đa 3.0 GB
 
 Kiểm tra (so với Run 9, test-C all): LP-G 83,95, L khớp lại 85,29, S[LP] 87,01 (Run 9: xem mục kiểm tra Run 16, lệch mAP all ≤ 2e-4).
 
