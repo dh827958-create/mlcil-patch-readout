@@ -41,13 +41,15 @@ with guard("boxes"):
                 x0, y0, x1, y1 = x * IMG_SIZE / w_, y * IMG_SIZE / h_, (x + bw) * IMG_SIZE / w_, (y + bh) * IMG_SIZE / h_; M[c_] |= (cx >= x0) & (cx < x1) & (cy >= y0) & (cy < y1)
         return M
     MK = {int(TR[ST.rows[j]]): np.packbits(objmask(int(TR[ST.rows[j]])), axis=1) for j in F}
-def merge(res, cpu=()):
+def merge(res, cpu=()):   # workers hand over CPU copies of their sums (see tocpu); summed on the CPU, then moved to GPU 0 except the keys in cpu
     out = {}
     for k in res[0]:
-        tg = torch.device("cpu") if k.startswith(tuple(cpu)) else dv; out[k] = sum((r[k].to(tg) if torch.is_tensor(r[k]) else r[k]) for r in res)
+        v = sum(r[k] for r in res); out[k] = v.to(dv) if torch.is_tensor(v) and not k.startswith(tuple(cpu)) else v
         for r in res: r[k] = None
-        if cuda: torch.cuda.empty_cache()
     return out
+def tocpu(a, d):   # inside a worker thread: wait for its device, copy its sums to the CPU (no cross-GPU copies, no empty_cache while threads run)
+    if cuda: torch.cuda.synchronize(d)
+    out = {k: (v.cpu() if torch.is_tensor(v) else v) for k, v in a.items()}; a.clear(); return out
 # ================= pass 0: statistics (global, per-task rep, per-task dedup, box means) =================
 with guard("stats"):
     t0 = time.time(); parts = np.array_split(F, len(DEVS)); res = [None] * len(DEVS)
@@ -67,8 +69,7 @@ with guard("stats"):
                         mt = torch.tensor(m, device=d); hm_ = hv[mt].reshape(-1, D3); a[f"{key}n{t}"] += hm_.shape[0]; a[f"{key}s{t}"] += hs[mt].sum(0)
                         a[f"rss{t}" if key == "r" else "dss"] += (hm_.T @ hm_).double(); del hm_   # dedup: task blocks added one by one into one accumulator (GPU memory)
             del h, hv, X, p
-        if cuda: torch.cuda.synchronize(d)   # surface asynchronous CUDA errors inside the worker
-        res[i] = a
+        res[i] = tocpu(a, d)
     th = [threading.Thread(target=work, args=(i,)) for i in range(len(DEVS))]; [x.start() for x in th]; [x.join() for x in th]
     assert all(r is not None for r in res), "stats worker failed"
     A_ = merge(res, cpu=("rss",)); del res; RES["timings"]["stats_s"] = round(time.time() - t0, 1); print("stats", RES["timings"]["stats_s"], flush=True)   # task covariances kept on the CPU
@@ -112,8 +113,7 @@ def refine_pass(DIRS):
                 M = torch.zeros(b, C, NPI, device=d); M.scatter_(2, top.permute(0, 2, 1), 1.0); M *= y[:, :, None]
                 a[f"s|{nm}"] += torch.bmm(M, hv).sum(0).double(); a[f"n|{nm}"] += M.sum((0, 2)).double(); del M, top
             del hv, sc, p
-        if cuda: torch.cuda.synchronize(d)
-        res[i] = a
+        res[i] = tocpu(a, d)
     th = [threading.Thread(target=work, args=(i,)) for i in range(len(DEVS))]; [x.start() for x in th]; [x.join() for x in th]
     assert all(r is not None for r in res), "refine worker failed"
     A2 = merge(res); return {nm: (A2[f"s|{nm}"], A2[f"n|{nm}"]) for nm, _, _ in DIRS}
