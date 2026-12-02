@@ -1,0 +1,48 @@
+{
+ "backbone": "dinov3b",
+ "mode": "full",
+ "nparts": 4,
+ "commit": "c17a94932b26382551162651596ddb6d94f3e58e",
+ "checks": {
+  "parts_cover": {
+   "train": {
+    "n": 72081,
+    "expected": 72081,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "val": {
+    "n": 40137,
+    "expected": 40137,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   },
+   "testc": {
+    "n": 10000,
+    "expected": 10000,
+    "duplicates": 0,
+    "missing": 0,
+    "extra": 0
+   }
+  },
+  "pca_sha256": "97c145d8e54a4d2580ec96d793eb1d8c9ea8baec6dfc0968d8e5c0fd784101ac",
+  "block_gram_vs_features_rel": 1.522774557336816e-17
+ },
+ "timings": {
+  "parts": 83.2,
+  "meta": 22.6
+ },
+ "failed": [],
+ "notes": [],
+ "predictions": {},
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ }
+}

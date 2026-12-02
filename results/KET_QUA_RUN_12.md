@@ -294,7 +294,7 @@ Notebook: `kaggle/run12/r12s.py`, `r12s_worker.py`, `make_r12s.py`. Đầu ra: `
 
 | Dự đoán | DINOv2-B | DINOv3-B |
 |---|---|---|
-| \|S dedup − S học gộp\| ≤ 0,05 (nhóm all; S dedup bản (a)), cả hai giao thức | ĐÚNG (B40-C10 -7.6e-06; B0-C10 +6.1e-05) | (chưa có) |
+| \|S dedup − S học gộp\| ≤ 0,05 (nhóm all; S dedup bản (a)), cả hai giao thức | ĐÚNG (B40-C10 -7.6e-06; B0-C10 +6.1e-05) | ĐÚNG (B40-C10 +1.9e-04; B0-C10 +7.6e-05) |
 
 ### DINOv2-B
 
@@ -365,7 +365,70 @@ Thời gian (giây, T4×2): G 5; L (thống kê, hai giao thức song song) 4456
 
 ### DINOv3-B
 
-(đang chạy)
+Kiểm tra bắt buộc (điểm test-C tính lại − điểm đã lưu của Run 12; ngưỡng: lệch điểm tối đa 1e-3, lệch mAP all tối đa 0,01):
+
+| Đầu | lệch điểm tối đa | lệch mAP all | Đạt |
+|---|---|---|---|
+| G B40-C10 dedup | 9.4e-08 | +0.0e+00 | có |
+| G B40-C10 naive | 5.8e-08 | +0.0e+00 | có |
+| G B0-C10 dedup | 9.4e-08 | +0.0e+00 | có |
+| G B0-C10 naive | 5.9e-08 | +0.0e+00 | có |
+| L B40-C10 dedup | 3.8e-04 | +3.8e-05 | có |
+| L B40-C10 naive | 4.4e-04 | +2.3e-05 | có |
+| L B0-C10 dedup | 2.8e-04 | -6.1e-05 | có |
+| L B0-C10 naive | 4.7e-04 | -1.5e-05 | có |
+
+cos nhỏ nhất giữa CLS test-C chạy lại và CLS đã lưu: 0.9999999. mAP phần giữ lại của bản dedup − bản gộp Run 10: B40-C10: G +0.0e+00, L +4.2e-05; B0-C10: G +0.0e+00, L -5.1e-04. Trạng thái: OK.
+
+S học gộp (Run 10, α = 5): 84,72.
+
+Nhóm all (hiệu so với S học gộp; α):
+
+| Giao thức | Bản | (a) α chọn trên phần giữ lại | α (a) | (b) α = 5 |
+|---|---|---|---|---|
+| B40-C10 | dedup | 84,72 (+0,00) | 5 (không đổi so với 5) | 84,72 (+0,00) |
+| B40-C10 | naive | 83,49 (−1,23) | 10 (đổi so với 5) | 83,56 (−1,16) |
+| B0-C10 | dedup | 84,72 (+0,00) | 5 (không đổi so với 5) | 84,72 (+0,00) |
+| B0-C10 | naive | 82,86 (−1,86) | 10 (đổi so với 5) | 82,93 (−1,79) |
+
+S tính từ điểm test-C của lượt này − S tính từ điểm đã lưu của Run 12 (nhóm all): B40-C10 dedup: (a) -7.6e-06, (b) -7.6e-06; B40-C10 naive: (a) +1.5e-05, (b) -2.3e-05; B0-C10 dedup: (a) +3.1e-05, (b) +3.1e-05; B0-C10 naive: (a) -3.1e-05, (b) -1.5e-05.
+
+Năm nhóm diện tích (small / medium / large / not_largest / all):
+
+| S | mAP |
+|---|---|
+| S học gộp (Run 10) | 39,33 / 75,41 / 83,27 / 76,38 / 84,72 |
+| Sa B40-C10 dedup | 39,33 / 75,41 / 83,27 / 76,38 / 84,72 |
+| Sb B40-C10 dedup | 39,33 / 75,41 / 83,27 / 76,38 / 84,72 |
+| Sa B40-C10 naive | 35,83 / 72,54 / 85,47 / 73,84 / 83,49 |
+| Sb B40-C10 naive | 35,82 / 72,41 / 85,68 / 73,79 / 83,56 |
+| Sa B0-C10 dedup | 39,33 / 75,41 / 83,27 / 76,38 / 84,72 |
+| Sb B0-C10 dedup | 39,33 / 75,41 / 83,27 / 76,38 / 84,72 |
+| Sa B0-C10 naive | 34,94 / 71,13 / 84,83 / 72,77 / 82,86 |
+| Sb B0-C10 naive | 35,09 / 70,98 / 84,97 / 72,71 / 82,93 |
+
+Theo số lớp (1 / 2 / 3–4 / 5+), S tăng dần bản dedup:
+
+| S | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| S học gộp (Run 10) | 70,24 | 72,22 | 74,38 | 64,49 |
+| Sa B40-C10 dedup | 70,24 (+0,00) | 72,22 (+0,00) | 74,38 (+0,00) | 64,49 (+0,00) |
+| Sb B40-C10 dedup | 70,24 (+0,00) | 72,22 (+0,00) | 74,38 (+0,00) | 64,49 (+0,00) |
+| Sa B0-C10 dedup | 70,24 (+0,00) | 72,22 (−0,00) | 74,38 (+0,00) | 64,49 (+0,00) |
+| Sb B0-C10 dedup | 70,24 (+0,00) | 72,22 (−0,00) | 74,38 (+0,00) | 64,49 (+0,00) |
+
+(Số trong ngoặc: hiệu so với S học gộp. S học gộp theo số lớp tính lại ở đây, lệch so với `results/run10_count_s.json` tối đa 0.0e+00.)
+
+Đường mAP phần giữ lại theo α (bản (a)):
+
+| Giao thức, bản | 0 | 0.1 | 0.25 | 0.5 | 0.75 | 1 | 1.5 | 2 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B40-C10 dedup | 80,08 | 81,14 | 82,28 | 83,35 | 83,97 | 84,36 | 84,72 | 84,92 | 85,01 | 85,09 | 85,01 | 84,85 |
+| B40-C10 naive | 78,02 | 79,25 | 80,46 | 81,68 | 82,33 | 82,68 | 83,04 | 83,25 | 83,39 | 83,42 | 83,45 | 83,37 |
+| B0-C10 dedup | 80,08 | 81,14 | 82,28 | 83,35 | 83,97 | 84,36 | 84,72 | 84,92 | 85,01 | 85,09 | 85,01 | 84,85 |
+| B0-C10 naive | 77,26 | 78,51 | 79,79 | 80,98 | 81,64 | 81,97 | 82,36 | 82,54 | 82,69 | 82,72 | 82,74 | 82,65 |
+
+Thời gian (giây, T4×2): G 5; L (thống kê, hai giao thức song song) 5464; L chấm phần giữ lại 320; lượt backbone test-C 583; tổng 6390. Ảnh: học 14326, giữ lại 3603, test-C 10000.
 
 ### Sai lệch so với prompt (phần bổ sung)
 
