@@ -16,7 +16,9 @@ L = ["<!-- r12s:start -->", "", "## Bổ sung: S = z(G tăng dần) + α·z(L[RP
      "Notebook: `kaggle/run12/r12s.py`, `r12s_worker.py`, `make_r12s.py`. Đầu ra: `kaggle/run12/out/mlcil-run12s-{dino,dinov3b}/` (điểm phần giữ lại và test-C của G, L; trọng số sau task cuối; thống kê z; α; điểm S). Báo cáo: `kaggle/run12/r12s_report.py`.", ""]
 R, PR = {}, {}
 for bk in NM:
-    J = json.load(open(glob.glob(f"{O}/mlcil-run12s-{bk}/results_run12s_{bk}.json")[0])); R[bk] = J
+    jf = glob.glob(f"{O}/mlcil-run12s-{bk}/results_run12s_{bk}.json")
+    if not jf: continue
+    J = json.load(open(jf[0])); R[bk] = J
     if "S" not in J: continue
     Z = np.load(glob.glob(f"{O}/mlcil-run12s-{bk}/run12s_18k_{bk}_S.npz")[0]); assert (Z["testc_ids"] == TC).all()
     J10 = json.load(open(glob.glob(f"{root}/kaggle/run10/out/mlcil-run10s-{bk}*/results_run10_s_{bk}.json")[0]))["S"]["18k"]; SJ = J10["testc"]["S"]; assert J10["selected"]["S_alpha"] == 5.0
@@ -28,9 +30,11 @@ for bk in NM:
     J["_SJ"] = SJ; PR[bk] = {p: J["S"][f"{p} dedup"]["testc"]["Sa run12"]["all"] - SJ["all"] for p in PROT_}
 L += ["### Dự đoán", "", "| Dự đoán | " + " | ".join(NM.values()) + " |", "|---|---|---|"]
 L.append("| \\|S dedup − S học gộp\\| ≤ 0,05 (nhóm all; S dedup bản (a)), cả hai giao thức | " + " | ".join(
-    (f"{ok(all(abs(d) <= 0.05 for d in PR[b].values()))} (" + "; ".join(f"{p} {fs(d)}" for p, d in PR[b].items()) + ")") if b in PR else "(chưa có)" for b in NM) + " |")
+    (f"{ok(all(abs(d) <= 0.05 for d in PR[b].values()))} (" + "; ".join(f"{p} {d:+.1e}" for p, d in PR[b].items()) + ")") if b in PR else "(chưa có)" for b in NM) + " |")
 for bk in NM:
-    J = R[bk]; L += ["", f"### {NM[bk]}", ""]
+    L += ["", f"### {NM[bk]}", ""]
+    if bk not in R: L += ["(đang chạy)"]; continue
+    J = R[bk]
     CK = J["checks"]["testc_vs_run12"]
     L += ["Kiểm tra bắt buộc (điểm test-C tính lại − điểm đã lưu của Run 12; ngưỡng: lệch điểm tối đa 1e-3, lệch mAP all tối đa 0,01):", "", "| Đầu | lệch điểm tối đa | lệch mAP all | Đạt |", "|---|---|---|---|"]
     for k, x in CK.items(): L.append(f"| {k} | {fe(x['maxabs_score'])} | {x['mAP_all_diff']:+.1e} | {'có' if x['pass'] else 'KHÔNG'} |")

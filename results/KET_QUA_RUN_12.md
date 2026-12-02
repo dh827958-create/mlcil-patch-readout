@@ -281,3 +281,100 @@ Thời gian (giây, T4): G 8; LP-G 56; L 4624; AP 794; chấm test-C 852; báo c
 7. **Đường cong** chỉ có cho các bản tuần tự; mốc gộp chỉ có một điểm (sau khi học hết).
 8. **Tách theo lớp** dùng mAP nhóm all trên các lớp tương ứng.
 9. **Chuẩn hoá feature của LP-G tuần tự** dùng trung bình và độ lệch chuẩn của ảnh task 1 (không thấy dữ liệu tương lai), giữ cố định qua các task. Bản LP-G gộp của Run 10 chuẩn hoá bằng toàn bộ phần học.
+
+<!-- r12s:start -->
+
+## Bổ sung: S = z(G tăng dần) + α·z(L[RP 8192] tăng dần)
+
+G và L[RP 8192] tăng dần của Run 12 (sau task cuối, mức 18k, hai giao thức; dedup = bỏ đếm lặp, naive = có đếm lặp) được học lại đúng như Run 12 từ feature và patch đã lưu của Run 10 (không chạy backbone để học), chấm phần giữ lại của mức 18k; test-C chấm bằng một lượt backbone chỉ để kiểm tra với điểm đã lưu của Run 12. S = z(G) + α·z(L), thống kê z (trung bình, độ lệch chuẩn theo lớp) trên phần giữ lại như Run 8 / Run 10 S; (a) α chọn trên phần giữ lại (lưới 0–20 như Run 10 S); (b) α cố định = 5 (α của S học gộp Run 10, cả hai backbone). S trên test-C tính từ điểm đã lưu của Run 12. S học gộp = S của Run 10 (87,09 / 84,72). mAP (%) trên test-C.
+
+Notebook: `kaggle/run12/r12s.py`, `r12s_worker.py`, `make_r12s.py`. Đầu ra: `kaggle/run12/out/mlcil-run12s-{dino,dinov3b}/` (điểm phần giữ lại và test-C của G, L; trọng số sau task cuối; thống kê z; α; điểm S). Báo cáo: `kaggle/run12/r12s_report.py`.
+
+### Dự đoán
+
+| Dự đoán | DINOv2-B | DINOv3-B |
+|---|---|---|
+| \|S dedup − S học gộp\| ≤ 0,05 (nhóm all; S dedup bản (a)), cả hai giao thức | ĐÚNG (B40-C10 -7.6e-06; B0-C10 +6.1e-05) | (chưa có) |
+
+### DINOv2-B
+
+Kiểm tra bắt buộc (điểm test-C tính lại − điểm đã lưu của Run 12; ngưỡng: lệch điểm tối đa 1e-3, lệch mAP all tối đa 0,01):
+
+| Đầu | lệch điểm tối đa | lệch mAP all | Đạt |
+|---|---|---|---|
+| G B40-C10 dedup | 1.1e-07 | +0.0e+00 | có |
+| G B40-C10 naive | 5.8e-08 | +0.0e+00 | có |
+| G B0-C10 dedup | 1.1e-07 | +0.0e+00 | có |
+| G B0-C10 naive | 5.8e-08 | +0.0e+00 | có |
+| L B40-C10 dedup | 4.9e-04 | +0.0e+00 | có |
+| L B40-C10 naive | 7.3e-04 | -2.3e-05 | có |
+| L B0-C10 dedup | 5.0e-04 | +0.0e+00 | có |
+| L B0-C10 naive | 7.0e-04 | +1.5e-05 | có |
+
+cos nhỏ nhất giữa CLS test-C chạy lại và CLS đã lưu: 0.9999999. mAP phần giữ lại của bản dedup − bản gộp Run 10: B40-C10: G +5.3e-08, L -3.7e-05; B0-C10: G +5.3e-08, L +2.4e-07. Trạng thái: OK.
+
+S học gộp (Run 10, α = 5): 87,09.
+
+Nhóm all (hiệu so với S học gộp; α):
+
+| Giao thức | Bản | (a) α chọn trên phần giữ lại | α (a) | (b) α = 5 |
+|---|---|---|---|---|
+| B40-C10 | dedup | 87,09 (−0,00) | 5 (không đổi so với 5) | 87,09 (−0,00) |
+| B40-C10 | naive | 86,13 (−0,96) | 5 (không đổi so với 5) | 86,13 (−0,96) |
+| B0-C10 | dedup | 87,09 (+0,00) | 5 (không đổi so với 5) | 87,09 (+0,00) |
+| B0-C10 | naive | 85,59 (−1,51) | 5 (không đổi so với 5) | 85,59 (−1,51) |
+
+S tính từ điểm test-C của lượt này − S tính từ điểm đã lưu của Run 12 (nhóm all): B40-C10 dedup: (a) +5.3e-05, (b) +5.3e-05; B40-C10 naive: (a) +1.5e-05, (b) +1.5e-05; B0-C10 dedup: (a) -2.3e-05, (b) -2.3e-05; B0-C10 naive: (a) +3.8e-05, (b) +3.8e-05.
+
+Năm nhóm diện tích (small / medium / large / not_largest / all):
+
+| S | mAP |
+|---|---|
+| S học gộp (Run 10) | 44,17 / 78,88 / 86,11 / 79,88 / 87,09 |
+| Sa B40-C10 dedup | 44,17 / 78,88 / 86,11 / 79,88 / 87,09 |
+| Sb B40-C10 dedup | 44,17 / 78,88 / 86,11 / 79,88 / 87,09 |
+| Sa B40-C10 naive | 39,96 / 76,57 / 88,12 / 77,79 / 86,13 |
+| Sb B40-C10 naive | 39,96 / 76,57 / 88,12 / 77,79 / 86,13 |
+| Sa B0-C10 dedup | 44,17 / 78,88 / 86,11 / 79,88 / 87,09 |
+| Sb B0-C10 dedup | 44,17 / 78,88 / 86,11 / 79,88 / 87,09 |
+| Sa B0-C10 naive | 39,00 / 75,50 / 87,13 / 76,85 / 85,59 |
+| Sb B0-C10 naive | 39,00 / 75,50 / 87,13 / 76,85 / 85,59 |
+
+Theo số lớp (1 / 2 / 3–4 / 5+), S tăng dần bản dedup:
+
+| S | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| S học gộp (Run 10) | 71,52 | 75,16 | 78,54 | 67,23 |
+| Sa B40-C10 dedup | 71,52 (+0,00) | 75,16 (+0,00) | 78,54 (−0,00) | 67,23 (+0,00) |
+| Sb B40-C10 dedup | 71,52 (+0,00) | 75,16 (+0,00) | 78,54 (−0,00) | 67,23 (+0,00) |
+| Sa B0-C10 dedup | 71,52 (+0,00) | 75,16 (+0,00) | 78,54 (−0,00) | 67,23 (+0,00) |
+| Sb B0-C10 dedup | 71,52 (+0,00) | 75,16 (+0,00) | 78,54 (−0,00) | 67,23 (+0,00) |
+
+(Số trong ngoặc: hiệu so với S học gộp. S học gộp theo số lớp tính lại ở đây, lệch so với `results/run10_count_s.json` tối đa 0.0e+00.)
+
+Đường mAP phần giữ lại theo α (bản (a)):
+
+| Giao thức, bản | 0 | 0.1 | 0.25 | 0.5 | 0.75 | 1 | 1.5 | 2 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B40-C10 dedup | 80,88 | 82,32 | 83,76 | 85,20 | 85,98 | 86,44 | 86,89 | 87,11 | 87,29 | 87,38 | 87,29 | 87,23 |
+| B40-C10 naive | 79,22 | 80,77 | 82,34 | 83,89 | 84,77 | 85,24 | 85,73 | 85,97 | 86,17 | 86,24 | 86,19 | 86,14 |
+| B0-C10 dedup | 80,88 | 82,32 | 83,76 | 85,20 | 85,98 | 86,44 | 86,89 | 87,11 | 87,29 | 87,38 | 87,29 | 87,23 |
+| B0-C10 naive | 78,74 | 80,32 | 81,88 | 83,47 | 84,31 | 84,79 | 85,27 | 85,51 | 85,72 | 85,72 | 85,67 | 85,62 |
+
+Thời gian (giây, T4×2): G 5; L (thống kê, hai giao thức song song) 4456; L chấm phần giữ lại 326; lượt backbone test-C 437; tổng 5240. Ảnh: học 14325, giữ lại 3577, test-C 10000.
+
+### DINOv3-B
+
+(đang chạy)
+
+### Sai lệch so với prompt (phần bổ sung)
+
+1. **Có chạy backbone trên test-C** (theo quyết định của người dùng): Run 10 và Run 12 không lưu patch của test-C, nên kiểm tra điểm test-C của L cần một lượt backbone trên 10.000 ảnh test-C. Phần học và phần giữ lại không chạy backbone (patch đã lưu của Run 10). S báo cáo tính từ điểm test-C đã lưu của Run 12; S từ điểm của lượt này chỉ để so (báo cả hai nếu lệch quá 0,01 mAP).
+2. **Ngưỡng kiểm tra** (lệch điểm tối đa 1e-3, lệch mAP all tối đa 0,01) áp cho cả G lẫn L; người dùng nêu ngưỡng cho L.
+3. **Chỉ học lại G và L.** LP-G, AP và bản L gộp dựng lại trong notebook (so trọng số) của Run 12 không chạy lại. G và L chỉ giải hệ sau task cuối (Run 12 giải sau mỗi task); thống kê cộng dồn và công thức giữ nguyên, nên trọng số sau task cuối là cùng một phép tính.
+4. **α của S học gộp** (= 5, cả hai backbone) lấy từ `results_run10_s_*.json` (Run 10 S) và ghi cứng trong notebook cho bản (b).
+5. **Nhóm số lớp** tính trên CPU (`r12s_report.py`, cùng quy ước với `kaggle/analysis/r10_count.py`) từ điểm S đã lưu, không tính trong notebook.
+6. **Dự đoán** chấm trên S dedup bản (a) (α chọn trên phần giữ lại); hiệu của bản (b) ghi kèm trong bảng.
+7. **DINOv3-B chạy lại một lần.** Lần 1 (pmaiiiii, 16:02–17:16 UTC) dừng ở cuối bước L: hai luồng (mỗi giao thức một luồng) gọi `torch.linalg.solve` lần đầu gần như cùng lúc, PyTorch báo `RuntimeError: lazy wrapper should be called at most once` (khởi tạo trễ của torch.linalg không an toàn đa luồng; Run 12 giải hệ sau mỗi task nên hai lần gọi đầu cách xa nhau). Sửa: gọi `torch.linalg.solve` một lần trên mỗi GPU ở luồng chính trước khi chia luồng, và giải hệ lần lượt (khoá); phép tính giữ nguyên. Lần 2 chạy bằng mã đã sửa. Log lần 1: `kaggle/run12/out/mlcil-run12s-dinov3b-loi1/`. DINOv2-B chạy bằng mã trước khi sửa (commit c17a949).
+
+<!-- r12s:end -->
