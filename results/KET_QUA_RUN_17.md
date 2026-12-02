@@ -1,0 +1,98 @@
+# KẾT QUẢ RUN 17: attentive probe trên COCO 72k (huấn luyện trực tuyến, không lưu token) — BẢN TẠM
+
+**TẠM:** cấu hình AP đang dùng (lr, epoch) chọn trên lưới hiện có; lr 1e-3 đang chạy cho cả hai backbone. Khi xong sẽ chọn lại trên cả ba lr và báo bảng chính thức.
+
+Danh sách của full run: 57.665 ảnh khớp, 14.416 ảnh giữ lại, test-C 10.000 ảnh; AP không khớp lại. mAP (%); KTC: bootstrap ghép cặp có trọng số, 1.000 lần. Mã: `kaggle/run17/`. Đầu ra: `kaggle/run17/out/`.
+
+## Dự đoán (nhóm all trừ khi ghi khác)
+
+| Dự đoán | DINOv2-B | DINOv3-B |
+|---|---|---|
+| H1: AP − LP-G ≥ +3,0 | ĐÚNG (+5,64) | (đang chạy) |
+| H2: ghép chính − AP ≥ +0,5 và cận dưới KTC > 0 | ĐÚNG (+0,79; cận dưới +0,52) | (đang chạy) |
+| H3: L chỉ khớp − AP trong [−3,0; −1,0] | ĐÚNG (-2,99) | (đang chạy) |
+| H4: ghép chính − S[LP] ≥ +0,5 | ĐÚNG (+2,57) | (đang chạy) |
+| H5: nhóm 5+, ghép chính − AP ≥ +1,0 | ĐÚNG (+1,02) | (đang chạy) |
+| Chỉ báo số: ghép chính − AP ở 9k / 18k / 72k | 2,84 / 1,89 / +0,79 | 2,40 / 1,37 / – |
+
+## DINOv2-B (TẠM)
+
+AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 90,81); lưới lr của Run 17: {0.0001, 0.0003}. **Ở biên:** lr có, epoch có. α ghép chính 0.5; α S[LP] 1.5.
+
+Đường mAP phần giữ lại theo epoch:
+
+| lr | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| 0.0001 | 77,60 | 87,41 | 88,97 | 89,60 | 89,87 | 89,92 |
+| 0.0003 | 86,22 | 89,34 | 90,14 | 90,56 | 90,80 | 90,81 |
+
+test-C, small / medium / large / not_largest / all:
+
+| Phương pháp | mAP |
+|---|---|
+| LP-G | 41,30 / 73,33 / 88,13 / 75,69 / 84,49 |
+| L chỉ khớp | 45,05 / 79,31 / 84,79 / 80,24 / 87,14 |
+| L khớp lại | 45,17 / 79,33 / 84,71 / 80,26 / 87,15 |
+| AP | 54,71 / 83,97 / 90,49 / 84,11 / 90,13 |
+| S[LP] | 47,20 / 80,46 / 89,24 / 81,58 / 88,34 |
+| ghép chính: z(AP) + α·z(L chỉ khớp) | 55,45 / 85,20 / 90,87 / 85,35 / 90,91 |
+| ghép phụ: z(AP) + α·z(L khớp lại) | 55,38 / 85,20 / 90,86 / 85,33 / 90,88 |
+
+Theo số lớp (1 / 2 / 3–4 / 5+):
+
+| Phương pháp | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|
+| LP-G | 79,21 | 75,75 | 75,45 | 63,97 |
+| L chỉ khớp | 70,12 | 73,82 | 78,76 | 67,98 |
+| L khớp lại | 70,06 | 73,73 | 78,71 | 68,00 |
+| AP | 86,49 | 83,28 | 83,16 | 74,08 |
+| S[LP] | 75,81 | 77,95 | 80,32 | 70,03 |
+| ghép chính: z(AP) + α·z(L chỉ khớp) | 84,05 | 82,76 | 84,42 | 75,10 |
+| ghép phụ: z(AP) + α·z(L khớp lại) | 83,90 | 82,75 | 84,41 | 75,00 |
+
+KTC:
+
+| Hiệu | all | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|---|
+| ghép chính: z(AP) + α·z(L chỉ khớp) − AP | +0,79 [+0,52; +1,06] | -2,44 [-3,78; +0,44] | -0,52 [-1,48; +0,18] | +1,26 [+0,83; +1,75] | +1,02 [-0,25; +2,12] |
+| L chỉ khớp − AP | -2,99 [-3,49; -2,53] | -16,36 [-17,49; -9,60] | -9,46 [-11,02; -7,79] | -4,40 [-5,38; -3,49] | -6,10 [-8,16; -4,52] |
+| AP − LP-G | +5,64 [+5,10; +6,18] | +7,28 [+2,17; +9,29] | +7,53 [+5,95; +9,08] | +7,71 [+6,81; +8,58] | +10,11 [+8,55; +11,89] |
+| ghép chính: z(AP) + α·z(L chỉ khớp) − S[LP] | +2,57 [+2,23; +2,92] | +8,24 [+3,67; +9,46] | +4,80 [+3,72; +6,14] | +4,11 [+3,45; +4,75] | +5,06 [+4,04; +6,24] |
+
+Thời gian (giây, T4×2) và bộ nhớ:
+
+| Notebook | lr | Epoch | Huấn luyện (backbone GPU0 / GPU1; probe) | Chấm phần giữ lại | mAP holdout |
+|---|---|---|---|---|---|
+| mlcil-run17-dino-lr1e4 | 0.0001 | 1 | 2509 (1928 / 2444; 59) | 590 | 77,60 |
+| mlcil-run17-dino-lr1e4 | 0.0001 | 2 | 1527 (1204 / 1464; 59) | 598 | 87,41 |
+| mlcil-run17-dino-lr1e4 | 0.0001 | 3 | 2262 (2124 / 1430; 64) | 665 | 88,97 |
+| mlcil-run17-dino-lr1e4 | 0.0001 | 4 | 2642 (2575 / 1468; 65) | 668 | 89,60 |
+| mlcil-run17-dino-lr1e4 | 0.0001 | 5 | 2558 (2489 / 1429; 65) | 642 | 89,87 |
+| mlcil-run17-dino-lr1e4 | 0.0001 | 6 | 2586 (2518 / 1443; 65) | 670 | 89,92 |
+| mlcil-run17-dino-lr3e4 | 0.0003 | 1 | 3254 (2463 / 3192; 58) | 828 | 86,22 |
+| mlcil-run17-dino-lr3e4 | 0.0003 | 2 | 1368 (1049 / 1309; 55) | 487 | 89,34 |
+| mlcil-run17-dino-lr3e4 | 0.0003 | 3 | 1984 (1858 / 1309; 61) | 539 | 90,14 |
+| mlcil-run17-dino-lr3e4 | 0.0003 | 4 | 2090 (2025 / 1256; 62) | 519 | 90,56 |
+| mlcil-run17-dino-lr3e4 | 0.0003 | 5 | 2080 (2015 / 1255; 62) | 515 | 90,80 |
+| mlcil-run17-dino-lr3e4 | 0.0003 | 6 | 2068 (2003 / 1247; 62) | 528 | 90,81 |
+- mlcil-run17-dino-lr1e4: trạng thái OK; tổng 5.12 giờ; lượt test-C 479 s; GPU tối đa 2.8, 1.1 GB; RAM tối đa 24.3 GB
+- mlcil-run17-dino-lr3e4: trạng thái OK; tổng 4.64 giờ; lượt test-C 432 s; GPU tối đa 2.8, 1.1 GB; RAM tối đa 24.3 GB
+
+Kiểm tra (so với Run 9, test-C all): LP-G 84,49, L khớp lại 87,15, S[LP] 88,34 (Run 9: xem mục kiểm tra Run 16, lệch mAP all ≤ 2e-4).
+
+## DINOv3-B
+
+(đang chạy)
+
+## Sai lệch so với prompt
+
+1. **Lỗi bộ nhớ GPU ở DINOv3-B và chạy tiếp từ epoch 4.** Cả hai notebook DINOv3-B (lr 1e-4 trên testing36, lr 3e-4 trên nguyentphan) dừng giữa epoch 4 vì hết bộ nhớ GPU 0: PyTorch chỉ giữ khoảng 2,4 GB, phần còn lại (khoảng 12 GB) nằm ngoài bộ cấp phát của PyTorch, do bộ giải mã nvjpeg của torchvision cấp phát thêm mỗi lần giải mã trong một tiến trình sống lâu (khoảng 100 KB mỗi ảnh). Notebook thử (2.500 ảnh) không đủ dài để lộ lỗi này.
+   - Cách sửa: giải mã + đổi cỡ 448×448 + chuẩn hoá chuyển sang một tiến trình con cho mỗi GPU, khởi động lại cho mỗi lượt dữ liệu (`r17_dec.py`); các phép tính giữ nguyên (nvjpeg trên cùng GPU, cùng nội suy bicubic, cùng chuẩn hoá), ảnh đã xử lý chuyển về tiến trình chính rồi đưa lại GPU (sao chép chính xác).
+   - Chạy tiếp: notebook `…-r` nạp `ap72k_state_dinov3b_lr<lr>.pt` (lưu ở cuối epoch 3 của bản đầu) gồm trọng số mô hình, trạng thái AdamW (các moment), trạng thái lịch lr (LambdaLR: số bước đã đi) và GradScaler; thứ tự batch giữ đúng vì các hoán vị RandomState(0) của epoch 1–3 được sinh lại rồi bỏ qua; đường mAP phần giữ lại epoch 1–3 lấy từ bản đầu; mô hình mỗi epoch 1–3 được chép sang để chọn epoch.
+   - So mAP phần giữ lại ở epoch 4 trước và sau khi chạy tiếp: **không so được**, vì bản đầu dừng giữa epoch 4 (trong một bước huấn luyện), chưa có điểm epoch 4. Epoch 1–3 do bản đầu chạy, epoch 4–6 do bản chạy tiếp chạy (bộ giải mã mới).
+   - DINOv2-B (backbone fp16, ít bộ nhớ hơn) chạy hết 6 epoch bằng mã cũ, không lỗi.
+2. **Lưới lr.** Prompt cho lưới {1e-4, 3e-4}. Cả hai backbone chọn 3e-4, epoch 6 (ở biên cả lr và epoch). Theo quyết định của người dùng: chạy thêm lr 1e-3 cho cả hai backbone để lưới trùng Run 10 {1e-4, 3e-4, 1e-3} (Run 10 chọn 3e-4 cho DINOv2-B ở 9k và 18k; 1e-3 cho DINOv3-B ở 9k). Bảng hiện tại là **tạm** cho tới khi lr 1e-3 xong.
+3. **Lượt chấm điểm tách làm hai.** Prompt yêu cầu một lượt backbone qua phần giữ lại + test-C cho mọi nhánh. Ở đây: điểm AP (phần giữ lại mỗi epoch, test-C của epoch được chọn) chấm trong chính notebook huấn luyện; điểm L chỉ khớp, L khớp lại và LP-G (phần giữ lại và test-C) lấy từ bản dựng lại của Run 16 (`run16_72k_<backbone>_scores.npz`, cùng ảnh, cùng mô hình, đã kiểm khớp Run 9). Phép ghép và bootstrap chạy trên CPU Kaggle (`r17_combine.py`, notebook `mlcil-run17c-*`).
+4. **Notebook test-C của lr không được chọn** cũng chấm test-C với epoch tốt nhất của lr đó (không dùng trong báo cáo).
+5. **Mỗi lr một notebook, mỗi account một lr** (anbnhphan, nlnk1607, testing36, nguyentphan, dyhngg) vì quota GPU; dữ liệu và mã giống nhau.
+
