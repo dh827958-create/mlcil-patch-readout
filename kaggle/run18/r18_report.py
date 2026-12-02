@@ -43,7 +43,7 @@ L += ["", "Theo yêu cầu: dừng ở đây, không chạy 18k, không thử th
 # ---------------- per backbone ----------------
 for b in BK:
     J, C = G[b], CB[b]; L += [f"## {NM[b]}", ""]
-    if not J: L += ["(đang chạy)", ""]; continue
+    if not J or "selected" not in J: L += ["(đang chạy)", ""]; continue
     S = J["selected"]; so = J["selected_obj"]; ck = J["checks"]; E0, K0 = J["run10_eps_k"]; tm = J["timings"]
     L += [f"- Biến thể được chọn: **G**: ρ = {S['G']['rho'] * 100:g} %, {S['G']['rounds']} vòng (mAP phần giữ lại {f(S['G']['hold_mAP'])}); **L**: ρ = {S['L']['rho'] * 100:g} %, {S['L']['rounds']} vòng ({f(S['L']['hold_mAP'])}). "
           f"Ở biên lưới: G ρ {'có' if S['G']['rho_at_grid_edge'] else 'không'}, số vòng {'có' if S['G']['rounds_at_grid_edge'] else 'không'}; L ρ {'có' if S['L']['rho_at_grid_edge'] else 'không'}, số vòng {'có' if S['L']['rounds_at_grid_edge'] else 'không'}.",
