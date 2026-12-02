@@ -42,6 +42,7 @@ with guard("G"):
 # ================= L[V3 RP 8192]: cumulative closed form (dedup / naive), one GPU per protocol (RUN 12 code) =================
 with guard("L"):
     t0 = time.time(); eps, K_ = SELJ["L"]["eps"], int(SELJ["L"]["k"]); LW = {}
+    SOLVE_LOCK = threading.Lock()   # torch.linalg lazy init is not thread-safe: warm it up on each device in the main thread, then solve one at a time
     def solve1(a, cps, cn, d):
         nP = a["nP"]; mu = a["s"] / nP; S = a["S"] / nP - torch.outer(mu, mu); dif = cps / (NPI * cn.clamp(min=1))[:, None] - mu[None]
         return torch.linalg.solve(S + eps * torch.trace(S) / S.shape[0] * torch.eye(S.shape[0], dtype=S.dtype, device=d), dif.T)
@@ -59,9 +60,12 @@ with guard("L"):
                 del h, X, p_
             print(f"[L {p}] task {ti + 1} stats done", flush=True)
         for v in ("dedup", "naive"):
-            W = solve1(A[v], cps, cn, d); W[:, [c for c in range(C) if c not in seen]] = 0; out[v].append(W.float().cpu().numpy())
+            with SOLVE_LOCK: W = solve1(A[v], cps, cn, d)
+            W[:, [c for c in range(C) if c not in seen]] = 0; out[v].append(W.float().cpu().numpy())
         LW[p] = out
-    G2 = DEVS if cuda else [dv, dv]; th = [threading.Thread(target=run_L, args=(p, G2[i % len(G2)])) for i, p in enumerate(PROT)]; [x.start() for x in th]; [x.join() for x in th]
+    G2 = DEVS if cuda else [dv, dv]
+    for d_ in set(G2): torch.linalg.solve(torch.eye(2, dtype=torch.float64, device=d_), torch.ones(2, 1, dtype=torch.float64, device=d_))
+    th = [threading.Thread(target=run_L, args=(p, G2[i % len(G2)])) for i, p in enumerate(PROT)]; [x.start() for x in th]; [x.join() for x in th]
     assert all(p in LW for p in PROT), "L failed"
     LK = [(p, v) for p in PROT for v in VAR]; Wall = np.concatenate([LW[p][v][-1] for p, v in LK], 1)
     for p, v in LK: SAVE[f"W_{nm('L', p, v)}"] = LW[p][v][-1]

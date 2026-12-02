@@ -1,0 +1,120 @@
+[{"stream_name":"stderr","time":6.435571227,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.435646648,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.292364572,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.292423453,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.292428745,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.292433173,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.868171877,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.868220823,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.868228078,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.868233341,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.300256332,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":9.327352869,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":9.35802662,"data":"Writing f2_merge.py\n"}
+,{"stream_name":"stdout","time":9.388103029,"data":"Writing worker_nb1.py\n"}
+,{"stream_name":"stdout","time":9.415780723,"data":"Writing r10_ap.py\n"}
+,{"stream_name":"stdout","time":9.443302707,"data":"Writing r10_worker.py\n"}
+,{"stream_name":"stdout","time":9.475878617,"data":"Writing r6_coco.py\n"}
+,{"stream_name":"stdout","time":9.515963271,"data":"Writing r10.py\n"}
+,{"stream_name":"stdout","time":9.546460949,"data":"Writing r12s_worker.py\n"}
+,{"stream_name":"stdout","time":21.520862905,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":37.790356948,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":37.790417846,"data":"\n"}
+,{"stream_name":"stdout","time":37.790424531,"data":"=== parts\n"}
+,{"stream_name":"stdout","time":42.708368459,"data":"parts cover the lists exactly: {'train': {'n': 72081, 'expected': 72081, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'val': {'n': 40137, 'expected': 40137, 'duplicates': 0, 'missing': 0, 'extra': 0}, 'testc': {'n': 10000, 'expected': 10000, 'duplicates': 0, 'missing': 0, 'extra': 0}}\n"}
+,{"stream_name":"stdout","time":103.082051634,"data":"block Gram vs per-image features (max rel): 1.522774557336816e-17\n"}
+,{"stream_name":"stdout","time":103.082082323,"data":"\n"}
+,{"stream_name":"stdout","time":103.08208695,"data":"=== meta\n"}
+,{"stream_name":"stdout","time":125.256480631,"data":"{'val_old': (10000, 80), 'val_unused': (30137, 80), 'testc': (10000, 80)}\n"}
+,{"stream_name":"stdout","time":125.256511316,"data":"segments {'a': {'n': 8965, 'n_hold': 1783, 'first_id': 36, 'last_id': 292136, 'ids_sha256': '41775721093c7409ab50850041e9320250497cc13676d9d424a50c8e1bdc7616'}, 'b': {'n': 8964, 'n_hold': 1820, 'first_id': 292152, 'last_id': 581904, 'ids_sha256': '22fcc4c984a1ac656ebb89d1562d38a1e436e102a854708c798d3cf6cdd56279'}}\n"}
+,{"stream_name":"stdout","time":135.474587827,"data":"{'fit': 14326, 'hold': 3603, 'testc': 10000}\n"}
+,{"stream_name":"stdout","time":135.593336464,"data":"\n"}
+,{"stream_name":"stdout","time":135.593369054,"data":"=== G\n"}
+,{"stream_name":"stdout","time":140.115643043,"data":"G done 4.5\n"}
+,{"stream_name":"stdout","time":140.119488627,"data":"\n"}
+,{"stream_name":"stdout","time":140.119511262,"data":"=== L\n"}
+,{"stream_name":"stdout","time":2014.952731565,"data":"[L B0-C10] task 1 stats done\n"}
+,{"stream_name":"stdout","time":3443.904404426,"data":"[L B0-C10] task 2 stats done\n"}
+,{"stream_name":"stdout","time":3466.88219658,"data":"[L B40-C10] task 1 stats done\n"}
+,{"stream_name":"stdout","time":3623.260385684,"data":"[L B0-C10] task 3 stats done\n"}
+,{"stream_name":"stdout","time":3731.676960799,"data":"[L B0-C10] task 4 stats done\n"}
+,{"stream_name":"stdout","time":3948.312635676,"data":"[L B40-C10] task 2 stats done\n"}
+,{"stream_name":"stdout","time":4020.273716873,"data":"[L B0-C10] task 5 stats done\n"}
+,{"stream_name":"stdout","time":4081.671931862,"data":"[L B40-C10] task 3 stats done\n"}
+,{"stream_name":"stdout","time":4119.379478958,"data":"[L B0-C10] task 6 stats done\n"}
+,{"stream_name":"stdout","time":4178.37887442,"data":"[L B40-C10] task 4 stats done\n"}
+,{"stream_name":"stdout","time":4202.904513748,"data":"[L B0-C10] task 7 stats done\n"}
+,{"stream_name":"stdout","time":4343.770713801,"data":"[L B0-C10] task 8 stats done\n"}
+,{"stream_name":"stdout","time":4343.778259325,"data":"[L B40-C10] task 5 stats done\n"}
+,{"stream_name":"stderr","time":4343.891969273,"data":"Exception in thread Thread-6 (run_L):\n"}
+,{"stream_name":"stderr","time":4343.891994732,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4343.892000816,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044, in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":4343.892005385,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":4343.8920094,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":4343.892013539,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995, in run\n"}
+,{"stream_name":"stderr","time":4343.892017859,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":4343.89202219,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4343.892026459,"data":"  File \"/tmp/ipykernel_23/2686743818.py\", line 62, in run_L\n"}
+,{"stream_name":"stderr","time":4343.892032127,"data":"    W = solve1(A[v], cps, cn, d); W[:, [c for c in range(C) if c not in seen]] = 0; out[v].append(W.float().cpu().numpy())\n"}
+,{"stream_name":"stderr","time":4343.892040242,"data":"  File \"/tmp/ipykernel_23/2686743818.py\", line 47, in solve1\n"}
+,{"stream_name":"stderr","time":4343.892043977,"data":"    return torch.linalg.solve(S + eps * torch.trace(S) / S.shape[0] * torch.eye(S.shape[0], dtype=S.dtype, device=d), dif.T)\n"}
+,{"stream_name":"stderr","time":4343.892047178,"data":"           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4343.892050199,"data":"RuntimeError: lazy wrapper should be called at most once\n"}
+,{"stream_name":"stderr","time":4343.892053073,"data":"\n"}
+,{"stream_name":"stderr","time":4343.892055816,"data":"Exception in thread Thread-6 (run_L):\n"}
+,{"stream_name":"stderr","time":4343.892058595,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4343.892061398,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044, in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":4343.892073376,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":4343.89207576,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":4343.8920779,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995, in run\n"}
+,{"stream_name":"stderr","time":4343.892080348,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":4343.892082585,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4343.892084772,"data":"  File \"/tmp/ipykernel_23/2686743818.py\", line 62, in run_L\n"}
+,{"stream_name":"stderr","time":4343.892087139,"data":"    W = solve1(A[v], cps, cn, d); W[:, [c for c in range(C) if c not in seen]] = 0; out[v].append(W.float().cpu().numpy())\n"}
+,{"stream_name":"stderr","time":4343.892089495,"data":"  File \"/tmp/ipykernel_23/2686743818.py\", line 47, in solve1\n"}
+,{"stream_name":"stderr","time":4343.892091834,"data":"    return torch.linalg.solve(S + eps * torch.trace(S) / S.shape[0] * torch.eye(S.shape[0], dtype=S.dtype, device=d), dif.T)\n"}
+,{"stream_name":"stderr","time":4343.892094193,"data":"           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4343.892096614,"data":"RuntimeError: lazy wrapper should be called at most once\n"}
+,{"stream_name":"stderr","time":4347.418919359,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4347.418948445,"data":"  File \"/tmp/ipykernel_23/2686743818.py\", line 65, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":4347.418954666,"data":"    assert all(p in LW for p in PROT), \"L failed\"\n"}
+,{"stream_name":"stderr","time":4347.418958228,"data":"           ~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4347.41896169,"data":"AssertionError: L failed\n"}
+,{"stream_name":"stderr","time":4347.418965176,"data":"\n"}
+,{"stream_name":"stderr","time":4347.418968426,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4347.418971781,"data":"  File \"/tmp/ipykernel_23/2686743818.py\", line 65, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":4347.418981774,"data":"    assert all(p in LW for p in PROT), \"L failed\"\n"}
+,{"stream_name":"stderr","time":4347.418998245,"data":"           ~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4347.419002367,"data":"AssertionError: L failed\n"}
+,{"stream_name":"stderr","time":4351.040734068,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4351.041580871,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4351.041601685,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":4351.041607628,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4351.041612063,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":4351.041616775,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":4351.041620081,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4351.041624311,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":4351.041645297,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":4351.04164944,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":4351.041652921,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":4351.041656468,"data":"Exception encountered at \"In [11]\":\n"}
+,{"stream_name":"stderr","time":4351.041660312,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":4351.041663751,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":4351.041667202,"data":"/tmp/ipykernel_23/2686743818.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":4351.041670956,"data":"     70     for j, (p, v) in enumerate(LK): HS[(\"L\", p, v)] = sc[:, j * C:(j + 1) * C].astype(np.float64)\n"}
+,{"stream_name":"stderr","time":4351.041674641,"data":"     71     RES[\"seconds_L_holdout\"] = round(time.time() - t0, 1); print(\"L done\", RES[\"seconds_L\"], RES[\"seconds_L_holdout\"], flush=True); save10()\n"}
+,{"stream_name":"stderr","time":4351.041678956,"data":"---\u003e 72 assert not FAILED, f\"failed: {FAILED}: stop\"\n"}
+,{"stream_name":"stderr","time":4351.041682953,"data":"     73 # ================= test-C backbone pass (L after the last task) =================\n"}
+,{"stream_name":"stderr","time":4351.041686701,"data":"     74 with guard(\"testc\"):\n"}
+,{"stream_name":"stderr","time":4351.041701384,"data":"\n"}
+,{"stream_name":"stderr","time":4351.04170451,"data":"AssertionError: failed: ['L']: stop\n"}
+,{"stream_name":"stderr","time":4351.041707751,"data":"\n"}
+,{"stream_name":"stderr","time":4353.31174836,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4353.31177554,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4353.455065377,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4353.455089786,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4354.209021238,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4354.305466984,"data":"[NbConvertApp] Writing 980589 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4356.80853745,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4357.663957823,"data":"[NbConvertApp] Writing 1695707 bytes to __results__.html\n"}
+]
