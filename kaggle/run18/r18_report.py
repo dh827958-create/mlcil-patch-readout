@@ -2,13 +2,13 @@
 import json, os, sys, glob
 root = sys.argv[1]; O = f"{root}/kaggle/run18/out"
 f = lambda x: f"{x:.2f}".replace(".", ","); fs = lambda x: ("+" if x >= 0 else "−") + f(abs(x)); fc = lambda c: f"[{fs(c[0])}; {fs(c[1])}]"; ok = lambda p: "ĐÚNG" if p else "SAI"; fe = lambda x: f"{x:.1e}"
-pc = lambda x: f"{x * 100:.1f}".replace(".", ",") + " %"; f3 = lambda x: f"{x:.3f}".replace(".", ",")
+pc = lambda x: ("−" if x < 0 else "") + f"{abs(x) * 100:.1f}".replace(".", ",") + " %"; th_ = lambda n: f"{n:,}".replace(",", "."); fg = lambda x: f"{x:g}".replace(".", ","); f3 = lambda x: f"{x:.3f}".replace(".", ",")
 NM = {"dino": "DINOv2-B", "dinov3b": "DINOv3-B"}; BK = list(NM); GP = ["all", "1", "2", "3-4", "5+", "area_small", "area_medium", "area_large"]
 GL = {"all": "all", "1": "1", "2": "2", "3-4": "3–4", "5+": "5+", "area_small": "small", "area_medium": "medium", "area_large": "large"}
 RUN16B = {"dino": {"eps": 0.001, "cos": 0.59}, "dinov3b": {"eps": 0.01, "cos": 0.59}}; RHO = [0.05, 0.1, 0.25, 0.5]
 ld = lambda p: json.load(open(p)) if p and os.path.exists(p) else None
 G = {b: ld(f"{O}/mlcil-run18-{b}/results_run18_{b}.json") for b in BK}; CB = {b: ld(f"{O}/mlcil-run18c-{b}/run18_combine_{b}.json") for b in BK}
-VN = {"w": "w (Run 10)", "G": "tinh chỉnh G", "L": "tinh chỉnh L", "w_obj": "w^obj (hộp, Run 16 B)"}
+VN = {"w": "w (Run 10)", "G": "tinh chỉnh G", "L": "tinh chỉnh L", "w_obj": "w^obj (hộp, tính lại như Run 16 B)"}
 L = ["# KẾT QUẢ RUN 18: tinh chỉnh tập patch dương không dùng hộp (COCO 9k)", "",
      "Đầu L[RP 8192] (seed 0, D = 8192, ε và k của Run 10), không huấn luyện. Vòng 0: w^(0) = (S_T + ε)^-1 (μ_c⁺ − μ) (= w của Run 10). Vòng r ≥ 1: với mỗi lớp c và mỗi ảnh dương, "
      "chấm patch bằng hướng của vòng trước, giữ ρ phần patch điểm cao nhất của ảnh, μ_c⁺(ρ) = trung bình φ trên các patch giữ lại (gộp mọi ảnh dương), giải lại với cùng S_T, μ, ε. "
@@ -47,21 +47,31 @@ for b in BK:
     S = J["selected"]; so = J["selected_obj"]; ck = J["checks"]; E0, K0 = J["run10_eps_k"]; tm = J["timings"]
     L += [f"- Biến thể được chọn: **G**: ρ = {S['G']['rho'] * 100:g} %, {S['G']['rounds']} vòng (mAP phần giữ lại {f(S['G']['hold_mAP'])}); **L**: ρ = {S['L']['rho'] * 100:g} %, {S['L']['rounds']} vòng ({f(S['L']['hold_mAP'])}). "
           f"Ở biên lưới: G ρ {'có' if S['G']['rho_at_grid_edge'] else 'không'}, số vòng {'có' if S['G']['rounds_at_grid_edge'] else 'không'}; L ρ {'có' if S['L']['rho_at_grid_edge'] else 'không'}, số vòng {'có' if S['L']['rounds_at_grid_edge'] else 'không'}.",
-          f"- ε = {E0:g}, k = {K0} (Run 10, dùng cho w và mọi biến thể tinh chỉnh). w^obj: ε chọn lại trên phần giữ lại = {so['eps']:g} (k = 1; Run 16 B: {RUN16B[b]['eps']:g}){'; ở biên lưới' if so['eps_at_grid_edge'] else ''}; cos-S dùng ε = {E0:g}.",
-          f"- Số ảnh: khớp {J['n']['fit']:,}, giữ lại {J['n']['hold']:,}, test-C {J['n']['testc']:,}; {J['n']['patches_per_image']} patch/ảnh. Số ảnh dương trung bình mỗi lớp {J['positive_images_per_class_mean']:.1f}.".replace(",", "."),
-          "- Số patch giữ lại trung bình mỗi lớp (trên mọi ảnh dương): " + "; ".join(f"ρ {r * 100:g} %: {J['kept_patches_per_class_mean'][f'G r1 rho{r}']:,.0f} ({J['kept_per_image'][str(r)]} patch/ảnh)".replace(",", ".") for r in RHO) + " (như nhau cho G, L và hai vòng).",
-          f"- Thời gian (T4×2): thống kê {tm.get('stats_s', 0) / 60:.0f} phút; vòng 0 {tm.get('round0_s', 0) - tm.get('stats_s', 0):.0f} s; vòng 1 {tm.get('round1_s', 0) / 60:.1f} phút; vòng 1+2 {tm.get('round2_s', 0) / 60:.1f} phút; phần giữ lại {tm.get('holdout_s', 0) / 60:.1f} phút; "
-          f"test-C {tm.get('testc_s', 0) / 60:.1f} phút; tổng {J['seconds_run18'] / 3600:.2f} giờ. Trạng thái: {J['status']}.", ""]
+          f"- ε = {fg(E0)}, k = {K0} (Run 10, dùng cho w và mọi biến thể tinh chỉnh). w^obj: ε chọn lại trên phần giữ lại = {fg(so['eps'])} (k = 1; Run 16 B: {fg(RUN16B[b]['eps'])}){'; ở biên lưới' if so['eps_at_grid_edge'] else ''}; cos-S dùng ε = {fg(E0)}.",
+          f"- Số ảnh: khớp {th_(J['n']['fit'])}, giữ lại {th_(J['n']['hold'])}, test-C {th_(J['n']['testc'])}; {J['n']['patches_per_image']} patch/ảnh. Số ảnh dương trung bình mỗi lớp " + f"{J['positive_images_per_class_mean']:.1f}".replace(".", ",") + ".",
+          "- Số patch giữ lại trung bình mỗi lớp (trên mọi ảnh dương): " + "; ".join(f"ρ {r * 100:g} %: {th_(round(J['kept_patches_per_class_mean'][f'G r1 rho{r}']))} ({J['kept_per_image'][str(r)]} patch/ảnh)" for r in RHO) + " (như nhau cho G, L và hai vòng).",
+          (f"- Thời gian (T4×2): thống kê {tm.get('stats_s', 0) / 60:.0f} phút; vòng 0 {tm.get('round0_s', 0) - tm.get('stats_s', 0):.0f} s; vòng 1 {tm.get('round1_s', 0) / 60:.1f} phút; vòng 1+2 {tm.get('round2_s', 0) / 60:.1f} phút; phần giữ lại {tm.get('holdout_s', 0) / 60:.1f} phút; "
+          f"test-C {tm.get('testc_s', 0) / 60:.1f} phút; tổng {J['seconds_run18'] / 3600:.2f} giờ").replace(".", ",") + f". Trạng thái: {J['status']}.", ""]
     L += ["Kiểm tra:", "", "| Kiểm tra | Giá trị |", "|---|---|",
           f"| mAP phần giữ lại của w − Run 10 | {ck['w_hold_mAP_minus_run10']:+.1e} |", f"| điểm test-C của w − Run 10 (lệch tối đa) | {fe(ck['w_testc_maxabs_minus_run10'])} |",
           f"| Ridge G: mAP phần giữ lại − Run 10 | {ck['G_hold_mAP_minus_run10']:+.1e} |", f"| Ridge G: điểm test-C − Run 10 (lệch tối đa) | {fe(ck['G_testc_maxabs_minus_run10'])} |",
           f"| cos nhỏ nhất CLS test-C chạy lại / đã lưu | {ck['testc_cls_vs_stored_cos_min']:.7f} |",
           f"| thống kê tăng dần (dedup theo task) − một lần: S (tương đối), μ (tương đối), số patch | {fe(ck['incremental_stats_vs_oneshot']['S_max_rel'])}, {fe(ck['incremental_stats_vs_oneshot']['mu_max_rel'])}, {ck['incremental_stats_vs_oneshot']['nP_diff']:g} |",
           f"| số patch giữ lại = k_ρ × số ảnh dương (lệch tối đa) | {max(ck['kept_equals_k_times_positives'].values()):g} |"]
-    if C: L += [f"| điểm test-C của w^obj − Run 16 B (lệch tối đa; ngưỡng 1e-3) | {fe(C['checks']['w_obj_testc_maxabs_vs_run16b'])} ({'đạt' if C['checks']['w_obj_pass'] else 'KHÔNG ĐẠT'}) |",
-                f"| điểm test-C của w − Run 16 B (lệch tối đa) | {fe(C['checks']['w_testc_maxabs_vs_run16b'])} |", f"| điểm phần giữ lại của w − Run 16 (hold_L, lệch tối đa) | {fe(C['checks']['w_hold_maxabs_vs_run16_hold_L'])} |"]
+    if C:
+        x = C["checks"]["w_obj: run18 - run16b"]; th = C["checks"]["w_obj_threshold"]
+        L += [f"| w^obj test-C, Run 18 − Run 16 B: lệch tối đa ≤ 1e-3 × độ lệch chuẩn ({fe(th['maxabs_limit'])}) và \\|hiệu mAP all\\| ≤ 0,01 (ngưỡng đã đổi, xem dưới) | {fe(x['maxabs'])}; {x['mAP_diff']:+.1e} ({'đạt' if C['checks']['w_obj_pass'] else 'KHÔNG ĐẠT'}) |",
+              f"| điểm phần giữ lại của w − Run 16 (hold_L, lệch tối đa) | {fe(C['checks']['w_hold_maxabs_vs_run16_hold_L'])} |"]
     L += [""]
-    L += ["### 6. Bảng phần giữ lại (mAP nhánh patch riêng, k của Run 10)", "", f"w: {f(J['hold_mAP']['w'])}; w^obj (ε {so['eps']:g}, k = 1): {f(J['hold_mAP']['w_obj'])}.", "",
+    if C:
+        L += ["**Ngưỡng kiểm w^obj đã đổi.** Ngưỡng ban đầu (lệch tuyệt đối tối đa ≤ 1e-3 so với điểm test-C đã lưu của Run 16 B) không đạt ở DINOv3-B (5,2e-3), phần ghép dừng (`out/mlcil-run18c-dinov3b-loi1/`). "
+              "Lý do đổi: lệch tương đối chỉ ~3e-6, cùng cỡ với đầu w; lệch tuyệt đối lớn hơn vì thang điểm của w^obj lớn hơn; mAP all trùng; chính hai bản đã lưu của đầu w (Run 16 B và bản dựng lại Run 16) cũng lệch nhau ~1,1e-3. "
+              "Theo quyết định của người dùng, ngưỡng mới: lệch tối đa ≤ 1e-3 × độ lệch chuẩn của điểm w^obj Run 18 và |hiệu mAP all| ≤ 0,01, áp dụng cho cả hai backbone; phần ghép dùng điểm w^obj của Run 18 (không trộn điểm của Run 16 B).", "",
+              "Độ lớn chênh lệch (test-C):", "", "| So sánh | lệch tuyệt đối tối đa | phân vị 99,9 % | lệch tương đối tối đa | độ lệch chuẩn điểm | mAP all (hai bên) | hiệu mAP |", "|---|---|---|---|---|---|---|"]
+        for k, lb in (("w_obj: run18 - run16b", "w^obj: Run 18 − Run 16 B"), ("w: run18 - run16b", "w: Run 18 − Run 16 B"), ("w: run16b - run16 rebuilt", "w: Run 16 B − Run 16 (bản dựng lại)")):
+            x = C["checks"][k]; L.append(f"| {lb} | {fe(x['maxabs'])} | {fe(x['p99.9'])} | {fe(x['max_rel'])} | {f(x['std'])} | {x['mAP_a']:.4f} / {x['mAP_b']:.4f} | {x['mAP_diff']:+.1e} |")
+        L += [""]
+    L += ["### 6. Bảng phần giữ lại (mAP nhánh patch riêng, k của Run 10)", "", f"w: {f(J['hold_mAP']['w'])}; w^obj (ε {fg(so['eps'])}, k = 1): {f(J['hold_mAP']['w_obj'])}.", "",
           "| Bản | Vòng | " + " | ".join(f"ρ {r * 100:g} %" for r in RHO) + " |", "|---|---|---|---|---|---|"]
     for v in ("G", "L", "Linc"):
         for r in (1, 2): L.append(f"| {v if v != 'Linc' else 'L tăng dần'} | {r} | " + " | ".join(("**" if v != "Linc" and S[v]['name'] == f"{v} r{r} rho{x}" else "") + f(J["hold_mAP"][f"{v} r{r} rho{x}"]) + ("**" if v != "Linc" and S[v]['name'] == f"{v} r{r} rho{x}" else "") for x in RHO) + " |")
@@ -73,7 +83,7 @@ for b in BK:
     L += ["", "### 2. Ghép với nhánh nền (test-C; α chọn trên phần giữ lại, AP: α = 1)", "", "| Ghép | Nhánh patch | all | 1 lớp | α |", "|---|---|---|---|---|"]
     for base in ("Ridge", "LP", "AP"):
         for p in ("w", "G", "L", "w_obj"):
-            a = C["alpha"][f"{base}+{p}"]; L.append(f"| {base}+PB | {VN[p]} | {f(T[f'{base}+{p}']['all'])} | {f(T[f'{base}+{p}']['1'])} | {a['alpha']:g}{' (biên)' if a['at_grid_edge'] else ''} |")
+            a = C["alpha"][f"{base}+{p}"]; L.append(f"| {base}+PB | {VN[p]} | {f(T[f'{base}+{p}']['all'])} | {f(T[f'{base}+{p}']['1'])} | {fg(a['alpha'])}{' (biên)' if a['at_grid_edge'] else ''} |")
     L += ["", "### 3. KTC 95 % của tinh chỉnh − w", "", "| Ô | Nhóm | G − w | L − w |", "|---|---|---|---|"]
     for g in GP: L.append(f"| nhánh patch | {GL[g]} | " + " | ".join(f"{fs(CI[f'patch {v} - patch w | {g}']['diff'])} {fc(CI[f'patch {v} - patch w | {g}']['ci'])}" for v in ("G", "L")) + " |")
     for base in ("Ridge", "LP", "AP"):
@@ -82,7 +92,7 @@ for b in BK:
     L += ["", "### 4. R = (ref − w) / (w^obj − w), nhánh patch, nhóm 1 lớp", "", f"w^obj − w (nhóm 1 lớp) = {fs(dob)} (Run 16 B: +14,03 / +9,77).", "", "| Bản | ref − w | R |", "|---|---|---|"]
     for v in ("G", "L"): L.append(f"| {v} | {fs(T[f'patch {v}']['1'] - T['patch w']['1'])} | {pc(C['predictions'][v]['P2']['R'])} |")
     q = J["cos_S_quartiles"]
-    L += ["", f"### 5. cos-S với hướng chỉ-vật (w^obj, ε = {E0:g}), trung vị trên {J['n_classes_cos']} lớp", "", "| Đầu | trung vị | tứ phân vị 25 / 75 % |", "|---|---|---|",
+    L += ["", f"### 5. cos-S với hướng chỉ-vật (w^obj, ε = {fg(E0)}), trung vị trên {J['n_classes_cos']} lớp", "", "| Đầu | trung vị | tứ phân vị 25 / 75 % |", "|---|---|---|",
           f"| w (Run 16 B: {f(RUN16B[b]['cos'])}) | {f(J['cos_S_median']['w'])} | {f(q['w'][0])} / {f(q['w'][2])} |"]
     for v in ("G", "L"): L.append(f"| tinh chỉnh {v} ({S[v]['name']}) | {f(J['cos_S_median'][S[v]['name']])} | {f(q[S[v]['name']][0])} / {f(q[S[v]['name']][2])} |")
     L += ["", "Trung vị cos-S của mọi biến thể (vòng 1 / vòng 2):", "", "| Bản | " + " | ".join(f"ρ {r * 100:g} %" for r in RHO) + " |", "|---|---|---|---|---|"]
