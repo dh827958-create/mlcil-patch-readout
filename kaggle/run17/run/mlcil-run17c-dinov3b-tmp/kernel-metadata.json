@@ -1,0 +1,16 @@
+{
+ "id": "emmdua/mlcil-run17c-dinov3b-tmp",
+ "title": "mlcil-run17c-dinov3b-tmp",
+ "code_file": "mlcil-run17c-dinov3b-tmp.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "jeffaudi/coco-2014-dataset-for-yolov3",
+  "emmdua/mlcil-run17-combine-data"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}
