@@ -15,9 +15,9 @@ Danh sách của full run: 57.665 ảnh khớp, 14.416 ảnh giữ lại, test-C
 | H5: nhóm 5+, ghép chính − AP ≥ +1,0 | ĐÚNG (+1,02) | ĐÚNG (+1,77) |
 | Chỉ báo số: ghép chính − AP ở 9k / 18k / 72k | 2,84 / 1,89 / +0,79 | 2,40 / 1,37 / +0,58 |
 
-## DINOv2-B (TẠM)
+## DINOv2-B
 
-AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 90,81); lưới lr của Run 17: {0.0001, 0.0003}. **Ở biên:** lr có, epoch có. α ghép chính 0.5; α S[LP] 1.5.
+AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 90,81); lưới lr của Run 17: {0.0001, 0.0003, 0.001}. **Ở biên:** lr không, epoch có. α ghép chính 0.5; α S[LP] 1.5.
 
 Đường mAP phần giữ lại theo epoch:
 
@@ -25,6 +25,7 @@ AP chọn trên phần giữ lại: lr 0.0003, epoch 6 (mAP holdout 90,81); lư�
 |---|---|---|---|---|---|---|
 | 0.0001 | 77,60 | 87,41 | 88,97 | 89,60 | 89,87 | 89,92 |
 | 0.0003 | 86,22 | 89,34 | 90,14 | 90,56 | 90,80 | 90,81 |
+| 0.001 | 87,49 | 89,27 | 90,15 | 90,43 | 90,70 | 90,64 |
 
 test-C, small / medium / large / not_largest / all:
 
@@ -75,8 +76,15 @@ Thời gian (giây, T4×2) và bộ nhớ:
 | mlcil-run17-dino-lr3e4 | 0.0003 | 4 | 2090 (2025 / 1256; 62) | 519 | 90,56 |
 | mlcil-run17-dino-lr3e4 | 0.0003 | 5 | 2080 (2015 / 1255; 62) | 515 | 90,80 |
 | mlcil-run17-dino-lr3e4 | 0.0003 | 6 | 2068 (2003 / 1247; 62) | 528 | 90,81 |
+| mlcil-run17-dino-lr10e4 | 0.001 | 1 | 1858 (452 / 554; 73) | 467 | 87,49 |
+| mlcil-run17-dino-lr10e4 | 0.001 | 2 | 796 (479 / 561; 55) | 192 | 89,27 |
+| mlcil-run17-dino-lr10e4 | 0.001 | 3 | 796 (479 / 560; 54) | 198 | 90,15 |
+| mlcil-run17-dino-lr10e4 | 0.001 | 4 | 843 (478 / 562; 55) | 196 | 90,43 |
+| mlcil-run17-dino-lr10e4 | 0.001 | 5 | 799 (477 / 561; 55) | 193 | 90,70 |
+| mlcil-run17-dino-lr10e4 | 0.001 | 6 | 807 (479 / 559; 55) | 196 | 90,64 |
 - mlcil-run17-dino-lr1e4: trạng thái OK; tổng 5.12 giờ; lượt test-C 479 s; GPU tối đa 2.8, 1.1 GB; RAM tối đa 24.3 GB
 - mlcil-run17-dino-lr3e4: trạng thái OK; tổng 4.64 giờ; lượt test-C 432 s; GPU tối đa 2.8, 1.1 GB; RAM tối đa 24.3 GB
+- mlcil-run17-dino-lr10e4: trạng thái OK; tổng 2.13 giờ; lượt test-C 310 s; GPU tối đa 2.8, 1.1 GB; RAM tối đa 2.8 GB
 
 Kiểm tra (so với Run 9, test-C all): LP-G 84,49, L khớp lại 87,15, S[LP] 88,34 (Run 9: xem mục kiểm tra Run 16, lệch mAP all ≤ 2e-4).
 
@@ -158,4 +166,5 @@ Kiểm tra (so với Run 9, test-C all): LP-G 83,95, L khớp lại 85,29, S[LP]
 3. **Lượt chấm điểm tách làm hai.** Prompt yêu cầu một lượt backbone qua phần giữ lại + test-C cho mọi nhánh. Ở đây: điểm AP (phần giữ lại mỗi epoch, test-C của epoch được chọn) chấm trong chính notebook huấn luyện; điểm L chỉ khớp, L khớp lại và LP-G (phần giữ lại và test-C) lấy từ bản dựng lại của Run 16 (`run16_72k_<backbone>_scores.npz`, cùng ảnh, cùng mô hình, đã kiểm khớp Run 9). Phép ghép và bootstrap chạy trên CPU Kaggle (`r17_combine.py`, notebook `mlcil-run17c-*`).
 4. **Notebook test-C của lr không được chọn** cũng chấm test-C với epoch tốt nhất của lr đó (không dùng trong báo cáo).
 5. **Mỗi lr một notebook, mỗi account một lr** (anbnhphan, nlnk1607, testing36, nguyentphan, dyhngg) vì quota GPU; dữ liệu và mã giống nhau.
+6. **Notebook lr 1e-3 (cả hai backbone)** dùng mã sau khi sửa lỗi bộ nhớ (giải mã ảnh ở tiến trình con, `r17_dec.py`); phép tính giữ nguyên. Thời gian mỗi epoch vì thế không so trực tiếp được với các notebook lr 1e-4, 3e-4 chạy bằng mã cũ.
 
