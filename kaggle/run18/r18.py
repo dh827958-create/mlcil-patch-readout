@@ -67,6 +67,7 @@ with guard("stats"):
                         mt = torch.tensor(m, device=d); hm_ = hv[mt].reshape(-1, D3); a[f"{key}n{t}"] += hm_.shape[0]; a[f"{key}s{t}"] += hs[mt].sum(0)
                         a[f"rss{t}" if key == "r" else "dss"] += (hm_.T @ hm_).double(); del hm_   # dedup: task blocks added one by one into one accumulator (GPU memory)
             del h, hv, X, p
+        if cuda: torch.cuda.synchronize(d)   # surface asynchronous CUDA errors inside the worker
         res[i] = a
     th = [threading.Thread(target=work, args=(i,)) for i in range(len(DEVS))]; [x.start() for x in th]; [x.join() for x in th]
     assert all(r is not None for r in res), "stats worker failed"
@@ -111,6 +112,7 @@ def refine_pass(DIRS):
                 M = torch.zeros(b, C, NPI, device=d); M.scatter_(2, top.permute(0, 2, 1), 1.0); M *= y[:, :, None]
                 a[f"s|{nm}"] += torch.bmm(M, hv).sum(0).double(); a[f"n|{nm}"] += M.sum((0, 2)).double(); del M, top
             del hv, sc, p
+        if cuda: torch.cuda.synchronize(d)
         res[i] = a
     th = [threading.Thread(target=work, args=(i,)) for i in range(len(DEVS))]; [x.start() for x in th]; [x.join() for x in th]
     assert all(r is not None for r in res), "refine worker failed"
