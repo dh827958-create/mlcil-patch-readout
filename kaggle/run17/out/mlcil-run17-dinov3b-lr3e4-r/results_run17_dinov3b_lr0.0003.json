@@ -1,0 +1,92 @@
+{
+ "run": 17,
+ "decoder": "nvjpeg in a per-pass child process",
+ "kind": "train",
+ "backbone": "dinov3b",
+ "lr": 0.0003,
+ "commit": "7becf8fb2823843a5d042958c9122d50a318703a",
+ "checks": {},
+ "timings": {
+  "epoch4": 2875.4,
+  "epoch5": 2705.1,
+  "epoch6": 2685.9,
+  "testc": 426.1
+ },
+ "failed": [],
+ "notes": [
+  "resumed after epoch 3"
+ ],
+ "lists_sha256": "18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd",
+ "sets": {
+  "train": 72081,
+  "val": 40137,
+  "testc": 10000,
+  "train_kept_patches": 14416,
+  "blocks": 54
+ },
+ "n": {
+  "fit": 57665,
+  "hold": 14416,
+  "testc": 10000
+ },
+ "embed_dim": 768,
+ "epochs": {
+  "4": {
+   "hold_mAP": 89.55361920027352,
+   "train_s": 2299.8005623817444,
+   "backbone_s_per_gpu": [
+    1694.8432700634003,
+    1700.778620481491
+   ],
+   "probe_s": 42.90936994552612,
+   "holdout_eval_s": 575.3360424041748,
+   "lr_end": 0.00010364745084375792
+  },
+  "5": {
+   "hold_mAP": 89.71626887209617,
+   "train_s": 2169.7887721061707,
+   "backbone_s_per_gpu": [
+    1724.0598063468933,
+    1764.4043953418732
+   ],
+   "probe_s": 41.69054126739502,
+   "holdout_eval_s": 535.0563170909882,
+   "lr_end": 2.8647450843757897e-05
+  },
+  "6": {
+   "hold_mAP": 89.75127224103483,
+   "train_s": 2151.9403054714203,
+   "backbone_s_per_gpu": [
+    1723.5536653995514,
+    1750.698205947876
+   ],
+   "probe_s": 41.81248927116394,
+   "holdout_eval_s": 533.6874680519104,
+   "lr_end": 0.0
+  }
+ },
+ "curve": {
+  "1": 84.26124249704783,
+  "2": 88.14288870672937,
+  "3": 89.10668870078531,
+  "4": 89.55361920027352,
+  "5": 89.71626887209617,
+  "6": 89.75127224103483
+ },
+ "selected": {
+  "epoch": 6,
+  "hold_mAP": 89.75127224103483,
+  "epoch_at_edge": true
+ },
+ "testc_pass_s": 426.0680375099182,
+ "AP_params": 7151696,
+ "decode_fallback": 0,
+ "oom_halvings": 0,
+ "gpu_max_alloc_GB": [
+  2.421426176,
+  1.633355264
+ ],
+ "cpu_max_rss_GB": 2.91,
+ "seconds_run17": 8722.6,
+ "status": "OK"
+}

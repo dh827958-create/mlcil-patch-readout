@@ -1,0 +1,65 @@
+[{"stream_name":"stderr","time":10.721201246,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.721244697,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.183445487,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.183475638,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.183480573,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.183484382,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.922988798,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.923021513,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.923024773,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.923027298000001,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.645734398,"data":"Writing lib_nb2.py\n"}
+,{"stream_name":"stdout","time":14.665984651,"data":"Writing f0_common.py\n"}
+,{"stream_name":"stdout","time":14.68445217,"data":"Writing r10_ap.py\n"}
+,{"stream_name":"stdout","time":14.704497131,"data":"Writing r17_dec.py\n"}
+,{"stream_name":"stdout","time":46.474347811,"data":"LISTS sha256 18fee5e053803c14f4631c952ce2532d8d919291b05d573950c50d48ea58eebd\n"}
+,{"stream_name":"stdout","time":60.11900693,"data":"{'train': 72081, 'val': 40137, 'testc': 10000, 'train_kept_patches': 14416, 'blocks': 54}\n"}
+,{"stream_name":"stdout","time":60.119039625,"data":"{'fit': 57665, 'hold': 14416, 'testc': 10000}\n"}
+,{"stream_name":"stdout","time":71.663279358,"data":"\n"}
+,{"stream_name":"stdout","time":71.663311367,"data":"=== epoch4\n"}
+,{"stream_name":"stdout","time":306.13890374,"data":"  step 50  6400/57665  234s\n"}
+,{"stream_name":"stdout","time":528.155687206,"data":"  step 100  12800/57665  456s\n"}
+,{"stream_name":"stdout","time":761.545620711,"data":"  step 150  19200/57665  690s\n"}
+,{"stream_name":"stdout","time":1014.153099445,"data":"  step 200  25600/57665  942s\n"}
+,{"stream_name":"stdout","time":1256.295996327,"data":"  step 250  32000/57665  1185s\n"}
+,{"stream_name":"stdout","time":1502.304487483,"data":"  step 300  38400/57665  1431s\n"}
+,{"stream_name":"stdout","time":1750.700680482,"data":"  step 350  44800/57665  1679s\n"}
+,{"stream_name":"stdout","time":1981.99355055,"data":"  step 400  51200/57665  1910s\n"}
+,{"stream_name":"stdout","time":2208.771078161,"data":"  step 450  57600/57665  2137s\n"}
+,{"stream_name":"stdout","time":2772.744517355,"data":"[AP72k] epoch 4: hold mAP 88.39  train 2144s eval 557s\n"}
+,{"stream_name":"stdout","time":2772.746078675,"data":"\n"}
+,{"stream_name":"stdout","time":2772.746114571,"data":"=== epoch5\n"}
+,{"stream_name":"stdout","time":2999.774620381,"data":"  step 50  6400/57665  227s\n"}
+,{"stream_name":"stdout","time":3222.754485518,"data":"  step 100  12800/57665  450s\n"}
+,{"stream_name":"stdout","time":3445.536705258,"data":"  step 150  19200/57665  673s\n"}
+,{"stream_name":"stdout","time":3668.538382972,"data":"  step 200  25600/57665  896s\n"}
+,{"stream_name":"stdout","time":3890.96944018,"data":"  step 250  32000/57665  1118s\n"}
+,{"stream_name":"stdout","time":4114.947502725,"data":"  step 300  38400/57665  1342s\n"}
+,{"stream_name":"stdout","time":4338.945448535,"data":"  step 350  44800/57665  1566s\n"}
+,{"stream_name":"stdout","time":4562.941686502,"data":"  step 400  51200/57665  1790s\n"}
+,{"stream_name":"stdout","time":4786.563515269,"data":"  step 450  57600/57665  2014s\n"}
+,{"stream_name":"stdout","time":5289.222521947,"data":"[AP72k] epoch 5: hold mAP 88.68  train 2016s eval 500s\n"}
+,{"stream_name":"stdout","time":5289.223942479,"data":"\n"}
+,{"stream_name":"stdout","time":5289.223962384,"data":"=== epoch6\n"}
+,{"stream_name":"stdout","time":5517.934828812,"data":"  step 50  6400/57665  229s\n"}
+,{"stream_name":"stdout","time":5740.38551711,"data":"  step 100  12800/57665  451s\n"}
+,{"stream_name":"stdout","time":5964.166084536,"data":"  step 150  19200/57665  675s\n"}
+,{"stream_name":"stdout","time":6187.684721344,"data":"  step 200  25600/57665  898s\n"}
+,{"stream_name":"stdout","time":6410.833357788,"data":"  step 250  32000/57665  1122s\n"}
+,{"stream_name":"stdout","time":6633.276831131,"data":"  step 300  38400/57665  1344s\n"}
+,{"stream_name":"stdout","time":6859.386342872,"data":"  step 350  44800/57665  1570s\n"}
+,{"stream_name":"stdout","time":7084.026994209,"data":"  step 400  51200/57665  1795s\n"}
+,{"stream_name":"stdout","time":7307.543748352,"data":"  step 450  57600/57665  2018s\n"}
+,{"stream_name":"stdout","time":7812.26443811,"data":"[AP72k] epoch 6: hold mAP 88.72  train 2021s eval 502s\n"}
+,{"stream_name":"stdout","time":7812.265431985,"data":"\n"}
+,{"stream_name":"stdout","time":7812.265451712,"data":"=== testc\n"}
+,{"stream_name":"stdout","time":8254.506743552,"data":"status OK 8208.2\n"}
+,{"stream_name":"stderr","time":8260.079409243,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8260.07943711,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8260.311672338,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8260.311714798,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8261.262770797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8261.358009584,"data":"[NbConvertApp] Writing 948509 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8263.879888223,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8264.58480981,"data":"[NbConvertApp] Writing 1366488 bytes to __results__.html\n"}
+]
